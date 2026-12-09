@@ -1,0 +1,213 @@
+"use client";
+
+import { useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import { Check, Copy, Download, Gift, QrCode, X } from "lucide-react";
+import { weddingConfig, type FamilySide } from "@/config/wedding";
+
+interface GiftModalProps {
+  isOpen: boolean;
+  initialSide: FamilySide;
+  groomQr: string | null;
+  brideQr: string | null;
+  onClose: () => void;
+}
+
+export function GiftModal({
+  isOpen,
+  initialSide,
+  groomQr,
+  brideQr,
+  onClose,
+}: GiftModalProps) {
+  const [activeSide, setActiveSide] = useState<FamilySide>(initialSide);
+  const [copied, setCopied] = useState(false);
+
+  const gift = weddingConfig.gifts[activeSide];
+  const qrSrc = activeSide === "groom" ? groomQr : brideQr;
+
+  const handleCopyAccount = async () => {
+    if (!gift.accountNumber) return;
+    try {
+      await navigator.clipboard.writeText(gift.accountNumber);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2200);
+    } catch {
+      // Clipboard fallback ignored cleanly
+    }
+  };
+
+  return (
+    <AnimatePresence>
+      {isOpen && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          onClick={onClose}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#2E2224]/55 p-4 backdrop-blur-sm"
+        >
+          <motion.div
+            initial={{ opacity: 0, y: 24, scale: 0.95 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 18, scale: 0.95 }}
+            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+            onClick={(e) => e.stopPropagation()}
+            className="relative w-full max-w-md overflow-hidden rounded-3xl border border-rose-light bg-cream p-6 shadow-2xl"
+          >
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Đóng hộp mừng cưới"
+              className="absolute top-4 right-4 flex h-9 w-9 items-center justify-center rounded-full bg-blush text-ink-soft transition hover:bg-blush-deep hover:text-rose-deep"
+            >
+              <X className="h-4 w-4" />
+            </button>
+
+            <div className="text-center">
+              <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-blush-deep text-rose-deep">
+                <Gift className="h-5 w-5" />
+              </div>
+              <p className="mt-2 font-script text-2xl text-rose-deep">
+                Wedding Gift Box
+              </p>
+              <h3 className="font-serif text-2xl font-semibold text-ink">
+                Hộp Mừng Cưới
+              </h3>
+              <p className="mt-1 text-xs leading-relaxed text-ink-soft">
+                Mọi lời chúc phúc và tình cảm của quý vị luôn là món quà trân quý
+                nhất với Văn Sơn &amp; Lan Hương.
+              </p>
+            </div>
+
+            {/* Switch Tabs: Groom / Bride */}
+            <div className="mt-5 flex rounded-full border border-rose-light bg-blush/70 p-1">
+              {(["groom", "bride"] as FamilySide[]).map((side) => {
+                const selected = activeSide === side;
+                return (
+                  <button
+                    key={side}
+                    type="button"
+                    onClick={() => {
+                      setActiveSide(side);
+                      setCopied(false);
+                    }}
+                    className={`relative flex-1 rounded-full py-2 text-xs font-semibold transition sm:text-sm ${
+                      selected ? "text-cream" : "text-ink-soft hover:text-ink"
+                    }`}
+                  >
+                    {selected && (
+                      <motion.span
+                        layoutId="activeGiftTab"
+                        transition={{ type: "spring", stiffness: 360, damping: 28 }}
+                        className="absolute inset-0 rounded-full bg-rose-deep"
+                      />
+                    )}
+                    <span className="relative z-10">
+                      {side === "groom"
+                        ? "Nhà Trai (Văn Sơn)"
+                        : "Nhà Gái (Lan Hương)"}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* QR Card Content */}
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeSide}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.22 }}
+                className="mt-5 rounded-2xl border border-rose-light/80 bg-blush/45 p-5 text-center"
+              >
+                <p className="font-serif text-lg font-semibold text-ink">
+                  {gift.title}
+                </p>
+                <p className="text-xs text-ink-soft">{gift.subtitle}</p>
+
+                <div className="mx-auto mt-4 flex h-64 w-52 items-center justify-center overflow-hidden rounded-2xl border border-rose-light bg-white p-1.5 shadow-xs">
+                  {qrSrc ? (
+                    <img
+                      src={qrSrc}
+                      alt={`Mã QR ${gift.title}`}
+                      className="h-full w-full object-contain"
+                    />
+                  ) : (
+                    <div className="flex flex-col items-center justify-center p-4 text-center">
+                      <QrCode className="h-12 w-12 text-rose-main/70" />
+                      <p className="mt-2 text-xs font-medium text-ink-soft">
+                        Mã QR đang được cập nhật
+                      </p>
+                      <p className="mt-1 text-[11px] text-ink-muted">
+                        Thả ảnh{" "}
+                        <code>
+                          {activeSide === "groom" ? "groom-qr.png" : "bride-qr.png"}
+                        </code>{" "}
+                        vào <code>public/images/qr/</code>
+                      </p>
+                    </div>
+                  )}
+                </div>
+
+                <div className="mt-4 space-y-1 text-xs text-ink-soft">
+                  <p>
+                    Ngân hàng:{" "}
+                    <strong className="text-ink">{gift.bankName}</strong>
+                  </p>
+                  <p>
+                    Chủ tài khoản:{" "}
+                    <strong className="text-ink">{gift.accountName}</strong>
+                  </p>
+                  {gift.accountNumber && (
+                    <p>
+                      Số tài khoản:{" "}
+                      <strong className="tracking-wider text-rose-deep">
+                        {gift.accountNumber}
+                      </strong>
+                    </p>
+                  )}
+                </div>
+
+                <div className="mt-4 flex justify-center gap-2.5">
+                  {gift.accountNumber && (
+                    <button
+                      type="button"
+                      onClick={handleCopyAccount}
+                      className="inline-flex items-center gap-1.5 rounded-full bg-rose-deep px-4 py-2 text-xs font-medium text-cream transition hover:bg-[#a9616e]"
+                    >
+                      {copied ? (
+                        <>
+                          <Check className="h-3.5 w-3.5" />
+                          <span>Đã sao chép STK</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="h-3.5 w-3.5" />
+                          <span>Sao chép STK</span>
+                        </>
+                      )}
+                    </button>
+                  )}
+
+                  {qrSrc && (
+                    <a
+                      href={qrSrc}
+                      download
+                      className="inline-flex items-center gap-1.5 rounded-full border border-rose-main/40 bg-cream px-4 py-2 text-xs font-medium text-rose-deep transition hover:bg-blush"
+                    >
+                      <Download className="h-3.5 w-3.5" />
+                      <span>Tải mã QR</span>
+                    </a>
+                  )}
+                </div>
+              </motion.div>
+            </AnimatePresence>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+}

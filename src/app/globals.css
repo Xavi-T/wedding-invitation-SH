@@ -1,0 +1,174 @@
+@import "tailwindcss";
+
+:root {
+  --font-cormorant: "Cormorant Garamond", "Times New Roman", serif;
+  --font-be-vietnam: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+  --font-great-vibes: "Great Vibes", cursive;
+  --bg-cream: #fffdf9;
+  --bg-blush: #fdf2f4;
+  --bg-blush-deep: #f9e4e8;
+  --bg-sage: #eef5f0;
+  --rose-light: #f3cfd5;
+  --rose-main: #d8929e;
+  --rose-deep: #b86f7c;
+  --sage-main: #8ca896;
+  --ink-primary: #46393a;
+  --ink-secondary: #7e6c6e;
+  --ink-muted: #a69597;
+  --glass-bg: rgba(255, 253, 249, 0.78);
+  --glass-border: rgba(216, 146, 158, 0.28);
+}
+
+@theme inline {
+  --color-cream: var(--bg-cream);
+  --color-blush: var(--bg-blush);
+  --color-blush-deep: var(--bg-blush-deep);
+  --color-sage-soft: var(--bg-sage);
+  --color-rose-light: var(--rose-light);
+  --color-rose-main: var(--rose-main);
+  --color-rose-deep: var(--rose-deep);
+  --color-sage-main: var(--sage-main);
+  --color-ink: var(--ink-primary);
+  --color-ink-soft: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+
+  --font-serif: var(--font-cormorant), "Times New Roman", serif;
+  --font-sans: var(--font-be-vietnam), system-ui, sans-serif;
+  --font-script: var(--font-great-vibes), cursive;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-cream);
+  color: var(--ink-primary);
+}
+
+body {
+  background-color: var(--bg-cream);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background-color: #f4d3d9;
+  color: #46393a;
+}
+
+/* Soft Korean Paper Grain Overlay */
+.pastel-paper {
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(249, 224, 230, 0.55) 0%, transparent 45%),
+    radial-gradient(circle at 88% 12%, rgba(220, 234, 224, 0.45) 0%, transparent 42%),
+    radial-gradient(circle at 50% 85%, rgba(252, 236, 240, 0.5) 0%, transparent 50%);
+}
+
+/* Frosted Pastel Glass Card */
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 14px 40px -18px rgba(184, 111, 124, 0.22);
+}
+
+/* Arch Frame (Signature Korean Wedding Aesthetic) */
+.arch-frame {
+  border-radius: 999px 999px 24px 24px;
+}
+
+/* Shimmer Button Effect */
+.btn-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-120%);
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.45) 50%,
+    transparent 80%
+  );
+  animation: shimmer-slide 3.6s ease-in-out infinite;
+}
+
+@keyframes shimmer-slide {
+  0%,
+  55% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(130%);
+  }
+}
+
+/* Vinyl Music Spin */
+@keyframes vinyl-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-vinyl {
+  animation: vinyl-spin 8s linear infinite;
+}
+
+/* Audio Equalizer Bars */
+@keyframes eq-bar {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.eq-bar-1 {
+  animation: eq-bar 0.75s ease-in-out infinite;
+}
+.eq-bar-2 {
+  animation: eq-bar 0.55s ease-in-out infinite 0.15s;
+}
+.eq-bar-3 {
+  animation: eq-bar 0.9s ease-in-out infinite 0.3s;
+}
+
+/* Subtle Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #fdf6f7;
+}
+::-webkit-scrollbar-thumb {
+  background: #e5bcc3;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #d8929e;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-shimmer::after,
+  .animate-vinyl,
+  .eq-bar-1,
+  .eq-bar-2,
+  .eq-bar-3 {
+    animation: none !important;
+  }
+}

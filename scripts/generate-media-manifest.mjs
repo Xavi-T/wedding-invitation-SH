@@ -1,0 +1,434 @@
+import crypto from "node:crypto";
+import { execFileSync } from "node:child_process";
+import fs from "node:fs";
+import path from "node:path";
+import sharp from "sharp";
+import ffmpegPath from "ffmpeg-static";
+
+const IMAGE_EXTENSIONS = new Set([".jpg", ".jpeg", ".png", ".webp", ".avif"]);
+const AUDIO_EXTENSIONS = new Set([".mp3", ".m4a", ".ogg", ".wav"]);
+
+const FEATURED_GALLERY_CODES = {
+  heroAndOg: "05757",
+  groom: "06574",
+  bride: "06391",
+};
+
+const projectRoot = process.cwd();
+const publicDir = path.join(projectRoot, "public");
+const optimizedRoot = path.join(publicDir, "optimized");
+const optimizedImagesDir = path.join(optimizedRoot, "images");
+const optimizedAudioDir = path.join(optimizedRoot, "audio");
+
+fs.mkdirSync(optimizedImagesDir, { recursive: true });
+fs.mkdirSync(optimizedAudioDir, { recursive: true });
+
+const keepOptimizedFiles = new Set();
+
+function readSortedFiles(dirPath, allowedExtensions) {
+  try {
+    if (!fs.existsSync(dirPath)) return [];
+    const entries = fs.readdirSync(dirPath, { withFileTypes: true });
+    return entries
+      .filter((entry) => {
+        if (!entry.isFile()) return false;
+        const ext = path.extname(entry.name).toLowerCase();
+        return allowedExtensions.has(ext);
+      })
+      .map((entry) => entry.name)
+      .sort((a, b) =>
+        a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" })
+      );
+  } catch {
+    return [];
+  }
+}
+
+function fileHash(fullPath, extraSalt = "") {
+  const stat = fs.statSync(fullPath);
+  const hash = crypto.createHash("md5");
+  hash.update(`${stat.size}:${Math.floor(stat.mtimeMs)}:${extraSalt}`);
+  return hash.digest("hex").slice(0, 10);
+}
+
+function safeSlug(filename) {
+  const base = path.parse(filename).name;
+  const ascii = base
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-zA-Z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .toLowerCase();
+  return ascii.slice(0, 36) || "media";
+}
+
+function formatMB(bytes) {
+  return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+}
+
+async function optimizeImage({
+  sourcePath,
+  prefix,
+  maxWidth = 1600,
+  maxHeight = 1600,
+  quality = 82,
+}) {
+  const originalSize = fs.statSync(sourcePath).size;
+  const hash = fileHash(sourcePath, `${maxWidth}x${maxHeight}:q${quality}:webp`);
+  const outName = `${prefix}-${safeSlug(path.basename(sourcePath))}-${hash}.webp`;
+  const outPath = path.join(optimizedImagesDir, outName);
+
+  keepOptimizedFiles.add(outPath);
+
+  if (!fs.existsSync(outPath)) {
+    await sharp(sourcePath)
+      .rotate()
+      .resize({
+        width: maxWidth,
+        height: maxHeight,
+        fit: "inside",
+        withoutEnlargement: true,
+      })
+      .webp({ quality, effort: 4 })
+      .toFile(outPath);
+  }
+
+  const optimizedSize = fs.statSync(outPath).size;
+  return {
+    url: `/optimized/images/${outName}`,
+    originalSize,
+    optimizedSize,
+  };
+}
+
+async function generateOgJpeg(sourcePath) {
+  const hash = fileHash(sourcePath, "og-1200x630-q85-north");
+  const outName = `og-cover-${hash}.jpg`;
+  const outPath = path.join(optimizedImagesDir, outName);
+
+  keepOptimizedFiles.add(outPath);
+
+  if (!fs.existsSync(outPath)) {
+    await sharp(sourcePath)
+      .rotate()
+      .resize({
+        width: 1200,
+        height: 630,
+        fit: "cover",
+        position: "north",
+      })
+      .jpeg({ quality: 85, mozjpeg: true })
+      .toFile(outPath);
+  }
+
+  return `/optimized/images/${outName}`;
+}
+
+function optimizeAudio(sourcePath, filename) {
+  const originalSize = fs.statSync(sourcePath).size;
+  const fallbackUrl = `/audio/${encodeURIComponent(filename)}`;
+
+  if (!ffmpegPath || !fs.existsSync(ffmpegPath)) {
+    return { url: fallbackUrl, originalSize, optimizedSize: originalSize };
+  }
+
+  const hash = fileHash(sourcePath, "mp3-128k-44100");
+  const outName = `bgm-${safeSlug(filename)}-${hash}.mp3`;
+  const outPath = path.join(optimizedAudioDir, outName);
+
+  keepOptimizedFiles.add(outPath);
+
+  if (!fs.existsSync(outPath)) {
+    try {
+      execFileSync(
+        ffmpegPath,
+        [
+          "-y",
+          "-i",
+          sourcePath,
+          "-vn",
+          "-ar",
+          "44100",
+          "-ac",
+          "2",
+          "-b:a",
+          "128k",
+          "-map_metadata",
+          "-1",
+          outPath,
+        ],
+        { stdio: "ignore" }
+      );
+    } catch {
+      if (fs.existsSync(outPath)) fs.unlinkSync(outPath);
+      return { url: fallbackUrl, originalSize, optimizedSize: originalSize };
+    }
+  }
+
+  const optimizedSize = fs.statSync(outPath).size;
+  if (optimizedSize >= originalSize) {
+    // Nếu file gốc đã nhẹ hơn bản nén lại thì dùng thẳng file gốc
+    keepOptimizedFiles.delete(outPath);
+    if (fs.existsSync(outPath)) fs.unlinkSync(outPath);
+    return { url: fallbackUrl, originalSize, optimizedSize: originalSize };
+  }
+
+  return {
+    url: `/optimized/audio/${outName}`,
+    originalSize,
+    optimizedSize,
+  };
+}
+
+function cleanupStaleFiles(dirPath) {
+  if (!fs.existsSync(dirPath)) return;
+  for (const entry of fs.readdirSync(dirPath, { withFileTypes: true })) {
+    if (!entry.isFile()) continue;
+    const full = path.join(dirPath, entry.name);
+    if (!keepOptimizedFiles.has(full)) {
+      fs.unlinkSync(full);
+    }
+  }
+}
+
+function findByPrefix(files, prefix) {
+  const lower = prefix.toLowerCase();
+  return files.find((name) => name.toLowerCase().startsWith(lower)) ?? null;
+}
+
+function findGalleryByCode(gallery, code) {
+  const lower = code.toLowerCase();
+  return gallery.find((item) => item.filename.toLowerCase().includes(lower)) ?? null;
+}
+
+async function main() {
+  let totalImgOrig = 0;
+  let totalImgOpt = 0;
+
+  const galleryDir = path.join(publicDir, "images", "gallery");
+  const heroDir = path.join(publicDir, "images", "hero");
+  const storyDir = path.join(publicDir, "images", "story");
+  const qrDir = path.join(publicDir, "images", "qr");
+  const audioDir = path.join(publicDir, "audio");
+
+  const galleryFiles = readSortedFiles(galleryDir, IMAGE_EXTENSIONS);
+  const heroFiles = readSortedFiles(heroDir, IMAGE_EXTENSIONS);
+  const storyFiles = readSortedFiles(storyDir, IMAGE_EXTENSIONS);
+  const qrFiles = readSortedFiles(qrDir, IMAGE_EXTENSIONS);
+  const audioFiles = readSortedFiles(audioDir, AUDIO_EXTENSIONS);
+
+  // 1. Optimize Gallery Photos
+  const gallery = [];
+  for (let i = 0; i < galleryFiles.length; i += 1) {
+    const filename = galleryFiles[i];
+    const sourcePath = path.join(galleryDir, filename);
+    const res = await optimizeImage({
+      sourcePath,
+      prefix: `g${String(i + 1).padStart(2, "0")}`,
+      maxWidth: 1600,
+      maxHeight: 1600,
+      quality: 82,
+    });
+    totalImgOrig += res.originalSize;
+    totalImgOpt += res.optimizedSize;
+    gallery.push({
+      src: res.url,
+      filename,
+      sourcePath,
+      alt: `Ảnh cưới Văn Sơn & Lan Hương #${i + 1}`,
+    });
+  }
+
+  // 2. Optimize Dedicated Hero / Story / QR Photos (if present)
+  const coverFile =
+    findByPrefix(heroFiles, "cover") ??
+    heroFiles.find(
+      (f) =>
+        !f.toLowerCase().startsWith("groom") &&
+        !f.toLowerCase().startsWith("bride") &&
+        !f.toLowerCase().startsWith("og-")
+    ) ??
+    null;
+
+  const groomHeroFile = findByPrefix(heroFiles, "groom");
+  const brideHeroFile = findByPrefix(heroFiles, "bride");
+  const ogFile = findByPrefix(heroFiles, "og-");
+
+  const dedicatedStoryPhotos = [];
+  for (let i = 0; i < storyFiles.length; i += 1) {
+    const filename = storyFiles[i];
+    const res = await optimizeImage({
+      sourcePath: path.join(storyDir, filename),
+      prefix: `story${String(i + 1).padStart(2, "0")}`,
+      maxWidth: 1400,
+      maxHeight: 1400,
+      quality: 84,
+    });
+    totalImgOrig += res.originalSize;
+    totalImgOpt += res.optimizedSize;
+    dedicatedStoryPhotos.push(res.url);
+  }
+
+  const groomQrFile = findByPrefix(qrFiles, "groom");
+  const brideQrFile = findByPrefix(qrFiles, "bride");
+
+  let groomQrUrl = null;
+  if (groomQrFile) {
+    const res = await optimizeImage({
+      sourcePath: path.join(qrDir, groomQrFile),
+      prefix: "qr-groom",
+      maxWidth: 900,
+      maxHeight: 1200,
+      quality: 92,
+    });
+    totalImgOrig += res.originalSize;
+    totalImgOpt += res.optimizedSize;
+    groomQrUrl = res.url;
+  }
+
+  let brideQrUrl = null;
+  if (brideQrFile) {
+    const res = await optimizeImage({
+      sourcePath: path.join(qrDir, brideQrFile),
+      prefix: "qr-bride",
+      maxWidth: 900,
+      maxHeight: 1200,
+      quality: 92,
+    });
+    totalImgOrig += res.originalSize;
+    totalImgOpt += res.optimizedSize;
+    brideQrUrl = res.url;
+  }
+
+  const heroFromGallery = findGalleryByCode(gallery, FEATURED_GALLERY_CODES.heroAndOg);
+  const groomFromGallery = findGalleryByCode(gallery, FEATURED_GALLERY_CODES.groom);
+  const brideFromGallery = findGalleryByCode(gallery, FEATURED_GALLERY_CODES.bride);
+
+  const excludedCodes = Object.values(FEATURED_GALLERY_CODES).map((c) =>
+    c.toLowerCase()
+  );
+  const couplePhotos = gallery.filter(
+    (item) =>
+      !excludedCodes.some((code) => item.filename.toLowerCase().includes(code))
+  );
+
+  const pickStoryFromCouple = () => {
+    const pool = couplePhotos.length >= 4 ? couplePhotos : gallery;
+    if (pool.length === 0) return [];
+    const indices = [0, 5, 10, 15].map((i) => Math.min(i, pool.length - 1));
+    return Array.from(new Set(indices)).map((idx) => pool[idx].src);
+  };
+
+  let resolvedHeroCover =
+    heroFromGallery?.src ?? couplePhotos[0]?.src ?? gallery[0]?.src ?? null;
+  let ogSourcePath =
+    heroFromGallery?.sourcePath ??
+    couplePhotos[0]?.sourcePath ??
+    gallery[0]?.sourcePath ??
+    null;
+
+  if (coverFile) {
+    const coverPath = path.join(heroDir, coverFile);
+    const res = await optimizeImage({
+      sourcePath: coverPath,
+      prefix: "hero-cover",
+      maxWidth: 1600,
+      maxHeight: 1800,
+      quality: 85,
+    });
+    totalImgOrig += res.originalSize;
+    totalImgOpt += res.optimizedSize;
+    resolvedHeroCover = res.url;
+    ogSourcePath = coverPath;
+  }
+
+  let resolvedGroomPhoto = groomFromGallery?.src ?? gallery[0]?.src ?? null;
+  if (groomHeroFile) {
+    const res = await optimizeImage({
+      sourcePath: path.join(heroDir, groomHeroFile),
+      prefix: "hero-groom",
+      maxWidth: 1000,
+      maxHeight: 1200,
+      quality: 84,
+    });
+    totalImgOrig += res.originalSize;
+    totalImgOpt += res.optimizedSize;
+    resolvedGroomPhoto = res.url;
+  }
+
+  let resolvedBridePhoto = brideFromGallery?.src ?? gallery[0]?.src ?? null;
+  if (brideHeroFile) {
+    const res = await optimizeImage({
+      sourcePath: path.join(heroDir, brideHeroFile),
+      prefix: "hero-bride",
+      maxWidth: 1000,
+      maxHeight: 1200,
+      quality: 84,
+    });
+    totalImgOrig += res.originalSize;
+    totalImgOpt += res.optimizedSize;
+    resolvedBridePhoto = res.url;
+  }
+
+  if (ogFile) {
+    ogSourcePath = path.join(heroDir, ogFile);
+  }
+
+  const resolvedOgCover = ogSourcePath
+    ? await generateOgJpeg(ogSourcePath)
+    : resolvedHeroCover;
+
+  // 3. Optimize Background Audio (128kbps MP3)
+  let audioUrl = null;
+  let audioSummary = "none";
+  if (audioFiles[0]) {
+    const audioRes = optimizeAudio(
+      path.join(audioDir, audioFiles[0]),
+      audioFiles[0]
+    );
+    audioUrl = audioRes.url;
+    audioSummary = `${formatMB(audioRes.originalSize)} -> ${formatMB(
+      audioRes.optimizedSize
+    )}`;
+  }
+
+  // Clean up stale optimized assets from older builds
+  cleanupStaleFiles(optimizedImagesDir);
+  cleanupStaleFiles(optimizedAudioDir);
+
+  const manifest = {
+    gallery: gallery.map(({ src, filename, alt }) => ({ src, filename, alt })),
+    heroCover: resolvedHeroCover,
+    groomPhoto: resolvedGroomPhoto,
+    bridePhoto: resolvedBridePhoto,
+    ogCover: resolvedOgCover,
+    storyPhotos:
+      dedicatedStoryPhotos.length > 0
+        ? dedicatedStoryPhotos
+        : pickStoryFromCouple(),
+    groomQr: groomQrUrl,
+    brideQr: brideQrUrl,
+    audioTrack: audioUrl,
+  };
+
+  const outDir = path.join(projectRoot, "src", "generated");
+  fs.mkdirSync(outDir, { recursive: true });
+  fs.writeFileSync(
+    path.join(outDir, "media-manifest.json"),
+    JSON.stringify(manifest, null, 2) + "\n",
+    "utf8"
+  );
+
+  console.log(
+    `[media-optimize] Images (${gallery.length} gallery + QR): ${formatMB(
+      totalImgOrig
+    )} -> ${formatMB(totalImgOpt)} | Audio: ${audioSummary} | OG: ${
+      resolvedOgCover || "none"
+    }`
+  );
+}
+
+main().catch((err) => {
+  console.error("[media-optimize] Failed:", err);
+  process.exit(1);
+});
