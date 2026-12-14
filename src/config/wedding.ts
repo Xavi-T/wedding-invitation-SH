@@ -39,6 +39,8 @@ export interface StoryMilestone {
   title: string;
   description: string;
   tag: string;
+  images: string[];
+  imageCaptions?: string[];
 }
 
 export interface GiftAccount {
@@ -175,40 +177,130 @@ export const weddingConfig = {
   } satisfies Record<FamilySide, FamilyInfo>,
 
   /**
-   * Câu chuyện tình yêu — bạn có thể tùy chỉnh nội dung, ngày tháng và thả ảnh vào public/images/story/01.jpg -> 04.jpg
+   * Câu chuyện tình yêu của Sơn & Hương (5 mốc thời gian).
+   * Đã ghép toàn bộ 28 ảnh kỷ niệm trong `public/images/story/` (+ 2 ảnh cưới chương cuối)
+   * theo đúng dòng thời gian sự kiện; tự động nén WebP siêu nhẹ lúc `prebuild`.
    */
   loveStory: [
     {
-      id: "first-meet",
-      date: "Lần Đầu Gặp Gỡ",
+      id: "banh-mi-29-tet",
+      date: "20/01/2023",
       tag: "Chương 01",
-      title: "Khoảnh khắc định mệnh",
+      title: 'Khởi đầu từ tiệm bánh mì và pha "suýt tạch"',
       description:
-        "Giữa muôn vàn ngã rẽ của cuộc sống, chúng mình đã gặp nhau một cách thật tự nhiên — để rồi từ ánh mắt đầu tiên ấy, mọi câu chuyện về sau đều mang tên nhau.",
+        'Chiều 29 Tết tại tiệm bánh mì nhà Xuân, một lời nhờ vả "se duyên" vu vơ đã mở đầu bằng pha phủ đầu cực gắt từ Hương: "Nhưng t không sản xuất chương trình kết bạn bốn phương nhé". May sao tín hiệu "bật đèn xanh" ngay sau đó đã cứu nguy kịp thời, mở đường cho Sơn mạnh dạn "lấn tới".',
+      images: [
+        "/images/story/tin nhắn đầu tiên.jpg",
+        "/images/story/tin nhắn suýt thì bị từ chối lần đầu.jpg",
+      ],
+      imageCaptions: [
+        "Tin nhắn đầu tiên mở đầu câu chuyện",
+        'Pha phủ đầu "suýt thì bị từ chối" lần đầu',
+      ],
     },
     {
-      id: "dating",
-      date: "Những Ngày Bên Nhau",
+      id: "chuyen-tau-do-danh",
+      date: "Tháng 02/2023",
       tag: "Chương 02",
-      title: "Cùng nhau trưởng thành",
+      title: 'Chuyến tàu "dỗ dành" và chiếc vòng đôi',
       description:
-        "Từ những buổi tối trò chuyện bất tận, những chuyến đi ngắn ngày cho đến những lần lặng lẽ sẻ chia, hai đứa nhận ra hạnh phúc lớn nhất chính là được là chính mình khi ở cạnh nhau.",
+        'Lần hẹn đầu tiên đành "việt vị" vì cô sinh viên năm cuối Y Hải Phòng kiệt sức sau ca trực. Chưa kịp gặp mặt đã vướng màn hờn dỗi qua tin nhắn, Sơn liền sáng sớm đạp xe ra ga Hà Nội, bắt tàu xuôi về Hải Phòng dỗ người thương. Nhờ "bà mối" Xuân làm trung gian, buổi xem phim tại AEON Lê Chân đã khép lại trọn vẹn khi chiếc vòng đôi ấp ủ bấy lâu chính thức được trao tay.',
+      images: [
+        "/images/story/tặng vòng cho bạn gái.jpg",
+        "/images/story/vé xem phim lần đầu với bạn gái.jpg",
+        "/images/story/ga hà nội.jpg",
+        "/images/story/đạp xe trời sáng sớm mùa đông trời còn tối.jpg",
+        "/images/story/quần áo giầy mới gọn gàng để chuẩn bị gặp bạn gái.jpg",
+        "/images/story/vé tàu lần 1.jpg",
+        "/images/story/cách nhau 5 phút nhưng không thể gặp.jpg",
+      ],
+      imageCaptions: [
+        "Chiếc vòng đôi chính thức được trao tay",
+        "Vé xem phim lần đầu tại AEON Lê Chân",
+        "Ga Hà Nội — khởi hành chuyến tàu dỗ dành",
+        "Đạp xe sáng sớm mùa đông trời còn tối",
+        "Quần áo, giày mới gọn gàng chuẩn bị gặp người thương",
+        "Tấm vé tàu đầu tiên xuôi về Hải Phòng",
+        "Lần hẹn đầu cách nhau 5 phút nhưng chưa thể gặp",
+      ],
     },
     {
-      id: "proposal",
-      date: "Lời Hứa Trăm Năm",
+      id: "nhung-chuyen-xe-kien-tri",
+      date: "2023 – 2025",
       tag: "Chương 03",
-      title: "Khoảnh khắc nói lời đồng ý",
+      title: "Những chuyến xe của sự kiên trì",
       description:
-        "Không cần những điều quá phô trương, chỉ cần một cái nắm tay thật chặt và lời hẹn ước cùng nhau đi qua mọi mùa nắng mưa của cuộc đời.",
+        "Từ những chuyến tàu Hà Nội – Hải Phòng, những chuyến xe sang Quảng Ninh kỳ thực tập, cho đến trọn vẹn 52 cuối tuần trên tuyến buýt 202 về Hải Dương suốt năm 2025. Dù nắng gắt hay mưa giông, lịch trình cuối tuần tìm về bên nhau của hai đứa chưa từng thay đổi một lần.",
+      images: [
+        "/images/story/đi tàu cùng bạn gái.jpg",
+        "/images/story/lần gặp tiếp theo.jpg",
+        "/images/story/chức mừng sinh nhật.jpg",
+        "/images/story/đạp xe.jpg",
+        "/images/story/vé tàu lần 2.jpg",
+        "/images/story/vé các lần gặp tiếp theo.jpg",
+      ],
+      imageCaptions: [
+        "Những chuyến tàu cùng nhau",
+        "Hẹn hò ở những lần gặp tiếp theo",
+        "Chúc mừng sinh nhật ấm áp bên nhau",
+        "Cùng nhau đạp xe tận hưởng cuối tuần",
+        "Vé tàu chuyến thứ 2",
+        "Bộ sưu tập vé của sự kiên trì tìm về bên nhau",
+      ],
     },
     {
-      id: "wedding-day",
-      date: "17 . 01 . 2027",
+      id: "loi-dong-y-duoi-day-bien",
+      date: "Tháng 09/2026",
       tag: "Chương 04",
+      title: "Lời đồng ý dưới đáy biển",
+      description:
+        'Sau bao hành trình thanh xuân qua Hạ Long, Đà Nẵng, Hội An, chuyến đi Nha Trang đã ghi dấu khoảnh khắc đặc biệt nhất: màn cầu hôn bất ngờ dưới lòng đại dương và cái gật đầu "không thể từ chối" của Hương.',
+      images: [
+        "/images/story/cầu hôn dưới biển.jpg",
+        "/images/story/đi chơi nha trang.jpg",
+        "/images/story/đi chơi hội an.jpg",
+        "/images/story/đi chơi bà nà hills.jpg",
+        "/images/story/đi chơi nha trang 2.jpg",
+        "/images/story/đi chơi hạ long.jpg",
+        "/images/story/đi chơi hạ long 2.jpg",
+        "/images/story/đợi đồ ăn ở hạ long.jpg",
+        "/images/story/đi chơi biển.jpg",
+        "/images/story/đi chơi ở biển.jpg",
+        "/images/story/tiếp tục đi chơi biển.jpg",
+        "/images/story/đi chơi ở biển tiếp .jpg",
+      ],
+      imageCaptions: [
+        "Khoảnh khắc cầu hôn bất ngờ dưới đáy biển Nha Trang",
+        "Kỷ niệm rực rỡ tại Nha Trang",
+        "Dạo bước phố cổ Hội An",
+        "Chuyến đi Bà Nà Hills – Đà Nẵng",
+        "Biển xanh nắng vàng Nha Trang",
+        "Thanh xuân bên nhau tại Hạ Long",
+        "Check-in Hạ Long",
+        "Khoảnh khắc đợi đồ ăn ở Hạ Long",
+        "Những chuyến đi biển đầy tiếng cười",
+        "Nắm tay nhau bên bờ biển",
+        "Tiếp tục hành trình đi biển",
+        "Thêm một mùa hè ngọt ngào bên biển",
+      ],
+    },
+    {
+      id: "ve-chung-mot-nha",
+      date: "16 – 17/01/2027",
+      tag: "Chương 05",
       title: "Về chung một nhà",
       description:
-        "Ngày hôm nay, trước sự chứng kiến của gia đình hai bên và những người thương yêu nhất, Văn Sơn & Lan Hương chính thức bước sang chương mới rực rỡ nhất của cuộc đời.",
+        "Hành trình yêu xa chính thức khép lại bằng một đám cưới ấm áp của Sơn & Hương. Từ hôm nay và mãi về sau, chúng mình sẽ cùng nhau xây dựng tổ ấm hạnh phúc dưới một mái nhà.",
+      images: [
+        "/images/gallery/Bản sao của ANH06294.JPG",
+        "/images/story/hai gia đình gặp nhau lần đầu.jpg",
+        "/images/gallery/Bản sao của ANH05777.JPG",
+      ],
+      imageCaptions: [
+        "Sơn & Hương — Về chung một mái nhà",
+        "Khoảnh khắc hai gia đình gặp mặt lần đầu",
+        "Sẵn sàng đón chào ngày chung đôi 16 – 17/01/2027",
+      ],
     },
   ] satisfies StoryMilestone[],
 

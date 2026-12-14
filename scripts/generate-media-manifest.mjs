@@ -273,19 +273,50 @@ async function main() {
   const brideHeroFile = findByPrefix(heroFiles, "bride");
   const ogFile = findByPrefix(heroFiles, "og-");
 
+  // Quét & tự nén toàn bộ ảnh kỷ niệm trong public/images/story/ (và tái dùng ảnh gallery nếu Story tham chiếu tới)
+  const normalizeKey = (v) => v.normalize("NFC").toLowerCase();
+  const storyImageMap = {};
+
+  for (const item of gallery) {
+    storyImageMap[normalizeKey(`/images/gallery/${item.filename}`)] = {
+      src: item.src,
+      thumbSrc: item.thumbSrc,
+      width: item.width,
+      height: item.height,
+    };
+  }
+
   const dedicatedStoryPhotos = [];
   for (let i = 0; i < storyFiles.length; i += 1) {
     const filename = storyFiles[i];
-    const res = await optimizeImage({
-      sourcePath: path.join(storyDir, filename),
-      prefix: `story${String(i + 1).padStart(2, "0")}`,
-      maxWidth: 900,
-      maxHeight: 1125,
-      quality: 80,
+    const sourcePath = path.join(storyDir, filename);
+    const fullRes = await optimizeImage({
+      sourcePath,
+      prefix: `s${String(i + 1).padStart(2, "0")}`,
+      maxWidth: 1440,
+      maxHeight: 1440,
+      quality: 82,
     });
-    totalImgOrig += res.originalSize;
-    totalImgOpt += res.optimizedSize;
-    dedicatedStoryPhotos.push(res.url);
+    const thumbRes = await optimizeImage({
+      sourcePath,
+      prefix: `st${String(i + 1).padStart(2, "0")}`,
+      maxWidth: 640,
+      maxHeight: 800,
+      quality: 78,
+    });
+    totalImgOrig += fullRes.originalSize;
+    totalImgOpt += fullRes.optimizedSize;
+    totalThumbOpt += thumbRes.optimizedSize;
+    dedicatedStoryPhotos.push(thumbRes.url);
+
+    const asset = {
+      src: fullRes.url,
+      thumbSrc: thumbRes.url,
+      width: thumbRes.width,
+      height: thumbRes.height,
+    };
+    storyImageMap[normalizeKey(`/images/story/${filename}`)] = asset;
+    storyImageMap[normalizeKey(path.parse(filename).name)] = asset;
   }
 
   const groomQrFile = findByPrefix(qrFiles, "groom");
@@ -448,6 +479,7 @@ async function main() {
       dedicatedStoryPhotos.length > 0
         ? dedicatedStoryPhotos
         : pickStoryFromCouple(),
+    storyImageMap,
     groomQr: groomQrUrl,
     brideQr: brideQrUrl,
     audioTrack: audioUrl,

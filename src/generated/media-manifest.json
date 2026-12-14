@@ -166,11 +166,493 @@
   "bridePhoto": "/optimized/images/t14-ban-sao-cua-anh06391-1f15f3299b.webp",
   "ogCover": "/optimized/images/og-cover-f8d1171a19.jpg",
   "storyPhotos": [
-    "/optimized/images/t01-ban-sao-cua-anh05684-35447ce68d.webp",
-    "/optimized/images/t07-ban-sao-cua-anh05840-6f568c8a2e.webp",
-    "/optimized/images/t12-ban-sao-cua-anh06331-6e7084169d.webp",
-    "/optimized/images/t18-ban-sao-cua-anh06530-4a470c11b9.webp"
+    "/optimized/images/st01-cach-nhau-5-phut-nhung-khong-the-gap-e77053b022.webp",
+    "/optimized/images/st02-cau-hon-duoi-bien-a8115516fb.webp",
+    "/optimized/images/st03-chuc-mung-sinh-nhat-164f56bf57.webp",
+    "/optimized/images/st04-ap-xe-troi-sang-som-mua-ong-troi-con-a8a3d49032.webp",
+    "/optimized/images/st05-ap-xe-30521e8285.webp",
+    "/optimized/images/st06-i-choi-ba-na-hills-397b4c983c.webp",
+    "/optimized/images/st07-i-choi-bien-79cabd093e.webp",
+    "/optimized/images/st08-i-choi-ha-long-2-e2c60baf04.webp",
+    "/optimized/images/st09-i-choi-ha-long-631734f2d6.webp",
+    "/optimized/images/st10-i-choi-hoi-an-43cd889f45.webp",
+    "/optimized/images/st11-i-choi-nha-trang-2-0c8913b042.webp",
+    "/optimized/images/st12-i-choi-nha-trang-47ecbb05ec.webp",
+    "/optimized/images/st13-i-choi-o-bien-tiep-c2c3a10762.webp",
+    "/optimized/images/st14-i-choi-o-bien-1588229927.webp",
+    "/optimized/images/st15-i-tau-cung-ban-gai-806b5d46ad.webp",
+    "/optimized/images/st16-oi-o-an-o-ha-long-1d4533ca5a.webp",
+    "/optimized/images/st17-ga-ha-noi-bba26b81b3.webp",
+    "/optimized/images/st18-hai-gia-inh-gap-nhau-lan-au-8e02d698e2.webp",
+    "/optimized/images/st19-lan-gap-tiep-theo-f323a973a5.webp",
+    "/optimized/images/st20-quan-ao-giay-moi-gon-gang-e-chuan-bi-a8c9eb5acf.webp",
+    "/optimized/images/st21-tang-vong-cho-ban-gai-2521201777.webp",
+    "/optimized/images/st22-tiep-tuc-i-choi-bien-c1c604e817.webp",
+    "/optimized/images/st23-tin-nhan-au-tien-79ed71b549.webp",
+    "/optimized/images/st24-tin-nhan-suyt-thi-bi-tu-choi-lan-au-f154648f75.webp",
+    "/optimized/images/st25-ve-cac-lan-gap-tiep-theo-6c2fed5a9b.webp",
+    "/optimized/images/st26-ve-tau-lan-1-afcca92a07.webp",
+    "/optimized/images/st27-ve-tau-lan-2-2e3417d949.webp",
+    "/optimized/images/st28-ve-xem-phim-lan-au-voi-ban-gai-5f66224c14.webp"
   ],
+  "storyImageMap": {
+    "/images/gallery/bản sao của anh05684.jpg": {
+      "src": "/optimized/images/g01-ban-sao-cua-anh05684-407787f7b3.webp",
+      "thumbSrc": "/optimized/images/t01-ban-sao-cua-anh05684-35447ce68d.webp",
+      "width": 533,
+      "height": 800
+    },
+    "/images/gallery/bản sao của anh05734.jpg": {
+      "src": "/optimized/images/g02-ban-sao-cua-anh05734-a6279c801c.webp",
+      "thumbSrc": "/optimized/images/t02-ban-sao-cua-anh05734-ed4fd19a88.webp",
+      "width": 533,
+      "height": 800
+    },
+    "/images/gallery/bản sao của anh05757.jpg": {
+      "src": "/optimized/images/g03-ban-sao-cua-anh05757-8d06adb0df.webp",
+      "thumbSrc": "/optimized/images/t03-ban-sao-cua-anh05757-070a82a471.webp",
+      "width": 533,
+      "height": 800
+    },
+    "/images/gallery/bản sao của anh05764.jpg": {
+      "src": "/optimized/images/g04-ban-sao-cua-anh05764-a00aaed692.webp",
+      "thumbSrc": "/optimized/images/t04-ban-sao-cua-anh05764-2b1d18b96b.webp",
+      "width": 533,
+      "height": 800
+    },
+    "/images/gallery/bản sao của anh05777.jpg": {
+      "src": "/optimized/images/g05-ban-sao-cua-anh05777-2a5f11f611.webp",
+      "thumbSrc": "/optimized/images/t05-ban-sao-cua-anh05777-84b969ee1a.webp",
+      "width": 640,
+      "height": 427
+    },
+    "/images/gallery/bản sao của anh05793.jpg": {
+      "src": "/optimized/images/g06-ban-sao-cua-anh05793-011eb8c50e.webp",
+      "thumbSrc": "/optimized/images/t06-ban-sao-cua-anh05793-35889ecca5.webp",
+      "width": 533,
+      "height": 800
+    },
+    "/images/gallery/bản sao của anh05840.jpg": {
+      "src": "/optimized/images/g07-ban-sao-cua-anh05840-20352c7f90.webp",
+      "thumbSrc": "/optimized/images/t07-ban-sao-cua-anh05840-6f568c8a2e.webp",
+      "width": 533,
+      "height": 800
+    },
+    "/images/gallery/bản sao của anh05901.jpg": {
+      "src": "/optimized/images/g08-ban-sao-cua-anh05901-463c338616.webp",
+      "thumbSrc": "/optimized/images/t08-ban-sao-cua-anh05901-9cd24e3753.webp",
+      "width": 533,
+      "height": 800
+    },
+    "/images/gallery/bản sao của anh05996.jpg": {
+      "src": "/optimized/images/g09-ban-sao-cua-anh05996-95ce3586fb.webp",
+      "thumbSrc": "/optimized/images/t09-ban-sao-cua-anh05996-f6597b7256.webp",
+      "width": 533,
+      "height": 800
+    },
+    "/images/gallery/bản sao của anh06294.jpg": {
+      "src": "/optimized/images/g10-ban-sao-cua-anh06294-9186244bd0.webp",
+      "thumbSrc": "/optimized/images/t10-ban-sao-cua-anh06294-a7225e3106.webp",
+      "width": 640,
+      "height": 427
+    },
+    "/images/gallery/bản sao của anh06320.jpg": {
+      "src": "/optimized/images/g11-ban-sao-cua-anh06320-192f35cdee.webp",
+      "thumbSrc": "/optimized/images/t11-ban-sao-cua-anh06320-a5cae44555.webp",
+      "width": 533,
+      "height": 800
+    },
+    "/images/gallery/bản sao của anh06331.jpg": {
+      "src": "/optimized/images/g12-ban-sao-cua-anh06331-d1a7514a73.webp",
+      "thumbSrc": "/optimized/images/t12-ban-sao-cua-anh06331-6e7084169d.webp",
+      "width": 533,
+      "height": 800
+    },
+    "/images/gallery/bản sao của anh06361.jpg": {
+      "src": "/optimized/images/g13-ban-sao-cua-anh06361-e95e7f4893.webp",
+      "thumbSrc": "/optimized/images/t13-ban-sao-cua-anh06361-4fd3189a82.webp",
+      "width": 533,
+      "height": 800
+    },
+    "/images/gallery/bản sao của anh06391.jpg": {
+      "src": "/optimized/images/g14-ban-sao-cua-anh06391-c5ee1d46ea.webp",
+      "thumbSrc": "/optimized/images/t14-ban-sao-cua-anh06391-1f15f3299b.webp",
+      "width": 533,
+      "height": 800
+    },
+    "/images/gallery/bản sao của anh06424.jpg": {
+      "src": "/optimized/images/g15-ban-sao-cua-anh06424-eff3896f48.webp",
+      "thumbSrc": "/optimized/images/t15-ban-sao-cua-anh06424-0a5823ec0f.webp",
+      "width": 533,
+      "height": 800
+    },
+    "/images/gallery/bản sao của anh06451.jpg": {
+      "src": "/optimized/images/g16-ban-sao-cua-anh06451-21e3f18352.webp",
+      "thumbSrc": "/optimized/images/t16-ban-sao-cua-anh06451-dc84d46ea0.webp",
+      "width": 533,
+      "height": 800
+    },
+    "/images/gallery/bản sao của anh06501.jpg": {
+      "src": "/optimized/images/g17-ban-sao-cua-anh06501-5726c93682.webp",
+      "thumbSrc": "/optimized/images/t17-ban-sao-cua-anh06501-ac61dd0d08.webp",
+      "width": 533,
+      "height": 800
+    },
+    "/images/gallery/bản sao của anh06530.jpg": {
+      "src": "/optimized/images/g18-ban-sao-cua-anh06530-a3952e9449.webp",
+      "thumbSrc": "/optimized/images/t18-ban-sao-cua-anh06530-4a470c11b9.webp",
+      "width": 533,
+      "height": 800
+    },
+    "/images/gallery/bản sao của anh06560.jpg": {
+      "src": "/optimized/images/g19-ban-sao-cua-anh06560-8e3edb35ed.webp",
+      "thumbSrc": "/optimized/images/t19-ban-sao-cua-anh06560-c82bb5599a.webp",
+      "width": 533,
+      "height": 800
+    },
+    "/images/gallery/bản sao của anh06574.jpg": {
+      "src": "/optimized/images/g20-ban-sao-cua-anh06574-8b213cf266.webp",
+      "thumbSrc": "/optimized/images/t20-ban-sao-cua-anh06574-60f2b8d5f8.webp",
+      "width": 533,
+      "height": 800
+    },
+    "/images/story/cách nhau 5 phút nhưng không thể gặp.jpg": {
+      "src": "/optimized/images/s01-cach-nhau-5-phut-nhung-khong-the-gap-1a206d1982.webp",
+      "thumbSrc": "/optimized/images/st01-cach-nhau-5-phut-nhung-khong-the-gap-e77053b022.webp",
+      "width": 369,
+      "height": 800
+    },
+    "cách nhau 5 phút nhưng không thể gặp": {
+      "src": "/optimized/images/s01-cach-nhau-5-phut-nhung-khong-the-gap-1a206d1982.webp",
+      "thumbSrc": "/optimized/images/st01-cach-nhau-5-phut-nhung-khong-the-gap-e77053b022.webp",
+      "width": 369,
+      "height": 800
+    },
+    "/images/story/cầu hôn dưới biển.jpg": {
+      "src": "/optimized/images/s02-cau-hon-duoi-bien-556dc4d346.webp",
+      "thumbSrc": "/optimized/images/st02-cau-hon-duoi-bien-a8115516fb.webp",
+      "width": 640,
+      "height": 332
+    },
+    "cầu hôn dưới biển": {
+      "src": "/optimized/images/s02-cau-hon-duoi-bien-556dc4d346.webp",
+      "thumbSrc": "/optimized/images/st02-cau-hon-duoi-bien-a8115516fb.webp",
+      "width": 640,
+      "height": 332
+    },
+    "/images/story/chức mừng sinh nhật.jpg": {
+      "src": "/optimized/images/s03-chuc-mung-sinh-nhat-6648454610.webp",
+      "thumbSrc": "/optimized/images/st03-chuc-mung-sinh-nhat-164f56bf57.webp",
+      "width": 450,
+      "height": 800
+    },
+    "chức mừng sinh nhật": {
+      "src": "/optimized/images/s03-chuc-mung-sinh-nhat-6648454610.webp",
+      "thumbSrc": "/optimized/images/st03-chuc-mung-sinh-nhat-164f56bf57.webp",
+      "width": 450,
+      "height": 800
+    },
+    "/images/story/đạp xe trời sáng sớm mùa đông trời còn tối.jpg": {
+      "src": "/optimized/images/s04-ap-xe-troi-sang-som-mua-ong-troi-con-b2e3e2feee.webp",
+      "thumbSrc": "/optimized/images/st04-ap-xe-troi-sang-som-mua-ong-troi-con-a8a3d49032.webp",
+      "width": 450,
+      "height": 800
+    },
+    "đạp xe trời sáng sớm mùa đông trời còn tối": {
+      "src": "/optimized/images/s04-ap-xe-troi-sang-som-mua-ong-troi-con-b2e3e2feee.webp",
+      "thumbSrc": "/optimized/images/st04-ap-xe-troi-sang-som-mua-ong-troi-con-a8a3d49032.webp",
+      "width": 450,
+      "height": 800
+    },
+    "/images/story/đạp xe.jpg": {
+      "src": "/optimized/images/s05-ap-xe-f06231bdeb.webp",
+      "thumbSrc": "/optimized/images/st05-ap-xe-30521e8285.webp",
+      "width": 600,
+      "height": 800
+    },
+    "đạp xe": {
+      "src": "/optimized/images/s05-ap-xe-f06231bdeb.webp",
+      "thumbSrc": "/optimized/images/st05-ap-xe-30521e8285.webp",
+      "width": 600,
+      "height": 800
+    },
+    "/images/story/đi chơi bà nà hills.jpg": {
+      "src": "/optimized/images/s06-i-choi-ba-na-hills-827581ca22.webp",
+      "thumbSrc": "/optimized/images/st06-i-choi-ba-na-hills-397b4c983c.webp",
+      "width": 640,
+      "height": 480
+    },
+    "đi chơi bà nà hills": {
+      "src": "/optimized/images/s06-i-choi-ba-na-hills-827581ca22.webp",
+      "thumbSrc": "/optimized/images/st06-i-choi-ba-na-hills-397b4c983c.webp",
+      "width": 640,
+      "height": 480
+    },
+    "/images/story/đi chơi biển.jpg": {
+      "src": "/optimized/images/s07-i-choi-bien-70e78f7a9c.webp",
+      "thumbSrc": "/optimized/images/st07-i-choi-bien-79cabd093e.webp",
+      "width": 640,
+      "height": 480
+    },
+    "đi chơi biển": {
+      "src": "/optimized/images/s07-i-choi-bien-70e78f7a9c.webp",
+      "thumbSrc": "/optimized/images/st07-i-choi-bien-79cabd093e.webp",
+      "width": 640,
+      "height": 480
+    },
+    "/images/story/đi chơi hạ long 2.jpg": {
+      "src": "/optimized/images/s08-i-choi-ha-long-2-2e109e9028.webp",
+      "thumbSrc": "/optimized/images/st08-i-choi-ha-long-2-e2c60baf04.webp",
+      "width": 600,
+      "height": 800
+    },
+    "đi chơi hạ long 2": {
+      "src": "/optimized/images/s08-i-choi-ha-long-2-2e109e9028.webp",
+      "thumbSrc": "/optimized/images/st08-i-choi-ha-long-2-e2c60baf04.webp",
+      "width": 600,
+      "height": 800
+    },
+    "/images/story/đi chơi hạ long.jpg": {
+      "src": "/optimized/images/s09-i-choi-ha-long-d979ae7767.webp",
+      "thumbSrc": "/optimized/images/st09-i-choi-ha-long-631734f2d6.webp",
+      "width": 369,
+      "height": 800
+    },
+    "đi chơi hạ long": {
+      "src": "/optimized/images/s09-i-choi-ha-long-d979ae7767.webp",
+      "thumbSrc": "/optimized/images/st09-i-choi-ha-long-631734f2d6.webp",
+      "width": 369,
+      "height": 800
+    },
+    "/images/story/đi chơi hội an.jpg": {
+      "src": "/optimized/images/s10-i-choi-hoi-an-9275e7afc0.webp",
+      "thumbSrc": "/optimized/images/st10-i-choi-hoi-an-43cd889f45.webp",
+      "width": 640,
+      "height": 296
+    },
+    "đi chơi hội an": {
+      "src": "/optimized/images/s10-i-choi-hoi-an-9275e7afc0.webp",
+      "thumbSrc": "/optimized/images/st10-i-choi-hoi-an-43cd889f45.webp",
+      "width": 640,
+      "height": 296
+    },
+    "/images/story/đi chơi nha trang 2.jpg": {
+      "src": "/optimized/images/s11-i-choi-nha-trang-2-e2c45a61a9.webp",
+      "thumbSrc": "/optimized/images/st11-i-choi-nha-trang-2-0c8913b042.webp",
+      "width": 566,
+      "height": 800
+    },
+    "đi chơi nha trang 2": {
+      "src": "/optimized/images/s11-i-choi-nha-trang-2-e2c45a61a9.webp",
+      "thumbSrc": "/optimized/images/st11-i-choi-nha-trang-2-0c8913b042.webp",
+      "width": 566,
+      "height": 800
+    },
+    "/images/story/đi chơi nha trang.jpg": {
+      "src": "/optimized/images/s12-i-choi-nha-trang-a478bc944e.webp",
+      "thumbSrc": "/optimized/images/st12-i-choi-nha-trang-47ecbb05ec.webp",
+      "width": 600,
+      "height": 800
+    },
+    "đi chơi nha trang": {
+      "src": "/optimized/images/s12-i-choi-nha-trang-a478bc944e.webp",
+      "thumbSrc": "/optimized/images/st12-i-choi-nha-trang-47ecbb05ec.webp",
+      "width": 600,
+      "height": 800
+    },
+    "/images/story/đi chơi ở biển tiếp .jpg": {
+      "src": "/optimized/images/s13-i-choi-o-bien-tiep-28413dc6de.webp",
+      "thumbSrc": "/optimized/images/st13-i-choi-o-bien-tiep-c2c3a10762.webp",
+      "width": 600,
+      "height": 800
+    },
+    "đi chơi ở biển tiếp ": {
+      "src": "/optimized/images/s13-i-choi-o-bien-tiep-28413dc6de.webp",
+      "thumbSrc": "/optimized/images/st13-i-choi-o-bien-tiep-c2c3a10762.webp",
+      "width": 600,
+      "height": 800
+    },
+    "/images/story/đi chơi ở biển.jpg": {
+      "src": "/optimized/images/s14-i-choi-o-bien-a2b8c9cca8.webp",
+      "thumbSrc": "/optimized/images/st14-i-choi-o-bien-1588229927.webp",
+      "width": 640,
+      "height": 480
+    },
+    "đi chơi ở biển": {
+      "src": "/optimized/images/s14-i-choi-o-bien-a2b8c9cca8.webp",
+      "thumbSrc": "/optimized/images/st14-i-choi-o-bien-1588229927.webp",
+      "width": 640,
+      "height": 480
+    },
+    "/images/story/đi tàu cùng bạn gái.jpg": {
+      "src": "/optimized/images/s15-i-tau-cung-ban-gai-28f3d0d6e5.webp",
+      "thumbSrc": "/optimized/images/st15-i-tau-cung-ban-gai-806b5d46ad.webp",
+      "width": 600,
+      "height": 800
+    },
+    "đi tàu cùng bạn gái": {
+      "src": "/optimized/images/s15-i-tau-cung-ban-gai-28f3d0d6e5.webp",
+      "thumbSrc": "/optimized/images/st15-i-tau-cung-ban-gai-806b5d46ad.webp",
+      "width": 600,
+      "height": 800
+    },
+    "/images/story/đợi đồ ăn ở hạ long.jpg": {
+      "src": "/optimized/images/s16-oi-o-an-o-ha-long-dcbb2fec16.webp",
+      "thumbSrc": "/optimized/images/st16-oi-o-an-o-ha-long-1d4533ca5a.webp",
+      "width": 600,
+      "height": 800
+    },
+    "đợi đồ ăn ở hạ long": {
+      "src": "/optimized/images/s16-oi-o-an-o-ha-long-dcbb2fec16.webp",
+      "thumbSrc": "/optimized/images/st16-oi-o-an-o-ha-long-1d4533ca5a.webp",
+      "width": 600,
+      "height": 800
+    },
+    "/images/story/ga hà nội.jpg": {
+      "src": "/optimized/images/s17-ga-ha-noi-6675331ee5.webp",
+      "thumbSrc": "/optimized/images/st17-ga-ha-noi-bba26b81b3.webp",
+      "width": 450,
+      "height": 800
+    },
+    "ga hà nội": {
+      "src": "/optimized/images/s17-ga-ha-noi-6675331ee5.webp",
+      "thumbSrc": "/optimized/images/st17-ga-ha-noi-bba26b81b3.webp",
+      "width": 450,
+      "height": 800
+    },
+    "/images/story/hai gia đình gặp nhau lần đầu.jpg": {
+      "src": "/optimized/images/s18-hai-gia-inh-gap-nhau-lan-au-3624e27ab2.webp",
+      "thumbSrc": "/optimized/images/st18-hai-gia-inh-gap-nhau-lan-au-8e02d698e2.webp",
+      "width": 600,
+      "height": 800
+    },
+    "hai gia đình gặp nhau lần đầu": {
+      "src": "/optimized/images/s18-hai-gia-inh-gap-nhau-lan-au-3624e27ab2.webp",
+      "thumbSrc": "/optimized/images/st18-hai-gia-inh-gap-nhau-lan-au-8e02d698e2.webp",
+      "width": 600,
+      "height": 800
+    },
+    "/images/story/lần gặp tiếp theo.jpg": {
+      "src": "/optimized/images/s19-lan-gap-tiep-theo-38d6428c9a.webp",
+      "thumbSrc": "/optimized/images/st19-lan-gap-tiep-theo-f323a973a5.webp",
+      "width": 600,
+      "height": 800
+    },
+    "lần gặp tiếp theo": {
+      "src": "/optimized/images/s19-lan-gap-tiep-theo-38d6428c9a.webp",
+      "thumbSrc": "/optimized/images/st19-lan-gap-tiep-theo-f323a973a5.webp",
+      "width": 600,
+      "height": 800
+    },
+    "/images/story/quần áo giầy mới gọn gàng để chuẩn bị gặp bạn gái.jpg": {
+      "src": "/optimized/images/s20-quan-ao-giay-moi-gon-gang-e-chuan-bi-6293b22e4c.webp",
+      "thumbSrc": "/optimized/images/st20-quan-ao-giay-moi-gon-gang-e-chuan-bi-a8c9eb5acf.webp",
+      "width": 600,
+      "height": 800
+    },
+    "quần áo giầy mới gọn gàng để chuẩn bị gặp bạn gái": {
+      "src": "/optimized/images/s20-quan-ao-giay-moi-gon-gang-e-chuan-bi-6293b22e4c.webp",
+      "thumbSrc": "/optimized/images/st20-quan-ao-giay-moi-gon-gang-e-chuan-bi-a8c9eb5acf.webp",
+      "width": 600,
+      "height": 800
+    },
+    "/images/story/tặng vòng cho bạn gái.jpg": {
+      "src": "/optimized/images/s21-tang-vong-cho-ban-gai-29ca615fff.webp",
+      "thumbSrc": "/optimized/images/st21-tang-vong-cho-ban-gai-2521201777.webp",
+      "width": 600,
+      "height": 800
+    },
+    "tặng vòng cho bạn gái": {
+      "src": "/optimized/images/s21-tang-vong-cho-ban-gai-29ca615fff.webp",
+      "thumbSrc": "/optimized/images/st21-tang-vong-cho-ban-gai-2521201777.webp",
+      "width": 600,
+      "height": 800
+    },
+    "/images/story/tiếp tục đi chơi biển.jpg": {
+      "src": "/optimized/images/s22-tiep-tuc-i-choi-bien-c7ec431bb5.webp",
+      "thumbSrc": "/optimized/images/st22-tiep-tuc-i-choi-bien-c1c604e817.webp",
+      "width": 640,
+      "height": 480
+    },
+    "tiếp tục đi chơi biển": {
+      "src": "/optimized/images/s22-tiep-tuc-i-choi-bien-c7ec431bb5.webp",
+      "thumbSrc": "/optimized/images/st22-tiep-tuc-i-choi-bien-c1c604e817.webp",
+      "width": 640,
+      "height": 480
+    },
+    "/images/story/tin nhắn đầu tiên.jpg": {
+      "src": "/optimized/images/s23-tin-nhan-au-tien-46229eadd1.webp",
+      "thumbSrc": "/optimized/images/st23-tin-nhan-au-tien-79ed71b549.webp",
+      "width": 640,
+      "height": 448
+    },
+    "tin nhắn đầu tiên": {
+      "src": "/optimized/images/s23-tin-nhan-au-tien-46229eadd1.webp",
+      "thumbSrc": "/optimized/images/st23-tin-nhan-au-tien-79ed71b549.webp",
+      "width": 640,
+      "height": 448
+    },
+    "/images/story/tin nhắn suýt thì bị từ chối lần đầu.jpg": {
+      "src": "/optimized/images/s24-tin-nhan-suyt-thi-bi-tu-choi-lan-au-8a6ceb731c.webp",
+      "thumbSrc": "/optimized/images/st24-tin-nhan-suyt-thi-bi-tu-choi-lan-au-f154648f75.webp",
+      "width": 640,
+      "height": 573
+    },
+    "tin nhắn suýt thì bị từ chối lần đầu": {
+      "src": "/optimized/images/s24-tin-nhan-suyt-thi-bi-tu-choi-lan-au-8a6ceb731c.webp",
+      "thumbSrc": "/optimized/images/st24-tin-nhan-suyt-thi-bi-tu-choi-lan-au-f154648f75.webp",
+      "width": 640,
+      "height": 573
+    },
+    "/images/story/vé các lần gặp tiếp theo.jpg": {
+      "src": "/optimized/images/s25-ve-cac-lan-gap-tiep-theo-f2f1dcf40d.webp",
+      "thumbSrc": "/optimized/images/st25-ve-cac-lan-gap-tiep-theo-6c2fed5a9b.webp",
+      "width": 369,
+      "height": 800
+    },
+    "vé các lần gặp tiếp theo": {
+      "src": "/optimized/images/s25-ve-cac-lan-gap-tiep-theo-f2f1dcf40d.webp",
+      "thumbSrc": "/optimized/images/st25-ve-cac-lan-gap-tiep-theo-6c2fed5a9b.webp",
+      "width": 369,
+      "height": 800
+    },
+    "/images/story/vé tàu lần 1.jpg": {
+      "src": "/optimized/images/s26-ve-tau-lan-1-285ed34d91.webp",
+      "thumbSrc": "/optimized/images/st26-ve-tau-lan-1-afcca92a07.webp",
+      "width": 369,
+      "height": 800
+    },
+    "vé tàu lần 1": {
+      "src": "/optimized/images/s26-ve-tau-lan-1-285ed34d91.webp",
+      "thumbSrc": "/optimized/images/st26-ve-tau-lan-1-afcca92a07.webp",
+      "width": 369,
+      "height": 800
+    },
+    "/images/story/vé tàu lần 2.jpg": {
+      "src": "/optimized/images/s27-ve-tau-lan-2-92b164603a.webp",
+      "thumbSrc": "/optimized/images/st27-ve-tau-lan-2-2e3417d949.webp",
+      "width": 369,
+      "height": 800
+    },
+    "vé tàu lần 2": {
+      "src": "/optimized/images/s27-ve-tau-lan-2-92b164603a.webp",
+      "thumbSrc": "/optimized/images/st27-ve-tau-lan-2-2e3417d949.webp",
+      "width": 369,
+      "height": 800
+    },
+    "/images/story/vé xem phim lần đầu với bạn gái.jpg": {
+      "src": "/optimized/images/s28-ve-xem-phim-lan-au-voi-ban-gai-02e2e6d4c0.webp",
+      "thumbSrc": "/optimized/images/st28-ve-xem-phim-lan-au-voi-ban-gai-5f66224c14.webp",
+      "width": 600,
+      "height": 800
+    },
+    "vé xem phim lần đầu với bạn gái": {
+      "src": "/optimized/images/s28-ve-xem-phim-lan-au-voi-ban-gai-02e2e6d4c0.webp",
+      "thumbSrc": "/optimized/images/st28-ve-xem-phim-lan-au-voi-ban-gai-5f66224c14.webp",
+      "width": 600,
+      "height": 800
+    }
+  },
   "groomQr": "/optimized/images/qr-groom-groom-qr-a6234dc192.webp",
   "brideQr": "/optimized/images/qr-bride-bride-qr-54832c8739.webp",
   "audioTrack": "/optimized/audio/bgm-music-302ce5069a.mp3"

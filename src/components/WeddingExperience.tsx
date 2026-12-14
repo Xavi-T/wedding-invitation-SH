@@ -60,7 +60,7 @@ export function WeddingExperience({
             bridePhoto={media.bridePhoto}
           />
 
-          <LoveStoryTimeline storyPhotos={media.storyPhotos} />
+          <LoveStoryTimeline storyImageMap={media.storyImageMap} />
 
           <EventsSection invitation={invitation} />
 

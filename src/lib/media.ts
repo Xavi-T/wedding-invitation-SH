@@ -25,6 +25,13 @@ export interface GalleryPhoto {
   alt: string;
 }
 
+export interface StoryMediaAsset {
+  src: string;
+  thumbSrc: string;
+  width: number;
+  height: number;
+}
+
 export interface MediaManifest {
   gallery: GalleryPhoto[];
   heroCover: string | null;
@@ -32,6 +39,7 @@ export interface MediaManifest {
   bridePhoto: string | null;
   ogCover: string | null;
   storyPhotos: string[];
+  storyImageMap?: Record<string, StoryMediaAsset>;
   groomQr: string | null;
   brideQr: string | null;
   audioTrack: string | null;
@@ -63,6 +71,34 @@ function findByPrefix(files: string[], prefix: string): string | null {
 function findGalleryByCode(gallery: GalleryPhoto[], code: string): GalleryPhoto | null {
   const lower = code.toLowerCase();
   return gallery.find((item) => item.filename.toLowerCase().includes(lower)) ?? null;
+}
+
+function normalizeMediaKey(value: string): string {
+  return value.normalize("NFC").toLowerCase();
+}
+
+function resolveStoryMapInDir(publicDir: string): Record<string, StoryMediaAsset> {
+  const result: Record<string, StoryMediaAsset> = {};
+  const searchDirs = [
+    { abs: path.join(publicDir, "images", "story"), urlPrefix: "/images/story" },
+    { abs: path.join(publicDir, "images", "gallery"), urlPrefix: "/images/gallery" },
+    { abs: path.join(publicDir, "images"), urlPrefix: "/images" },
+  ];
+
+  for (const dir of searchDirs) {
+    const files = readSortedFiles(dir.abs, IMAGE_EXTENSIONS);
+    for (const file of files) {
+      const url = `${dir.urlPrefix}/${encodeURIComponent(file)}`;
+      const asset: StoryMediaAsset = {
+        src: url,
+        thumbSrc: url,
+        width: 800,
+        height: 1000,
+      };
+      result[normalizeMediaKey(`${dir.urlPrefix}/${file}`)] = asset;
+    }
+  }
+  return result;
 }
 
 export function getMediaManifest(): MediaManifest {
@@ -197,6 +233,7 @@ export function getMediaManifest(): MediaManifest {
     bridePhoto: resolvedBridePhoto,
     ogCover: resolvedOgCover,
     storyPhotos: resolvedStoryPhotos,
+    storyImageMap: resolveStoryMapInDir(publicDir),
     groomQr: groomQrFile
       ? `/images/qr/${encodeURIComponent(groomQrFile)}`
       : null,
