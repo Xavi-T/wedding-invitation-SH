@@ -9,7 +9,8 @@ const IMAGE_EXTENSIONS = new Set([".jpg", ".jpeg", ".png", ".webp", ".avif"]);
 const AUDIO_EXTENSIONS = new Set([".mp3", ".m4a", ".ogg", ".wav"]);
 
 const FEATURED_GALLERY_CODES = {
-  heroAndOg: "05757",
+  hero: "05757",
+  og: "06294", // Ảnh ngang 3504x2336 tối ưu khung chia sẻ OG 1200x630 (Zalo/Messenger/FB)
   groom: "06574",
   bride: "06391",
 };
@@ -102,7 +103,10 @@ async function optimizeImage({
 }
 
 async function generateOgJpeg(sourcePath) {
-  const hash = fileHash(sourcePath, "og-1200x630-q85-north");
+  const meta = await sharp(sourcePath).metadata();
+  const isLandscape = (meta.width ?? 0) >= (meta.height ?? 0);
+  const position = isLandscape ? "center" : "north";
+  const hash = fileHash(sourcePath, `og-1200x630-q85-${position}`);
   const outName = `og-cover-${hash}.jpg`;
   const outPath = path.join(optimizedImagesDir, outName);
 
@@ -115,7 +119,7 @@ async function generateOgJpeg(sourcePath) {
         width: 1200,
         height: 630,
         fit: "cover",
-        position: "north",
+        position,
       })
       .jpeg({ quality: 85, mozjpeg: true })
       .toFile(outPath);
@@ -300,13 +304,16 @@ async function main() {
     brideQrUrl = res.url;
   }
 
-  const heroFromGallery = findGalleryByCode(gallery, FEATURED_GALLERY_CODES.heroAndOg);
+  const heroFromGallery = findGalleryByCode(gallery, FEATURED_GALLERY_CODES.hero);
+  const ogFromGallery = findGalleryByCode(gallery, FEATURED_GALLERY_CODES.og);
   const groomFromGallery = findGalleryByCode(gallery, FEATURED_GALLERY_CODES.groom);
   const brideFromGallery = findGalleryByCode(gallery, FEATURED_GALLERY_CODES.bride);
 
-  const excludedCodes = Object.values(FEATURED_GALLERY_CODES).map((c) =>
-    c.toLowerCase()
-  );
+  const excludedCodes = [
+    FEATURED_GALLERY_CODES.hero,
+    FEATURED_GALLERY_CODES.groom,
+    FEATURED_GALLERY_CODES.bride,
+  ].map((c) => c.toLowerCase());
   const couplePhotos = gallery.filter(
     (item) =>
       !excludedCodes.some((code) => item.filename.toLowerCase().includes(code))
@@ -322,6 +329,7 @@ async function main() {
   let resolvedHeroCover =
     heroFromGallery?.src ?? couplePhotos[0]?.src ?? gallery[0]?.src ?? null;
   let ogSourcePath =
+    ogFromGallery?.sourcePath ??
     heroFromGallery?.sourcePath ??
     couplePhotos[0]?.sourcePath ??
     gallery[0]?.sourcePath ??
@@ -339,7 +347,9 @@ async function main() {
     totalImgOrig += res.originalSize;
     totalImgOpt += res.optimizedSize;
     resolvedHeroCover = res.url;
-    ogSourcePath = coverPath;
+    if (!ogFromGallery) {
+      ogSourcePath = coverPath;
+    }
   }
 
   let resolvedGroomPhoto = groomFromGallery?.src ?? gallery[0]?.src ?? null;
@@ -422,8 +432,7 @@ async function main() {
   console.log(
     `[media-optimize] Images (${gallery.length} gallery + QR): ${formatMB(
       totalImgOrig
-    )} -> ${formatMB(totalImgOpt)} | Audio: ${audioSummary} | OG: ${
-      resolvedOgCover || "none"
+    )} -> ${formatMB(totalImgOpt)} | Audio: ${audioSummary} | OG: ${resolvedOgCover || "none"
     }`
   );
 }

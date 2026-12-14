@@ -10,7 +10,8 @@ const AUDIO_EXTENSIONS = new Set([".mp3", ".m4a", ".ogg", ".wav"]);
  * (sẽ tự dùng nếu chưa có ảnh riêng trong public/images/hero/)
  */
 const FEATURED_GALLERY_CODES = {
-  heroAndOg: "05757",
+  hero: "05757",
+  og: "06294",
   groom: "06574",
   bride: "06391",
 } as const;
@@ -130,7 +131,11 @@ export function getMediaManifest(): MediaManifest {
 
   const heroFromGallery = findGalleryByCode(
     gallery,
-    FEATURED_GALLERY_CODES.heroAndOg
+    FEATURED_GALLERY_CODES.hero
+  );
+  const ogFromGallery = findGalleryByCode(
+    gallery,
+    FEATURED_GALLERY_CODES.og
   );
   const groomFromGallery = findGalleryByCode(
     gallery,
@@ -142,9 +147,11 @@ export function getMediaManifest(): MediaManifest {
   );
 
   // Lọc ra danh sách ảnh chung (loại bỏ ảnh riêng chú rể, ảnh riêng cô dâu và ảnh bìa hero để tránh trùng lặp trong Story)
-  const excludedCodes = Object.values(FEATURED_GALLERY_CODES).map((c) =>
-    c.toLowerCase()
-  );
+  const excludedCodes = [
+    FEATURED_GALLERY_CODES.hero,
+    FEATURED_GALLERY_CODES.groom,
+    FEATURED_GALLERY_CODES.bride,
+  ].map((c) => c.toLowerCase());
   const couplePhotos = gallery.filter(
     (item) =>
       !excludedCodes.some((code) => item.filename.toLowerCase().includes(code))
@@ -178,7 +185,7 @@ export function getMediaManifest(): MediaManifest {
 
   const resolvedOgCover = ogFile
     ? `/images/hero/${encodeURIComponent(ogFile)}`
-    : resolvedHeroCover;
+    : ogFromGallery?.src ?? resolvedHeroCover;
 
   return {
     gallery,

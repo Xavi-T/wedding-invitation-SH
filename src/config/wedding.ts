@@ -230,11 +230,9 @@ export const weddingConfig = {
       side: "bride",
       title: "Mừng Cưới Nhà Gái",
       subtitle: "Cô dâu Lan Hương",
-      // Lưu ý: ảnh public/images/qr/bride-qr.jpg hiện đang dùng chung QR VIB của Trần Văn Sơn.
-      // Khi bạn đổi sang ảnh QR riêng của Lan Hương, chỉ cần cập nhật 3 dòng bên dưới.
-      bankName: "VIB (Ngân hàng Quốc Tế)",
-      accountName: "TRẦN VĂN SƠN",
-      accountNumber: "968390201",
+      bankName: "VPBank",
+      accountName: "TRAN THI LAN HUONG",
+      accountNumber: "555519031999",
       note: "Chúc mừng hạnh phúc Văn Sơn & Lan Hương",
     },
   } satisfies Record<FamilySide, GiftAccount>,
