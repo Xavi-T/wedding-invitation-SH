@@ -44,7 +44,7 @@ export function MusicPlayer({ audioTrack, shouldAutoPlay }: MusicPlayerProps) {
   };
 
   return (
-    <div className="fixed right-4 bottom-20 z-40 sm:right-6 sm:bottom-6">
+    <div className="safe-top-control fixed right-3.5 z-40 sm:top-auto sm:right-6 sm:bottom-6">
       {audioTrack && <audio ref={audioRef} src={audioTrack} loop preload="none" />}
 
       <button

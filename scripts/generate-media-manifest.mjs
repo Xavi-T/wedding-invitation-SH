@@ -10,7 +10,7 @@ const AUDIO_EXTENSIONS = new Set([".mp3", ".m4a", ".ogg", ".wav"]);
 
 const FEATURED_GALLERY_CODES = {
   hero: "05757",
-  og: "06294", // Ảnh ngang 3504x2336 tối ưu khung chia sẻ OG 1200x630 (Zalo/Messenger/FB)
+  og: "05777", // Ảnh ngang 3504x2336 tối ưu khung chia sẻ OG 1200x630 (Zalo/Messenger/FB)
   groom: "06574",
   bride: "06391",
 };
@@ -70,9 +70,9 @@ function formatMB(bytes) {
 async function optimizeImage({
   sourcePath,
   prefix,
-  maxWidth = 1600,
-  maxHeight = 1600,
-  quality = 82,
+  maxWidth = 1440,
+  maxHeight = 1440,
+  quality = 80,
 }) {
   const originalSize = fs.statSync(sourcePath).size;
   const hash = fileHash(sourcePath, `${maxWidth}x${maxHeight}:q${quality}:webp`);
@@ -94,9 +94,12 @@ async function optimizeImage({
       .toFile(outPath);
   }
 
+  const outMeta = await sharp(outPath).metadata();
   const optimizedSize = fs.statSync(outPath).size;
   return {
     url: `/optimized/images/${outName}`,
+    width: outMeta.width ?? 800,
+    height: outMeta.height ?? 1000,
     originalSize,
     optimizedSize,
   };
@@ -105,7 +108,8 @@ async function optimizeImage({
 async function generateOgJpeg(sourcePath) {
   const meta = await sharp(sourcePath).metadata();
   const isLandscape = (meta.width ?? 0) >= (meta.height ?? 0);
-  const position = isLandscape ? "center" : "north";
+  // Với ảnh ngang 05777, căn lên nhẹ (attention/top-center) giúp giữ trọn khuôn mặt & bàn tay vẫy chào
+  const position = isLandscape ? "attention" : "north";
   const hash = fileHash(sourcePath, `og-1200x630-q85-${position}`);
   const outName = `og-cover-${hash}.jpg`;
   const outPath = path.join(optimizedImagesDir, outName);
@@ -171,7 +175,6 @@ function optimizeAudio(sourcePath, filename) {
 
   const optimizedSize = fs.statSync(outPath).size;
   if (optimizedSize >= originalSize) {
-    // Nếu file gốc đã nhẹ hơn bản nén lại thì dùng thẳng file gốc
     keepOptimizedFiles.delete(outPath);
     if (fs.existsSync(outPath)) fs.unlinkSync(outPath);
     return { url: fallbackUrl, originalSize, optimizedSize: originalSize };
@@ -208,6 +211,7 @@ function findGalleryByCode(gallery, code) {
 async function main() {
   let totalImgOrig = 0;
   let totalImgOpt = 0;
+  let totalThumbOpt = 0;
 
   const galleryDir = path.join(publicDir, "images", "gallery");
   const heroDir = path.join(publicDir, "images", "hero");
@@ -221,22 +225,33 @@ async function main() {
   const qrFiles = readSortedFiles(qrDir, IMAGE_EXTENSIONS);
   const audioFiles = readSortedFiles(audioDir, AUDIO_EXTENSIONS);
 
-  // 1. Optimize Gallery Photos
+  // 1. Optimize Gallery Photos: Full Lightbox (1440px WebP) + Fast Mobile Thumbnail (640px WebP)
   const gallery = [];
   for (let i = 0; i < galleryFiles.length; i += 1) {
     const filename = galleryFiles[i];
     const sourcePath = path.join(galleryDir, filename);
-    const res = await optimizeImage({
+    const fullRes = await optimizeImage({
       sourcePath,
       prefix: `g${String(i + 1).padStart(2, "0")}`,
-      maxWidth: 1600,
-      maxHeight: 1600,
-      quality: 82,
+      maxWidth: 1440,
+      maxHeight: 1440,
+      quality: 81,
     });
-    totalImgOrig += res.originalSize;
-    totalImgOpt += res.optimizedSize;
+    const thumbRes = await optimizeImage({
+      sourcePath,
+      prefix: `t${String(i + 1).padStart(2, "0")}`,
+      maxWidth: 640,
+      maxHeight: 800,
+      quality: 76,
+    });
+    totalImgOrig += fullRes.originalSize;
+    totalImgOpt += fullRes.optimizedSize;
+    totalThumbOpt += thumbRes.optimizedSize;
     gallery.push({
-      src: res.url,
+      src: fullRes.url,
+      thumbSrc: thumbRes.url,
+      width: thumbRes.width,
+      height: thumbRes.height,
       filename,
       sourcePath,
       alt: `Ảnh cưới Văn Sơn & Lan Hương #${i + 1}`,
@@ -264,9 +279,9 @@ async function main() {
     const res = await optimizeImage({
       sourcePath: path.join(storyDir, filename),
       prefix: `story${String(i + 1).padStart(2, "0")}`,
-      maxWidth: 1400,
-      maxHeight: 1400,
-      quality: 84,
+      maxWidth: 900,
+      maxHeight: 1125,
+      quality: 80,
     });
     totalImgOrig += res.originalSize;
     totalImgOpt += res.optimizedSize;
@@ -281,8 +296,8 @@ async function main() {
     const res = await optimizeImage({
       sourcePath: path.join(qrDir, groomQrFile),
       prefix: "qr-groom",
-      maxWidth: 900,
-      maxHeight: 1200,
+      maxWidth: 800,
+      maxHeight: 1100,
       quality: 92,
     });
     totalImgOrig += res.originalSize;
@@ -295,8 +310,8 @@ async function main() {
     const res = await optimizeImage({
       sourcePath: path.join(qrDir, brideQrFile),
       prefix: "qr-bride",
-      maxWidth: 900,
-      maxHeight: 1200,
+      maxWidth: 800,
+      maxHeight: 1100,
       quality: 92,
     });
     totalImgOrig += res.originalSize;
@@ -319,15 +334,16 @@ async function main() {
       !excludedCodes.some((code) => item.filename.toLowerCase().includes(code))
   );
 
+  // Dùng bản thumbSrc (640px) sắc nét & siêu nhẹ cho Story & Couple portraits
   const pickStoryFromCouple = () => {
     const pool = couplePhotos.length >= 4 ? couplePhotos : gallery;
     if (pool.length === 0) return [];
     const indices = [0, 5, 10, 15].map((i) => Math.min(i, pool.length - 1));
-    return Array.from(new Set(indices)).map((idx) => pool[idx].src);
+    return Array.from(new Set(indices)).map((idx) => pool[idx].thumbSrc);
   };
 
   let resolvedHeroCover =
-    heroFromGallery?.src ?? couplePhotos[0]?.src ?? gallery[0]?.src ?? null;
+    heroFromGallery?.thumbSrc ?? couplePhotos[0]?.thumbSrc ?? gallery[0]?.thumbSrc ?? null;
   let ogSourcePath =
     ogFromGallery?.sourcePath ??
     heroFromGallery?.sourcePath ??
@@ -335,14 +351,15 @@ async function main() {
     gallery[0]?.sourcePath ??
     null;
 
+  // Tạo riêng bản 960px sắc nét cho Hero Cover nếu lấy từ gallery để load cực nhanh trên 4G mà vẫn nét trên Retina
   if (coverFile) {
     const coverPath = path.join(heroDir, coverFile);
     const res = await optimizeImage({
       sourcePath: coverPath,
       prefix: "hero-cover",
-      maxWidth: 1600,
-      maxHeight: 1800,
-      quality: 85,
+      maxWidth: 960,
+      maxHeight: 1280,
+      quality: 84,
     });
     totalImgOrig += res.originalSize;
     totalImgOpt += res.optimizedSize;
@@ -350,30 +367,39 @@ async function main() {
     if (!ogFromGallery) {
       ogSourcePath = coverPath;
     }
+  } else if (heroFromGallery?.sourcePath) {
+    const res = await optimizeImage({
+      sourcePath: heroFromGallery.sourcePath,
+      prefix: "hero-cover",
+      maxWidth: 960,
+      maxHeight: 1280,
+      quality: 84,
+    });
+    resolvedHeroCover = res.url;
   }
 
-  let resolvedGroomPhoto = groomFromGallery?.src ?? gallery[0]?.src ?? null;
+  let resolvedGroomPhoto = groomFromGallery?.thumbSrc ?? gallery[0]?.thumbSrc ?? null;
   if (groomHeroFile) {
     const res = await optimizeImage({
       sourcePath: path.join(heroDir, groomHeroFile),
       prefix: "hero-groom",
-      maxWidth: 1000,
-      maxHeight: 1200,
-      quality: 84,
+      maxWidth: 640,
+      maxHeight: 800,
+      quality: 82,
     });
     totalImgOrig += res.originalSize;
     totalImgOpt += res.optimizedSize;
     resolvedGroomPhoto = res.url;
   }
 
-  let resolvedBridePhoto = brideFromGallery?.src ?? gallery[0]?.src ?? null;
+  let resolvedBridePhoto = brideFromGallery?.thumbSrc ?? gallery[0]?.thumbSrc ?? null;
   if (brideHeroFile) {
     const res = await optimizeImage({
       sourcePath: path.join(heroDir, brideHeroFile),
       prefix: "hero-bride",
-      maxWidth: 1000,
-      maxHeight: 1200,
-      quality: 84,
+      maxWidth: 640,
+      maxHeight: 800,
+      quality: 82,
     });
     totalImgOrig += res.originalSize;
     totalImgOpt += res.optimizedSize;
@@ -402,12 +428,18 @@ async function main() {
     )}`;
   }
 
-  // Clean up stale optimized assets from older builds
   cleanupStaleFiles(optimizedImagesDir);
   cleanupStaleFiles(optimizedAudioDir);
 
   const manifest = {
-    gallery: gallery.map(({ src, filename, alt }) => ({ src, filename, alt })),
+    gallery: gallery.map(({ src, thumbSrc, width, height, filename, alt }) => ({
+      src,
+      thumbSrc,
+      width,
+      height,
+      filename,
+      alt,
+    })),
     heroCover: resolvedHeroCover,
     groomPhoto: resolvedGroomPhoto,
     bridePhoto: resolvedBridePhoto,
@@ -430,9 +462,10 @@ async function main() {
   );
 
   console.log(
-    `[media-optimize] Images (${gallery.length} gallery + QR): ${formatMB(
-      totalImgOrig
-    )} -> ${formatMB(totalImgOpt)} | Audio: ${audioSummary} | OG: ${resolvedOgCover || "none"
+    `[media-optimize] Gallery full: ${formatMB(totalImgOrig)} -> ${formatMB(
+      totalImgOpt
+    )} | Mobile thumbs (20): ${formatMB(totalThumbOpt)} | Audio: ${audioSummary} | OG: ${
+      resolvedOgCover || "none"
     }`
   );
 }

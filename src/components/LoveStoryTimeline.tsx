@@ -53,7 +53,7 @@ export function LoveStoryTimeline({ storyPhotos }: LoveStoryTimelineProps) {
               return (
                 <div
                   key={item.id}
-                  className={`relative flex flex-col gap-5 pl-11 md:grid md:grid-cols-2 md:items-center md:gap-12 md:pl-0`}
+                  className="relative flex flex-col gap-4 pl-9 md:grid md:grid-cols-2 md:items-center md:gap-12 md:pl-0"
                 >
                   {/* Milestone Node */}
                   <motion.div
@@ -91,6 +91,8 @@ export function LoveStoryTimeline({ storyPhotos }: LoveStoryTimelineProps) {
                           <img
                             src={photo}
                             alt={item.title}
+                            loading="lazy"
+                            decoding="async"
                             className="aspect-[4/5] w-full object-cover object-top transition-transform duration-700 hover:scale-105"
                           />
                         ) : (

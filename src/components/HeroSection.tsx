@@ -84,7 +84,7 @@ export function HeroSection({
     <section
       ref={sectionRef}
       id="hero"
-      className="relative overflow-hidden px-4 pt-12 pb-16 sm:pt-16 sm:pb-24"
+      className="relative overflow-hidden px-4 pt-9 pb-14 sm:pt-16 sm:pb-24"
     >
       {/* Background Soft Pastel Halo */}
       <div className="pointer-events-none absolute top-10 left-1/2 h-[420px] w-[420px] -translate-x-1/2 rounded-full bg-rose-light/30 blur-3xl" />
@@ -96,10 +96,10 @@ export function HeroSection({
           className="flex flex-col items-center"
         >
           <motion.span
-            initial={{ opacity: 0, y: 12, filter: "blur(6px)" }}
-            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-            transition={{ duration: 0.75 }}
-            className="inline-flex items-center gap-2 rounded-full border border-rose-main/25 bg-cream/85 px-4 py-1.5 text-[11px] font-medium tracking-[0.26em] text-rose-deep uppercase shadow-xs"
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65 }}
+            className="inline-flex items-center gap-2 rounded-full border border-rose-main/25 bg-cream/90 px-4 py-1.5 text-[11px] font-medium tracking-[0.24em] text-rose-deep uppercase shadow-xs"
           >
             <Sparkles className="h-3.5 w-3.5" />
             <span>{weddingConfig.couple.tagline}</span>
@@ -108,10 +108,10 @@ export function HeroSection({
           {/* Personalized Guest Greeting */}
           {invitation.guestName && (
             <motion.div
-              initial={{ opacity: 0, y: 16, filter: "blur(6px)" }}
-              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-              transition={{ duration: 0.75, delay: 0.1 }}
-              className="mt-5 rounded-2xl border border-rose-light/80 bg-blush/80 px-5 py-2.5 text-sm text-ink shadow-xs"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.65, delay: 0.08 }}
+              className="mt-4 rounded-2xl border border-rose-light/80 bg-blush/85 px-4 py-2 text-sm text-ink shadow-xs sm:mt-5 sm:px-5 sm:py-2.5"
             >
               Trân trọng kính mời{" "}
               <span className="font-semibold text-rose-deep">
@@ -120,15 +120,15 @@ export function HeroSection({
             </motion.div>
           )}
 
-          {/* Masked Blur-to-Focus Couple Names */}
+          {/* Kinetic Couple Names (GPU-composited transform + opacity) */}
           <motion.h1
-            initial={{ opacity: 0, y: 24, filter: "blur(10px)" }}
-            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-            transition={{ duration: 0.9, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-5 font-serif text-5xl font-semibold tracking-tight text-ink sm:text-6xl md:text-7xl"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-4 font-serif text-[42px] leading-[1.12] font-semibold tracking-tight text-ink sm:mt-5 sm:text-6xl md:text-7xl"
           >
             <span>{weddingConfig.couple.groomName}</span>
-            <span className="mx-3 inline-block font-script text-4xl font-normal text-rose-main sm:mx-4 sm:text-6xl">
+            <span className="mx-2 inline-block font-script text-4xl font-normal text-rose-main sm:mx-4 sm:text-6xl">
               &amp;
             </span>
             <span>{weddingConfig.couple.brideName}</span>
@@ -158,14 +158,14 @@ export function HeroSection({
 
         {/* Signature Korean Arch Portrait with Scroll-Linked Parallax */}
         <motion.div
-          initial={{ opacity: 0, y: 34, scale: 0.96 }}
+          initial={{ opacity: 0, y: 24, scale: 0.97 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ duration: 0.95, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
-          className="relative mt-8 w-full max-w-[330px] sm:mt-10 sm:max-w-[370px]"
+          transition={{ duration: 0.85, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+          className="relative mt-7 w-full max-w-[300px] sm:mt-10 sm:max-w-[370px]"
         >
           {/* Decorative Double Arch Border */}
-          <div className="arch-frame pointer-events-none absolute -inset-3 border border-rose-main/30" />
-          <div className="arch-frame pointer-events-none absolute -inset-1.5 border border-cream/90" />
+          <div className="arch-frame pointer-events-none absolute -inset-2.5 border border-rose-main/30 sm:-inset-3" />
+          <div className="arch-frame pointer-events-none absolute -inset-1 border border-cream/90 sm:-inset-1.5" />
 
           <div className="arch-frame relative overflow-hidden bg-blush shadow-[0_24px_60px_-24px_rgba(184,111,124,0.45)]">
             <motion.div style={{ y: photoY, scale: photoScale }}>
@@ -173,6 +173,8 @@ export function HeroSection({
                 <img
                   src={coverSrc}
                   alt={`Ảnh cưới ${weddingConfig.couple.displayTitle}`}
+                  fetchPriority="high"
+                  decoding="async"
                   className="aspect-[3/4] w-full object-cover object-top"
                 />
               ) : (

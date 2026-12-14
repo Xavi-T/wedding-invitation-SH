@@ -68,20 +68,20 @@ export function SectionHeading({
   return (
     <div className="mx-auto mb-10 max-w-xl text-center md:mb-14">
       <motion.p
-        initial={{ opacity: 0, y: 12, filter: "blur(6px)" }}
-        whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-        viewport={{ once: true, amount: 0.6 }}
-        transition={{ duration: 0.7 }}
+        initial={{ opacity: 0, y: 12 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.45 }}
+        transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
         className="font-script text-3xl text-rose-deep/90 sm:text-4xl"
       >
         {script}
       </motion.p>
       <motion.h2
-        initial={{ opacity: 0, y: 18, filter: "blur(8px)" }}
-        whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-        viewport={{ once: true, amount: 0.6 }}
-        transition={{ duration: 0.75, delay: 0.08 }}
-        className="mt-1 font-serif text-3xl font-semibold tracking-wide text-ink sm:text-4xl"
+        initial={{ opacity: 0, y: 16 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.45 }}
+        transition={{ duration: 0.7, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
+        className="mt-1 font-serif text-2xl font-semibold tracking-wide text-ink sm:text-4xl"
       >
         {title}
       </motion.h2>

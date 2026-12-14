@@ -2,7 +2,6 @@
 
 import { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import confetti from "canvas-confetti";
 import { CheckCircle2, Heart, Loader2, Send, Users } from "lucide-react";
 import {
   getAllSlots,
@@ -65,7 +64,8 @@ export function RsvpSection({ invitation }: RsvpSectionProps) {
     }
   };
 
-  const triggerPastelConfetti = () => {
+  const triggerPastelConfetti = async () => {
+    const { default: confetti } = await import("canvas-confetti");
     confetti({
       particleCount: 70,
       spread: 75,
@@ -112,7 +112,7 @@ export function RsvpSection({ invitation }: RsvpSectionProps) {
       }
 
       setSubmitted(true);
-      triggerPastelConfetti();
+      void triggerPastelConfetti();
     } catch {
       setErrorMsg("Kết nối bị gián đoạn. Vui lòng kiểm tra mạng và thử lại.");
     } finally {
@@ -211,7 +211,7 @@ export function RsvpSection({ invitation }: RsvpSectionProps) {
                     value={guestName}
                     onChange={(e) => setGuestName(e.target.value)}
                     placeholder="VD: Nguyễn Minh Anh"
-                    className="w-full rounded-2xl border border-rose-light bg-cream/90 px-4 py-3 text-sm text-ink outline-none transition placeholder:text-ink-muted focus:border-rose-main focus:ring-2 focus:ring-rose-light/60"
+                    className="w-full rounded-2xl border border-rose-light bg-cream/90 px-4 py-3 text-base text-ink outline-none transition placeholder:text-ink-muted focus:border-rose-main focus:ring-2 focus:ring-rose-light/60 sm:text-sm"
                   />
                 </div>
 
@@ -259,7 +259,7 @@ export function RsvpSection({ invitation }: RsvpSectionProps) {
                     id="rsvp-slot"
                     value={eventSlot}
                     onChange={(e) => setEventSlot(e.target.value)}
-                    className="w-full rounded-2xl border border-rose-light bg-cream/90 px-4 py-3 text-sm text-ink outline-none transition focus:border-rose-main focus:ring-2 focus:ring-rose-light/60"
+                    className="w-full rounded-2xl border border-rose-light bg-cream/90 px-4 py-3 text-base text-ink outline-none transition focus:border-rose-main focus:ring-2 focus:ring-rose-light/60 sm:text-sm"
                   >
                     {availableSlots.map((slot) => (
                       <option key={slot.id} value={slot.id}>
@@ -353,7 +353,7 @@ export function RsvpSection({ invitation }: RsvpSectionProps) {
                     value={note}
                     onChange={(e) => setNote(e.target.value)}
                     placeholder="VD: Mình đi cùng gia đình, hoặc cần hỗ trợ sắp xếp bàn..."
-                    className="w-full resize-none rounded-2xl border border-rose-light bg-cream/90 px-4 py-3 text-sm text-ink outline-none transition placeholder:text-ink-muted focus:border-rose-main focus:ring-2 focus:ring-rose-light/60"
+                    className="w-full resize-none rounded-2xl border border-rose-light bg-cream/90 px-4 py-3 text-base text-ink outline-none transition placeholder:text-ink-muted focus:border-rose-main focus:ring-2 focus:ring-rose-light/60 sm:text-sm"
                   />
                 </div>
 

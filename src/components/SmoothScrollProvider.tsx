@@ -18,11 +18,15 @@ export function SmoothScrollProvider({
     ).matches;
     if (prefersReduced) return;
 
+    // Trên thiết bị cảm ứng (điện thoại / máy tính bảng), giữ cuộn gốc của hệ điều hành
+    // để đạt độ mượt tự nhiên 60-120Hz và tránh xung đột với thanh địa chỉ Zalo / iOS Safari.
+    const isFinePointer = window.matchMedia("(pointer: fine)").matches;
+    if (!isFinePointer) return;
+
     const lenis = new Lenis({
-      duration: 1.15,
+      duration: 1.1,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
-      touchMultiplier: 1.4,
     });
 
     let rafId = 0;

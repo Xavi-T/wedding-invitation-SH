@@ -11,13 +11,16 @@ const AUDIO_EXTENSIONS = new Set([".mp3", ".m4a", ".ogg", ".wav"]);
  */
 const FEATURED_GALLERY_CODES = {
   hero: "05757",
-  og: "06294",
+  og: "05777",
   groom: "06574",
   bride: "06391",
 } as const;
 
 export interface GalleryPhoto {
   src: string;
+  thumbSrc?: string;
+  width?: number;
+  height?: number;
   filename: string;
   alt: string;
 }

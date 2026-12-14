@@ -93,12 +93,12 @@ function EventSlotCard({
         </div>
       </div>
 
-      <div className="mt-5 flex flex-wrap gap-2.5">
+      <div className="mt-5 flex flex-col gap-2.5 sm:flex-row">
         <a
           href={slot.mapUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="btn-shimmer inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-rose-deep px-4 py-2.5 text-xs font-medium text-cream shadow-sm transition hover:bg-[#a9616e] sm:text-sm"
+          className="btn-shimmer inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-full bg-rose-deep px-4 py-2.5 text-xs font-medium text-cream shadow-sm transition hover:bg-[#a9616e] sm:text-sm"
         >
           <MapPin className="h-4 w-4" />
           <span>Chỉ đường Google Maps</span>
@@ -107,7 +107,7 @@ function EventSlotCard({
         <button
           type="button"
           onClick={() => downloadEventIcs(slot, guestName)}
-          className="inline-flex items-center justify-center gap-1.5 rounded-full border border-rose-main/40 bg-cream px-4 py-2.5 text-xs font-medium text-rose-deep transition hover:bg-blush sm:text-sm"
+          className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full border border-rose-main/40 bg-cream px-4 py-2.5 text-xs font-medium text-rose-deep transition hover:bg-blush sm:text-sm"
         >
           <CalendarPlus className="h-4 w-4" />
           <span>Thêm vào Lịch</span>
@@ -168,7 +168,7 @@ export function EventsSection({ invitation }: EventsSectionProps) {
                     key={side}
                     type="button"
                     onClick={() => setActiveSide(side)}
-                    className={`relative flex-1 rounded-full px-4 py-2.5 text-sm font-medium transition-colors ${
+                    className={`relative flex-1 rounded-full px-3 py-2.5 text-xs font-medium transition-colors sm:px-4 sm:text-sm ${
                       selected ? "text-cream" : "text-ink-soft hover:text-ink"
                     }`}
                   >

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Check, Copy, Download, Gift, QrCode, X } from "lucide-react";
 import { weddingConfig, type FamilySide } from "@/config/wedding";
@@ -22,6 +22,15 @@ export function GiftModal({
 }: GiftModalProps) {
   const [activeSide, setActiveSide] = useState<FamilySide>(initialSide);
   const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [isOpen]);
 
   const gift = weddingConfig.gifts[activeSide];
   const qrSrc = activeSide === "groom" ? groomQr : brideQr;
@@ -53,7 +62,7 @@ export function GiftModal({
             exit={{ opacity: 0, y: 18, scale: 0.95 }}
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-md overflow-hidden rounded-3xl border border-rose-light bg-cream p-6 shadow-2xl"
+            className="relative max-h-[90dvh] w-full max-w-md overflow-y-auto rounded-3xl border border-rose-light bg-cream p-5 shadow-2xl sm:p-6"
           >
             <button
               type="button"
@@ -133,6 +142,8 @@ export function GiftModal({
                     <img
                       src={qrSrc}
                       alt={`Mã QR ${gift.title}`}
+                      loading="lazy"
+                      decoding="async"
                       className="h-full w-full object-contain"
                     />
                   ) : (

@@ -268,7 +268,7 @@ export default function InviteGeneratorPage() {
                     value={singleName}
                     onChange={(e) => setSingleName(e.target.value)}
                     placeholder="VD: Anh Minh & Gia Đình"
-                    className="w-full rounded-2xl border border-rose-light bg-cream px-4 py-2.5 text-sm text-ink outline-none focus:border-rose-main"
+                    className="w-full rounded-2xl border border-rose-light bg-cream px-4 py-2.5 text-base text-ink outline-none focus:border-rose-main sm:text-sm"
                   />
                 </div>
               ) : (
@@ -281,7 +281,7 @@ export default function InviteGeneratorPage() {
                     value={batchNames}
                     onChange={(e) => setBatchNames(e.target.value)}
                     placeholder={"Anh Minh & Gia Đình\nChị Linh\nBạn Hoàng Tuấn"}
-                    className="w-full resize-none rounded-2xl border border-rose-light bg-cream px-4 py-2.5 text-sm text-ink outline-none focus:border-rose-main"
+                    className="w-full resize-none rounded-2xl border border-rose-light bg-cream px-4 py-2.5 text-base text-ink outline-none focus:border-rose-main sm:text-sm"
                   />
                 </div>
               )}
@@ -319,7 +319,7 @@ export default function InviteGeneratorPage() {
                 <select
                   value={slotId}
                   onChange={(e) => setSlotId(e.target.value)}
-                  className="w-full rounded-2xl border border-rose-light bg-cream px-4 py-2.5 text-sm text-ink outline-none focus:border-rose-main"
+                  className="w-full rounded-2xl border border-rose-light bg-cream px-4 py-2.5 text-base text-ink outline-none focus:border-rose-main sm:text-sm"
                 >
                   {sideSlots.map((slot) => (
                     <option key={slot.id} value={slot.id}>

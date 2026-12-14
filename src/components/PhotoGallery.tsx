@@ -35,13 +35,18 @@ export function PhotoGallery({ photos }: PhotoGalleryProps) {
 
   useEffect(() => {
     if (lightboxIndex === null) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") closeLightbox();
       if (e.key === "ArrowLeft") showPrev();
       if (e.key === "ArrowRight") showNext();
     };
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lightboxIndex, photos.length]);
 
@@ -63,29 +68,32 @@ export function PhotoGallery({ photos }: PhotoGalleryProps) {
 
         {hasPhotos ? (
           <>
-            {/* Editorial Masonry Columns (Ideal for ~24 mixed portrait/landscape wedding photos) */}
-            <div className="columns-2 gap-3 space-y-3 sm:columns-3 sm:gap-4 sm:space-y-4 lg:columns-4">
+            {/* Editorial Masonry Columns (Uses lightweight ~37KB WebP thumbnails with explicit dimensions for CLS=0) */}
+            <div className="columns-2 gap-2.5 space-y-2.5 sm:columns-3 sm:gap-4 sm:space-y-4 lg:columns-4">
               {visiblePhotos.map((photo, index) => (
                 <motion.button
                   key={photo.src}
                   type="button"
                   onClick={() => setLightboxIndex(index)}
-                  initial={{ opacity: 0, y: 20, scale: 0.97 }}
-                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                  viewport={{ once: true, amount: 0.15 }}
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.1 }}
                   transition={{
-                    duration: 0.6,
-                    delay: (index % 4) * 0.06,
+                    duration: 0.45,
+                    delay: (index % 4) * 0.04,
                     ease: [0.22, 1, 0.36, 1],
                   }}
-                  className="group relative block w-full break-inside-avoid overflow-hidden rounded-2xl border border-rose-light/60 bg-white p-1.5 shadow-sm transition hover:shadow-md"
+                  className="group relative block w-full break-inside-avoid overflow-hidden rounded-2xl border border-rose-light/60 bg-white p-1 shadow-xs transition hover:shadow-md sm:p-1.5"
                 >
-                  <div className="relative overflow-hidden rounded-xl">
+                  <div className="relative overflow-hidden rounded-xl bg-blush/50">
                     <img
-                      src={photo.src}
+                      src={photo.thumbSrc || photo.src}
                       alt={photo.alt}
+                      width={photo.width}
+                      height={photo.height}
                       loading="lazy"
-                      className="w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                      decoding="async"
+                      className="h-auto w-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                     <div className="absolute inset-0 flex items-center justify-center bg-ink/0 transition-colors duration-300 group-hover:bg-ink/20">
                       <span className="flex h-9 w-9 scale-75 items-center justify-center rounded-full bg-cream/90 text-rose-deep opacity-0 shadow-sm transition-all duration-300 group-hover:scale-100 group-hover:opacity-100">
@@ -203,28 +211,32 @@ export function PhotoGallery({ photos }: PhotoGalleryProps) {
               </>
             )}
 
-            {/* Draggable Image Stage */}
+            {/* Draggable Image Stage (Loads high-res WebP on demand) */}
             <motion.div
               key={photos[lightboxIndex].src}
               drag="x"
               dragConstraints={{ left: 0, right: 0 }}
               dragElastic={0.25}
               onDragEnd={(_, info) => {
-                if (info.offset.x < -70) showNext();
-                else if (info.offset.x > 70) showPrev();
+                if (info.offset.x < -60) showNext();
+                else if (info.offset.x > 60) showPrev();
               }}
-              initial={{ opacity: 0, scale: 0.94 }}
+              initial={{ opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.94 }}
-              transition={{ duration: 0.25 }}
+              exit={{ opacity: 0, scale: 0.96 }}
+              transition={{ duration: 0.22 }}
               onClick={(e) => e.stopPropagation()}
-              className="max-h-[82vh] max-w-[92vw] cursor-grab active:cursor-grabbing"
+              className="flex max-h-[82dvh] max-w-[94vw] cursor-grab flex-col items-center active:cursor-grabbing"
             >
               <img
                 src={photos[lightboxIndex].src}
                 alt={photos[lightboxIndex].alt}
-                className="max-h-[80vh] max-w-full rounded-2xl object-contain shadow-2xl"
+                decoding="async"
+                className="max-h-[76dvh] max-w-full rounded-2xl object-contain shadow-2xl"
               />
+              <p className="mt-3 text-[11px] text-white/65 sm:hidden">
+                Vuốt trái / phải để chuyển ảnh
+              </p>
             </motion.div>
           </motion.div>
         )}

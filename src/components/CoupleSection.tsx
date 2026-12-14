@@ -37,11 +37,11 @@ export function CoupleSection({ groomPhoto, bridePhoto }: CoupleSectionProps) {
 
           {/* Groom / Nhà Trai */}
           <motion.article
-            initial={{ opacity: 0, x: -28, filter: "blur(6px)" }}
-            whileInView={{ opacity: 1, x: 0, filter: "blur(0px)" }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-            className="glass-card group flex flex-col items-center rounded-3xl p-6 text-center sm:p-8"
+            initial={{ opacity: 0, y: 22 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+            className="glass-card group flex flex-col items-center rounded-3xl p-5 text-center sm:p-8"
           >
             <span className="rounded-full bg-sage-soft px-3.5 py-1 text-[11px] font-semibold tracking-[0.2em] text-[#4E6E5A] uppercase">
               {groom.label}
@@ -53,6 +53,8 @@ export function CoupleSection({ groomPhoto, bridePhoto }: CoupleSectionProps) {
                   <img
                     src={groomPhoto}
                     alt={`Chú rể ${groom.personName}`}
+                    loading="lazy"
+                    decoding="async"
                     className="h-full w-full object-cover object-top"
                   />
                 ) : (
@@ -87,11 +89,11 @@ export function CoupleSection({ groomPhoto, bridePhoto }: CoupleSectionProps) {
 
           {/* Bride / Nhà Gái */}
           <motion.article
-            initial={{ opacity: 0, x: 28, filter: "blur(6px)" }}
-            whileInView={{ opacity: 1, x: 0, filter: "blur(0px)" }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.8, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-            className="glass-card group flex flex-col items-center rounded-3xl p-6 text-center sm:p-8"
+            initial={{ opacity: 0, y: 22 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.7, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+            className="glass-card group flex flex-col items-center rounded-3xl p-5 text-center sm:p-8"
           >
             <span className="rounded-full bg-blush-deep px-3.5 py-1 text-[11px] font-semibold tracking-[0.2em] text-rose-deep uppercase">
               {bride.label}
@@ -103,6 +105,8 @@ export function CoupleSection({ groomPhoto, bridePhoto }: CoupleSectionProps) {
                   <img
                     src={bridePhoto}
                     alt={`Cô dâu ${bride.personName}`}
+                    loading="lazy"
+                    decoding="async"
                     className="h-full w-full object-cover object-top"
                   />
                 ) : (

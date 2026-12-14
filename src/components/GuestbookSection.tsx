@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import confetti from "canvas-confetti";
 import { Heart, Loader2, MessageCircleHeart, Send, Sparkles } from "lucide-react";
 import {
   weddingConfig,
@@ -142,11 +141,13 @@ export function GuestbookSection({
       );
       setMessage("");
       setJustSent(true);
-      confetti({
-        particleCount: 45,
-        spread: 60,
-        origin: { y: 0.72 },
-        colors: ["#F4CFD7", "#D8929E", "#DCE8E0", "#FFF5E8"],
+      void import("canvas-confetti").then(({ default: confetti }) => {
+        confetti({
+          particleCount: 45,
+          spread: 60,
+          origin: { y: 0.72 },
+          colors: ["#F4CFD7", "#D8929E", "#DCE8E0", "#FFF5E8"],
+        });
       });
       setTimeout(() => setJustSent(false), 3500);
     } catch {
@@ -234,7 +235,7 @@ export function GuestbookSection({
                   value={senderName}
                   onChange={(e) => setSenderName(e.target.value)}
                   placeholder="Nhập tên hiển thị..."
-                  className="w-full rounded-2xl border border-rose-light bg-cream px-4 py-2.5 text-sm text-ink outline-none transition placeholder:text-ink-muted focus:border-rose-main focus:ring-2 focus:ring-rose-light/60"
+                  className="w-full rounded-2xl border border-rose-light bg-cream px-4 py-2.5 text-base text-ink outline-none transition placeholder:text-ink-muted focus:border-rose-main focus:ring-2 focus:ring-rose-light/60 sm:text-sm"
                 />
               </div>
 
@@ -281,7 +282,7 @@ export function GuestbookSection({
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="Viết đôi lời yêu thương gửi tới Văn Sơn & Lan Hương..."
-                  className="w-full resize-none rounded-2xl border border-rose-light bg-cream px-4 py-3 text-sm text-ink outline-none transition placeholder:text-ink-muted focus:border-rose-main focus:ring-2 focus:ring-rose-light/60"
+                  className="w-full resize-none rounded-2xl border border-rose-light bg-cream px-4 py-3 text-base text-ink outline-none transition placeholder:text-ink-muted focus:border-rose-main focus:ring-2 focus:ring-rose-light/60 sm:text-sm"
                 />
               </div>
 

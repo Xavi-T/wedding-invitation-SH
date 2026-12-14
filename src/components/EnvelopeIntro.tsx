@@ -34,9 +34,9 @@ export function EnvelopeIntro({
         <motion.div
           key="envelope-overlay"
           initial={{ opacity: 1 }}
-          exit={{ opacity: 0, scale: 1.04, filter: "blur(6px)" }}
-          transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed inset-0 z-50 flex flex-col items-center justify-center overflow-hidden bg-gradient-to-b from-[#FFFDF9] via-[#FDF2F4] to-[#F8E7EB] px-4 py-8"
+          exit={{ opacity: 0, scale: 1.03 }}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          className="fixed inset-0 z-50 flex min-h-[100dvh] flex-col items-center justify-center overflow-y-auto bg-gradient-to-b from-[#FFFDF9] via-[#FDF2F4] to-[#F8E7EB] px-4 py-6"
         >
           {/* Ambient Pastel Orbs */}
           <div className="pointer-events-none absolute -top-24 -left-24 h-72 w-72 rounded-full bg-rose-light/45 blur-3xl" />
@@ -44,15 +44,15 @@ export function EnvelopeIntro({
 
           {/* Top Script Caption */}
           <motion.div
-            initial={{ opacity: 0, y: -14 }}
+            initial={{ opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="mb-6 text-center"
+            transition={{ duration: 0.65 }}
+            className="mb-4 text-center sm:mb-6"
           >
             <p className="font-script text-3xl text-rose-deep sm:text-4xl">
               Wedding Invitation
             </p>
-            <p className="mt-1 text-xs font-medium tracking-[0.28em] text-ink-soft uppercase">
+            <p className="mt-1 text-[11px] font-medium tracking-[0.26em] text-ink-soft uppercase sm:text-xs">
               {weddingConfig.couple.officialDateText}
             </p>
           </motion.div>
@@ -75,11 +75,11 @@ export function EnvelopeIntro({
             <motion.div
               animate={
                 unfolding
-                  ? { y: -88, scale: 1.03, opacity: 1 }
-                  : { y: 0, scale: 0.96, opacity: 0.95 }
+                  ? { y: -76, scale: 1.02, opacity: 1 }
+                  : { y: 0, scale: 0.96, opacity: 0.96 }
               }
-              transition={{ duration: 0.75, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-              className="mx-4 rounded-t-2xl border border-rose-light/70 bg-cream px-6 pt-6 pb-8 text-center shadow-lg"
+              transition={{ duration: 0.7, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
+              className="mx-3 rounded-t-2xl border border-rose-light/70 bg-cream px-5 pt-5 pb-7 text-center shadow-lg sm:mx-4 sm:px-6 sm:pt-6 sm:pb-8"
             >
               <p className="text-[11px] tracking-[0.25em] text-ink-muted uppercase">
                 Trân Trọng Kính Mời
@@ -192,10 +192,10 @@ export function EnvelopeIntro({
           <motion.button
             type="button"
             onClick={handleTriggerOpen}
-            initial={{ opacity: 0, y: 14 }}
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.3 }}
-            className="btn-shimmer mt-7 inline-flex items-center gap-2 rounded-full bg-rose-deep px-7 py-3 text-sm font-medium text-cream shadow-[0_12px_28px_-10px_rgba(184,111,124,0.75)] transition hover:bg-[#a9616e] active:scale-[0.98]"
+            transition={{ duration: 0.7, delay: 0.25 }}
+            className="btn-shimmer mt-5 inline-flex min-h-[46px] items-center gap-2 rounded-full bg-rose-deep px-7 py-3 text-sm font-medium text-cream shadow-[0_12px_28px_-10px_rgba(184,111,124,0.75)] transition hover:bg-[#a9616e] active:scale-[0.98] sm:mt-7"
           >
             <Heart className="h-4 w-4 fill-cream/80" />
             <span>Mở Thiệp Cưới</span>
