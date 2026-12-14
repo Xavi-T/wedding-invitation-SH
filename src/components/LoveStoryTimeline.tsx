@@ -406,7 +406,7 @@ export function LoveStoryTimeline({ storyImageMap }: LoveStoryTimelineProps) {
         <SectionHeading
           script="Our Love Story"
           title="Câu Chuyện Tình Yêu"
-          subtitle="Từ tiệm bánh mì chiều 29 Tết, những chuyến tàu Hà Nội – Hải Phòng, 52 cuối tuần trên tuyến buýt 202 cho đến lời đồng ý dưới lòng đại dương."
+          subtitle="Một chút duyên lành từ chiều 29 Tết, vài trăm chuyến tàu xe ngược xuôi, và một cái gật đầu dưới lòng đại dương đưa chúng mình về chung một nhà."
         />
 
         <div ref={containerRef} className="relative mt-10">
