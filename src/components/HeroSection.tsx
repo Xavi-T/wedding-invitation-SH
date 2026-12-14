@@ -144,15 +144,22 @@ export function HeroSection({
             <span className="font-serif text-lg tracking-[0.22em] text-ink">
               {weddingConfig.couple.officialDateText}
             </span>
-            {slot && (
+            {invitation.invitedAllDays ? (
               <span className="inline-flex items-center gap-1.5 rounded-full bg-sage-soft px-3.5 py-1 text-xs font-medium text-[#4F705B]">
-                <CalendarHeart className="h-3.5 w-3.5" />
+                <CalendarHeart className="h-3.5 w-3.5 shrink-0" />
+                <span>
+                  Mời chung vui cả 2 ngày: 16:30 (16/01) &amp; 08:00 (17/01)
+                </span>
+              </span>
+            ) : slot ? (
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-sage-soft px-3.5 py-1 text-xs font-medium text-[#4F705B]">
+                <CalendarHeart className="h-3.5 w-3.5 shrink-0" />
                 <span>
                   Lịch mời của bạn: {slot.timeText} • {slot.weekday},{" "}
                   {slot.dateText}
                 </span>
               </span>
-            )}
+            ) : null}
           </motion.div>
         </motion.div>
 

@@ -65,13 +65,16 @@ export default function InviteGeneratorPage() {
 
   const handleSideChange = (nextSide: FamilySide) => {
     setSide(nextSide);
+    if (slotId === "both") return;
     const slots = getFamilySlots(nextSide);
     setSlotId(slots[0]?.id ?? "");
   };
 
+  const isBothDays = slotId === "both";
+
   const selectedSlot = useMemo(
-    () => sideSlots.find((s) => s.id === slotId) ?? sideSlots[0],
-    [sideSlots, slotId]
+    () => (isBothDays ? null : sideSlots.find((s) => s.id === slotId) ?? sideSlots[0]),
+    [isBothDays, sideSlots, slotId]
   );
 
   const handleVerifyPin = async (e: React.FormEvent) => {
@@ -111,23 +114,31 @@ export default function InviteGeneratorPage() {
         params.set("to", guestName);
       }
       params.set("side", side);
-      if (selectedSlot) {
+      if (isBothDays) {
+        params.set("slot", "both");
+      } else if (selectedSlot) {
         params.set("slot", selectedSlot.id);
-      }
-      if (customTime.trim()) {
-        params.set("time", customTime.trim());
-      }
-      if (customDate.trim()) {
-        params.set("date", customDate.trim());
+        if (customTime.trim()) {
+          params.set("time", customTime.trim());
+        }
+        if (customDate.trim()) {
+          params.set("date", customDate.trim());
+        }
       }
 
       const url = `${origin}/?${params.toString()}`;
       const greetingName =
         guestName === "Quý Khách" ? "bạn cùng gia đình" : guestName;
 
+      const timeLine = isBothDays
+        ? "Thời gian: Cả 2 ngày — Chiều Thứ Bảy 16/01/2027 (16:30) & Sáng Chủ Nhật 17/01/2027 (08:00)"
+        : `Thời gian: ${effectiveTime} — ${weekday ? `${weekday}, ` : ""}${effectiveDate}`;
+
       const message = [
-        `Trân trọng kính mời ${greetingName} đến dự bữa tiệc chung vui cùng gia đình ${familyLabel} trong ngày cưới của Văn Sơn & Lan Hương!`,
-        `Thời gian: ${effectiveTime} — ${weekday ? `${weekday}, ` : ""}${effectiveDate}`,
+        isBothDays
+          ? `Trân trọng mời riêng ${greetingName} đến chung vui trọn vẹn cả 2 ngày cùng gia đình ${familyLabel} trong lễ cưới của Văn Sơn & Lan Hương nhé!`
+          : `Trân trọng kính mời ${greetingName} đến dự bữa tiệc chung vui cùng gia đình ${familyLabel} trong ngày cưới của Văn Sơn & Lan Hương!`,
+        timeLine,
         `Xem chi tiết thiệp mời, bản đồ & xác nhận tham dự tại đây nhé:`,
         url,
       ].join("\n");
@@ -139,6 +150,7 @@ export default function InviteGeneratorPage() {
     singleName,
     batchNames,
     side,
+    isBothDays,
     selectedSlot,
     customTime,
     customDate,
@@ -321,6 +333,10 @@ export default function InviteGeneratorPage() {
                   onChange={(e) => setSlotId(e.target.value)}
                   className="w-full rounded-2xl border border-rose-light bg-cream px-4 py-2.5 text-base text-ink outline-none focus:border-rose-main sm:text-sm"
                 >
+                  <option value="both">
+                    Cả 2 ngày (Bạn thân) — Chiều 16/01 (16:30) &amp; Sáng 17/01
+                    (08:00)
+                  </option>
                   {sideSlots.map((slot) => (
                     <option key={slot.id} value={slot.id}>
                       {slot.shortLabel} ({slot.timeText}) — {slot.title}
@@ -330,27 +346,29 @@ export default function InviteGeneratorPage() {
               </div>
 
               {/* Optional Dynamic Custom Time / Date Override */}
-              <div className="rounded-2xl border border-dashed border-rose-light bg-blush/45 p-3.5">
-                <p className="text-[11px] font-semibold tracking-wider text-rose-deep uppercase">
-                  Tùy chỉnh giờ riêng cho tệp khách này (không bắt buộc)
-                </p>
-                <div className="mt-2.5 grid grid-cols-2 gap-2.5">
-                  <input
-                    type="text"
-                    value={customTime}
-                    onChange={(e) => setCustomTime(e.target.value)}
-                    placeholder={`Giờ (VD: ${selectedSlot?.timeText || "17:00"})`}
-                    className="rounded-xl border border-rose-light bg-cream px-3 py-2 text-xs text-ink outline-none focus:border-rose-main"
-                  />
-                  <input
-                    type="text"
-                    value={customDate}
-                    onChange={(e) => setCustomDate(e.target.value)}
-                    placeholder={`Ngày (VD: ${selectedSlot?.dateText || "16/01/2027"})`}
-                    className="rounded-xl border border-rose-light bg-cream px-3 py-2 text-xs text-ink outline-none focus:border-rose-main"
-                  />
+              {!isBothDays && (
+                <div className="rounded-2xl border border-dashed border-rose-light bg-blush/45 p-3.5">
+                  <p className="text-[11px] font-semibold tracking-wider text-rose-deep uppercase">
+                    Tùy chỉnh giờ riêng cho tệp khách này (không bắt buộc)
+                  </p>
+                  <div className="mt-2.5 grid grid-cols-2 gap-2.5">
+                    <input
+                      type="text"
+                      value={customTime}
+                      onChange={(e) => setCustomTime(e.target.value)}
+                      placeholder={`Giờ (VD: ${selectedSlot?.timeText || "16:30"})`}
+                      className="rounded-xl border border-rose-light bg-cream px-3 py-2 text-xs text-ink outline-none focus:border-rose-main"
+                    />
+                    <input
+                      type="text"
+                      value={customDate}
+                      onChange={(e) => setCustomDate(e.target.value)}
+                      placeholder={`Ngày (VD: ${selectedSlot?.dateText || "16/01/2027"})`}
+                      className="rounded-xl border border-rose-light bg-cream px-3 py-2 text-xs text-ink outline-none focus:border-rose-main"
+                    />
+                  </div>
                 </div>
-              </div>
+              )}
             </div>
           </div>
 

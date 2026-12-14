@@ -138,8 +138,33 @@ export function EventsSection({ invitation }: EventsSectionProps) {
           subtitle="Ngày cưới chính thức 17/01/2027 — Lịch đón tiếp được sắp xếp riêng chu đáo tại Nhà Trai & Nhà Gái."
         />
 
-        {/* Personalized Spotlight Card if opened via guest link with specific slot */}
-        {spotlight && (
+        {/* Personalized Spotlight Card (single slot) OR Close-Friend Both-Days Banner */}
+        {invitation.invitedAllDays ? (
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.4 }}
+            transition={{ duration: 0.65 }}
+            className="mx-auto mb-8 max-w-2xl rounded-3xl border border-rose-main/50 bg-gradient-to-r from-blush/90 via-cream to-sage-soft/60 px-5 py-4 text-center shadow-sm"
+          >
+            <div className="inline-flex items-center gap-1.5 rounded-full bg-rose-deep px-3.5 py-1 text-[11px] font-medium text-cream">
+              <Sparkles className="h-3.5 w-3.5" />
+              <span>Thiệp Mời Đặc Biệt — Cả 2 Ngày</span>
+            </div>
+            <p className="mt-2.5 text-sm leading-relaxed text-ink">
+              Trân trọng mời{" "}
+              <strong className="text-rose-deep">
+                {invitation.guestName || "bạn thân"}
+              </strong>{" "}
+              chung vui trọn vẹn cả 2 buổi cùng gia đình{" "}
+              <strong>
+                {weddingConfig.families[invitation.preferredSide].label}
+              </strong>
+              : <strong>Chiều 16/01 (16:30)</strong> &amp;{" "}
+              <strong>Sáng 17/01 (08:00)</strong>!
+            </p>
+          </motion.div>
+        ) : spotlight ? (
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -153,7 +178,7 @@ export function EventsSection({ invitation }: EventsSectionProps) {
               guestName={invitation.guestName}
             />
           </motion.div>
-        )}
+        ) : null}
 
         <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
           {/* Left: Dynamic Family Schedule Tabs + Cards */}
@@ -205,7 +230,7 @@ export function EventsSection({ invitation }: EventsSectionProps) {
                   <EventSlotCard
                     key={slot.id}
                     slot={slot}
-                    highlighted={Boolean(spotlight && spotlight.id === slot.id)}
+                    highlighted={invitation.highlightedSlotIds.includes(slot.id)}
                     guestName={invitation.guestName}
                   />
                 ))}
@@ -246,7 +271,10 @@ export function EventsSection({ invitation }: EventsSectionProps) {
               {JAN_2027_DAYS.map((day) => {
                 const isWeddingDay = day === weddingConfig.couple.officialCalendarDay;
                 const isPreWeddingDay = day === 16;
-                const isGuestHighlight = spotlight?.calendarDay === day;
+                const isGuestHighlight =
+                  invitation.invitedAllDays
+                    ? day === 16 || day === 17
+                    : spotlight?.calendarDay === day;
 
                 return (
                   <div

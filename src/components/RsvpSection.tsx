@@ -5,7 +5,9 @@ import { AnimatePresence, motion } from "motion/react";
 import { CheckCircle2, Heart, Loader2, Send, Users } from "lucide-react";
 import {
   getAllSlots,
+  getBothDaysSlotId,
   getFamilySlots,
+  isBothDaysSlotId,
   type GuestSide,
   type ResolvedInvitation,
 } from "@/config/wedding";
@@ -23,8 +25,9 @@ export function RsvpSection({ invitation }: RsvpSectionProps) {
 
   const initialSlots = getFamilySlots(initialFamilySide);
 
-  const initialSlotId =
-    invitation.spotlightSlot?.id || initialSlots[0]?.id || "groom-sun-am";
+  const initialSlotId = invitation.invitedAllDays
+    ? getBothDaysSlotId(initialSide)
+    : invitation.spotlightSlot?.id || initialSlots[0]?.id || "groom-sun-am";
 
   const [guestName, setGuestName] = useState(invitation.guestName || "");
   const [side, setSide] = useState<GuestSide>(initialSide);
@@ -55,8 +58,14 @@ export function RsvpSection({ invitation }: RsvpSectionProps) {
     );
   }, [side, invitation.spotlightSlot]);
 
+  const bothDaysOptionId = getBothDaysSlotId(side);
+
   const handleSideChange = (nextSide: GuestSide) => {
     setSide(nextSide);
+    if (isBothDaysSlotId(eventSlot)) {
+      setEventSlot(getBothDaysSlotId(nextSide));
+      return;
+    }
     const nextSlots =
       nextSide === "both" ? getAllSlots() : getFamilySlots(nextSide);
     if (nextSlots.length > 0 && !nextSlots.some((s) => s.id === eventSlot)) {
@@ -261,6 +270,10 @@ export function RsvpSection({ invitation }: RsvpSectionProps) {
                     onChange={(e) => setEventSlot(e.target.value)}
                     className="w-full rounded-2xl border border-rose-light bg-cream/90 px-4 py-3 text-base text-ink outline-none transition focus:border-rose-main focus:ring-2 focus:ring-rose-light/60 sm:text-sm"
                   >
+                    <option value={bothDaysOptionId}>
+                      Tham dự cả 2 ngày — Chiều 16/01 (16:30) &amp; Sáng 17/01
+                      (08:00)
+                    </option>
                     {availableSlots.map((slot) => (
                       <option key={slot.id} value={slot.id}>
                         {slot.title} — {slot.timeText} ({slot.weekday},{" "}

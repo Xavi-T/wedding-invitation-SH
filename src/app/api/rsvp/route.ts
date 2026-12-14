@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { findSlotById } from "@/config/wedding";
+import { formatEventSlotLabel } from "@/config/wedding";
 import { sendRsvpNotificationEmail } from "@/lib/mailer";
 import { getSupabaseServerClient } from "@/lib/supabase";
 
@@ -63,10 +63,7 @@ export async function POST(request: Request) {
 
     recentSubmissions.set(ip, Date.now());
 
-    const matchedSlot = findSlotById(data.eventSlot);
-    const slotLabel = matchedSlot
-      ? `${matchedSlot.title} (${matchedSlot.timeText} — ${matchedSlot.weekday}, ${matchedSlot.dateText})`
-      : data.eventSlot;
+    const slotLabel = formatEventSlotLabel(data.eventSlot);
 
     const normalizedGuestCount =
       data.attendance === "declined" ? 0 : Math.max(1, data.guestCount);

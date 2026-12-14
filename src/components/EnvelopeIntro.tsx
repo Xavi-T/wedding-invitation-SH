@@ -91,9 +91,14 @@ export function EnvelopeIntro({
               <p className="font-serif text-lg italic text-rose-deep">
                 {weddingConfig.couple.displayTitle}
               </p>
-              {slot ? (
+              {invitation.invitedAllDays ? (
                 <div className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-blush px-3.5 py-1 text-xs font-medium text-rose-deep">
-                  <Sparkles className="h-3.5 w-3.5" />
+                  <Sparkles className="h-3.5 w-3.5 shrink-0" />
+                  <span>Cả 2 ngày • 16:30 (16/01) &amp; 08:00 (17/01)</span>
+                </div>
+              ) : slot ? (
+                <div className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-blush px-3.5 py-1 text-xs font-medium text-rose-deep">
+                  <Sparkles className="h-3.5 w-3.5 shrink-0" />
                   <span>
                     {slot.timeText} • {slot.weekday}, {slot.dateText}
                   </span>

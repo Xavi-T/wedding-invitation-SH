@@ -62,7 +62,7 @@ export const weddingConfig = {
       "Hôn nhân không phải là đích đến, mà là khởi đầu của hành trình hai trái tim cùng chung một nhịp đập. Sự hiện diện và lời chúc phúc của quý vị là món quà trân quý nhất trong ngày trọng đại của chúng mình.",
     officialDateText: "17 . 01 . 2027",
     officialDateFull: "Chủ Nhật, ngày 17 tháng 01 năm 2027",
-    officialDateIso: "2027-01-17T09:30:00+07:00",
+    officialDateIso: "2027-01-17T08:00:00+07:00",
     calendarYear: 2027,
     calendarMonth: 1, // Tháng 1 (1-indexed)
     officialCalendarDay: 17,
@@ -113,9 +113,9 @@ export const weddingConfig = {
           weekday: "Chủ Nhật",
           dateText: "17/01/2027",
           lunarDate: "",
-          timeText: "09:30",
-          startIso: "2027-01-17T09:30:00+07:00",
-          endIso: "2027-01-17T13:30:00+07:00",
+          timeText: "08:00",
+          startIso: "2027-01-17T08:00:00+07:00",
+          endIso: "2027-01-17T12:30:00+07:00",
           locationName: "Tư gia Nhà Trai",
           address: "Địa điểm tổ chức Nhà Trai (Xem chỉ đường chi tiết trên Google Maps)",
           mapUrl: "https://maps.app.goo.gl/in3srdputuh2xZRd7",
@@ -145,9 +145,9 @@ export const weddingConfig = {
           weekday: "Thứ Bảy",
           dateText: "16/01/2027",
           lunarDate: "",
-          timeText: "16:00",
-          startIso: "2027-01-16T16:00:00+07:00",
-          endIso: "2027-01-16T20:00:00+07:00",
+          timeText: "16:30",
+          startIso: "2027-01-16T16:30:00+07:00",
+          endIso: "2027-01-16T20:30:00+07:00",
           locationName: "Tư gia Nhà Gái",
           address: "Địa điểm tổ chức Nhà Gái (Xem chỉ đường chi tiết trên Google Maps)",
           mapUrl: "https://maps.app.goo.gl/RnKyQwqAvXNCBTEv8",
@@ -162,8 +162,8 @@ export const weddingConfig = {
           weekday: "Chủ Nhật",
           dateText: "17/01/2027",
           lunarDate: "",
-          timeText: "08:30",
-          startIso: "2027-01-17T08:30:00+07:00",
+          timeText: "08:00",
+          startIso: "2027-01-17T08:00:00+07:00",
           endIso: "2027-01-17T12:30:00+07:00",
           locationName: "Tư gia Nhà Gái",
           address: "Địa điểm tổ chức Nhà Gái (Xem chỉ đường chi tiết trên Google Maps)",
@@ -265,6 +265,33 @@ export function findSlotById(slotId?: string | null): EventSlot | null {
   return getAllSlots().find((slot) => slot.id === slotId) ?? null;
 }
 
+export function getBothDaysSlotId(side: GuestSide): string {
+  if (side === "groom") return "groom-both";
+  if (side === "bride") return "bride-both";
+  return "both-days";
+}
+
+export function isBothDaysSlotId(slotId?: string | null): boolean {
+  return slotId === "both" || slotId === "groom-both" || slotId === "bride-both" || slotId === "both-days";
+}
+
+export function formatEventSlotLabel(slotId: string): string {
+  if (slotId === "groom-both") {
+    return "Tham dự cả 2 ngày — Nhà Trai (Chiều 16/01 lúc 16:30 & Sáng 17/01 lúc 08:00)";
+  }
+  if (slotId === "bride-both") {
+    return "Tham dự cả 2 ngày — Nhà Gái (Chiều 16/01 lúc 16:30 & Sáng 17/01 lúc 08:00)";
+  }
+  if (slotId === "both" || slotId === "both-days") {
+    return "Tham dự cả 2 ngày (Chiều 16/01 lúc 16:30 & Sáng 17/01 lúc 08:00)";
+  }
+  const matched = findSlotById(slotId);
+  if (matched) {
+    return `${matched.title} (${matched.timeText} — ${matched.weekday}, ${matched.dateText})`;
+  }
+  return slotId;
+}
+
 export interface InvitationQueryInput {
   to?: string;
   side?: string;
@@ -277,6 +304,8 @@ export interface ResolvedInvitation {
   guestName: string | null;
   preferredSide: FamilySide;
   hasExplicitSide: boolean;
+  invitedAllDays: boolean;
+  highlightedSlotIds: string[];
   spotlightSlot: EventSlot | null;
   countdownIso: string;
   countdownLabel: string;
@@ -330,7 +359,8 @@ export function resolveInvitationContext(
   input: InvitationQueryInput
 ): ResolvedInvitation {
   const guestName = input.to?.trim() ? input.to.trim().slice(0, 80) : null;
-  const matchedSlot = findSlotById(input.slot);
+  const bothDaysRequested = isBothDaysSlotId(input.slot);
+  const matchedSlot = bothDaysRequested ? null : findSlotById(input.slot);
 
   let preferredSide: FamilySide = "groom";
   let hasExplicitSide = false;
@@ -338,9 +368,32 @@ export function resolveInvitationContext(
   if (input.side === "bride" || input.side === "groom") {
     preferredSide = input.side;
     hasExplicitSide = true;
+  } else if (input.slot === "bride-both") {
+    preferredSide = "bride";
+    hasExplicitSide = true;
+  } else if (input.slot === "groom-both") {
+    preferredSide = "groom";
+    hasExplicitSide = true;
   } else if (matchedSlot) {
     preferredSide = matchedSlot.side;
     hasExplicitSide = true;
+  }
+
+  if (bothDaysRequested) {
+    const familySlots = weddingConfig.families[preferredSide].slots;
+    const firstSlot = familySlots[0];
+    return {
+      guestName,
+      preferredSide,
+      hasExplicitSide,
+      invitedAllDays: true,
+      highlightedSlotIds: familySlots.map((s) => s.id),
+      spotlightSlot: null,
+      countdownIso: firstSlot?.startIso || weddingConfig.couple.officialDateIso,
+      countdownLabel: firstSlot
+        ? `Đếm ngược tới tiệc đầu tiên • ${firstSlot.timeText} (${firstSlot.dateText})`
+        : "Đếm ngược tới ngày chung đôi 17/01/2027",
+    };
   }
 
   let spotlightSlot: EventSlot | null = matchedSlot ? { ...matchedSlot } : null;
@@ -365,6 +418,8 @@ export function resolveInvitationContext(
     guestName,
     preferredSide,
     hasExplicitSide,
+    invitedAllDays: false,
+    highlightedSlotIds: spotlightSlot ? [spotlightSlot.id] : [],
     spotlightSlot,
     countdownIso: spotlightSlot
       ? spotlightSlot.startIso
