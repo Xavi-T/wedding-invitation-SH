@@ -61,7 +61,7 @@ function EventSlotCard({
       transition={{ duration: 0.55 }}
       className={`relative overflow-hidden rounded-3xl p-6 transition ${
         highlighted
-          ? "border-2 border-rose-main bg-gradient-to-br from-cream via-blush/80 to-cream shadow-[0_20px_50px_-20px_rgba(184,111,124,0.45)]"
+          ? "border-2 border-rose-deep/75 bg-gradient-to-br from-[#172048]/92 via-[#1E2754]/92 to-[#13263B]/92 shadow-[0_22px_52px_-20px_rgba(2,5,20,0.9),0_0_24px_-8px_rgba(240,194,168,0.35)]"
           : "glass-card"
       }`}
     >
@@ -77,7 +77,7 @@ function EventSlotCard({
       )}
 
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <span className="rounded-full bg-sage-soft px-3 py-1 text-xs font-semibold text-[#4E6E5A]">
+        <span className="rounded-full border border-sage-main/30 bg-sage-soft px-3 py-1 text-xs font-semibold text-[#9CE0CD]">
           {slot.shortLabel}
         </span>
         <span className="font-serif text-lg font-semibold text-rose-deep">
@@ -115,7 +115,7 @@ function EventSlotCard({
           href={slot.mapUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="btn-shimmer inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-full bg-rose-deep px-4 py-2.5 text-xs font-medium text-cream shadow-sm transition hover:bg-[#a9616e] sm:text-sm"
+          className="btn-shimmer inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-full bg-rose-deep px-4 py-2.5 text-xs font-semibold text-cream shadow-sm transition hover:bg-[#f7d0ba] sm:text-sm"
         >
           <MapPin className="h-4 w-4 shrink-0" />
           <span>Chỉ đường Google Maps</span>
@@ -129,8 +129,8 @@ function EventSlotCard({
           >
             {copiedAddr ? (
               <>
-                <Check className="h-4 w-4 shrink-0 text-[#4E6E5A]" />
-                <span className="text-[#4E6E5A]">Đã copy</span>
+                <Check className="h-4 w-4 shrink-0 text-[#9CE0CD]" />
+                <span className="text-[#9CE0CD]">Đã copy</span>
               </>
             ) : (
               <>
@@ -151,7 +151,7 @@ function EventSlotCard({
         {family.contactPhone && (
           <a
             href={`tel:${family.contactPhone.replace(/\s+/g, "")}`}
-            className="inline-flex min-h-[42px] w-full items-center justify-center gap-1.5 rounded-full bg-sage-soft/80 px-4 py-2 text-xs font-medium text-[#436350] transition hover:bg-sage-soft"
+            className="inline-flex min-h-[42px] w-full items-center justify-center gap-1.5 rounded-full border border-sage-main/30 bg-sage-soft/90 px-4 py-2 text-xs font-medium text-[#9CE0CD] transition hover:bg-sage-soft"
           >
             <PhoneCall className="h-3.5 w-3.5 shrink-0" />
             <span>
@@ -339,7 +339,7 @@ export function EventsSection({ invitation }: EventsSectionProps) {
                           d="M22 36.5C22 36.5 7.5 27.6 7.5 16.8C7.5 11.7 11.4 8 16.1 8C19.1 8 21.1 9.6 22 11.7C22.9 9.6 24.9 8 27.9 8C32.6 8 36.5 11.7 36.5 16.8C36.5 27.6 22 36.5 22 36.5Z"
                           stroke="currentColor"
                           strokeWidth="1.8"
-                          fill="rgba(244, 206, 214, 0.45)"
+                          fill="rgba(240, 194, 168, 0.22)"
                           strokeLinecap="round"
                           strokeLinejoin="round"
                           initial={{ pathLength: 0, opacity: 0 }}
@@ -369,7 +369,7 @@ export function EventsSection({ invitation }: EventsSectionProps) {
                         isWeddingDay
                           ? "font-bold text-rose-deep"
                           : isPreWeddingDay
-                          ? "font-semibold text-[#476853]"
+                          ? "font-semibold text-[#9CE0CD]"
                           : "text-ink-soft"
                       }`}
                     >

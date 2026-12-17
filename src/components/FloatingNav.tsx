@@ -52,7 +52,7 @@ export function FloatingNav({ onOpenGift }: FloatingNavProps) {
         <button
           type="button"
           onClick={onOpenGift}
-          className="btn-shimmer flex min-h-[40px] items-center gap-1 rounded-full bg-rose-deep px-3 py-2 text-xs font-medium text-cream shadow-xs transition hover:bg-[#a9616e] sm:gap-1.5 sm:px-3.5"
+          className="btn-shimmer flex min-h-[40px] items-center gap-1 rounded-full bg-rose-deep px-3 py-2 text-xs font-semibold text-cream shadow-xs transition hover:bg-[#f7d0ba] sm:gap-1.5 sm:px-3.5"
         >
           <Gift className="h-4 w-4 shrink-0" />
           <span>Mừng cưới</span>

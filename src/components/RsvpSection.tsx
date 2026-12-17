@@ -154,7 +154,7 @@ export function RsvpSection({ invitation }: RsvpSectionProps) {
                 exit={{ opacity: 0 }}
                 className="py-6 text-center"
               >
-                <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-sage-soft text-[#4E6E5A]">
+                <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-sage-main/30 bg-sage-soft text-[#9CE0CD]">
                   <CheckCircle2 className="h-9 w-9" />
                 </div>
                 <h3 className="mt-4 font-serif text-3xl font-semibold text-ink">
@@ -302,10 +302,10 @@ export function RsvpSection({ invitation }: RsvpSectionProps) {
                           key={item.id}
                           type="button"
                           onClick={() => setAttendance(item.id)}
-                          className={`rounded-2xl border px-3 py-2.5 text-xs font-medium transition sm:text-sm ${
+                          className={`rounded-2xl border px-3 py-2.5 text-xs font-semibold transition sm:text-sm ${
                             active
                               ? item.id === "attending"
-                                ? "border-[#6B8E78] bg-[#6B8E78] text-cream"
+                                ? "border-[#86D3C1] bg-[#86D3C1] text-[#090E23]"
                                 : "border-rose-deep bg-rose-deep text-cream"
                               : "border-rose-light bg-cream text-ink-soft hover:bg-blush"
                           }`}
@@ -371,7 +371,7 @@ export function RsvpSection({ invitation }: RsvpSectionProps) {
                 </div>
 
                 {errorMsg && (
-                  <p className="rounded-xl bg-[#FCECEE] px-4 py-2.5 text-xs font-medium text-[#A44D5A]">
+                  <p className="rounded-xl border border-[#F3A8B8]/30 bg-[#35192B] px-4 py-2.5 text-xs font-medium text-[#F7B6C4]">
                     {errorMsg}
                   </p>
                 )}
@@ -379,7 +379,7 @@ export function RsvpSection({ invitation }: RsvpSectionProps) {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="btn-shimmer flex w-full items-center justify-center gap-2 rounded-full bg-rose-deep py-3.5 text-sm font-semibold text-cream shadow-[0_14px_30px_-12px_rgba(184,111,124,0.8)] transition hover:bg-[#a9616e] disabled:opacity-65"
+                  className="btn-shimmer flex w-full items-center justify-center gap-2 rounded-full bg-rose-deep py-3.5 text-sm font-semibold text-cream shadow-[0_0_28px_-6px_rgba(240,194,168,0.65)] transition hover:bg-[#f7d0ba] disabled:opacity-65"
                 >
                   {submitting ? (
                     <>

@@ -16,19 +16,28 @@ interface Particle3D {
   baseSize: number;
   phase: number;
   twinkleSpeed: number;
-  kind: "orb" | "star" | "petal";
+  kind: "orb" | "star";
   color: string;
   glowColor: string;
   strand: number;
 }
 
-const PALETTE = [
-  { color: "#B85D70", glow: "rgba(184, 93, 112, 0.28)" },
-  { color: "#CC7F8F", glow: "rgba(204, 127, 143, 0.28)" },
-  { color: "#C9935E", glow: "rgba(201, 147, 94, 0.3)" },
-  { color: "#D9A978", glow: "rgba(217, 169, 120, 0.28)" },
-  { color: "#7C9B88", glow: "rgba(124, 155, 136, 0.24)" },
-  { color: "#E8A8B6", glow: "rgba(232, 168, 182, 0.28)" },
+interface BgStar {
+  x: number;
+  y: number;
+  r: number;
+  phase: number;
+  speed: number;
+  color: string;
+}
+
+const STAR_PALETTE = [
+  { color: "#FFF8EC", glow: "rgba(255, 248, 236, 0.32)" }, // Starlight White
+  { color: "#F7D7A8", glow: "rgba(247, 215, 168, 0.34)" }, // Champagne Gold
+  { color: "#F3B5C6", glow: "rgba(243, 181, 198, 0.32)" }, // Rose Nebula
+  { color: "#B5DCFA", glow: "rgba(181, 220, 250, 0.30)" }, // Sirius Blue
+  { color: "#D4C2FA", glow: "rgba(212, 194, 250, 0.28)" }, // Orion Violet
+  { color: "#9CE0CE", glow: "rgba(156, 224, 206, 0.26)" }, // Aurora Mint
 ];
 
 function smoothstep(t: number): number {
@@ -43,23 +52,23 @@ function buildParticles(count: number, scaleUnit: number): Particle3D[] {
     const ratio = i / count;
     const angle = ratio * Math.PI * 2;
     const strand = i % 2;
-    const paletteItem = PALETTE[i % PALETTE.length];
+    const paletteItem = STAR_PALETTE[i % STAR_PALETTE.length];
 
-    // Stage 0 (Hero): Dual Tilted 3D Royal Halo Rings
+    // Stage 0 (Hero): 3D Saturn Rings & Orbital Star Halo
     const ringRadius =
       i % 5 === 0
-        ? scaleUnit * (0.95 + (i % 7) * 0.08)
-        : scaleUnit * (strand === 0 ? 0.78 : 0.96);
+        ? scaleUnit * (0.98 + (i % 7) * 0.08)
+        : scaleUnit * (strand === 0 ? 0.78 : 0.98);
     const haloAngle = angle * (strand === 0 ? 1 : 1.5);
     const t0: Vec3 = {
       x: Math.cos(haloAngle) * ringRadius,
       y:
-        Math.sin(haloAngle) * ringRadius * (strand === 0 ? 0.42 : 0.62) +
-        (strand === 0 ? -scaleUnit * 0.08 : scaleUnit * 0.08),
-      z: Math.sin(haloAngle) * ringRadius * 0.72,
+        Math.sin(haloAngle) * ringRadius * (strand === 0 ? 0.36 : 0.58) +
+        (strand === 0 ? -scaleUnit * 0.06 : scaleUnit * 0.06),
+      z: Math.sin(haloAngle) * ringRadius * 0.75,
     };
 
-    // Stage 1 (Couple): Sculptural 3D Volumetric Heart
+    // Stage 1 (Couple): 3D Starlight Heart Constellation
     const ht = ratio * Math.PI * 2;
     const hx = 16 * Math.pow(Math.sin(ht), 3);
     const hy = -(
@@ -78,7 +87,7 @@ function buildParticles(count: number, scaleUnit: number): Particle3D[] {
         heartDepthLayer * scaleUnit * 0.9,
     };
 
-    // Stage 2 (Love Story): Intertwined 3D Double-Helix Silk Ribbons
+    // Stage 2 (Love Story): 3D Milky Way Double-Helix Star Ribbon
     const turns = 3.2;
     const helixAngle = ratio * Math.PI * 2 * turns + (strand === 1 ? Math.PI : 0);
     const helixRadius = scaleUnit * (0.58 + Math.sin(ratio * Math.PI) * 0.28);
@@ -88,38 +97,37 @@ function buildParticles(count: number, scaleUnit: number): Particle3D[] {
       z: Math.sin(helixAngle) * helixRadius,
     };
 
-    // Stage 3 (Events & 3D Coverflow Gallery): 3D Swirling Rose-Gold Galaxy
+    // Stage 3 (Events & 3D Gallery): 3D Spiral Galaxy Vortex
     const arm = i % 3;
     const armOffset = (arm * Math.PI * 2) / 3;
-    const spiralRadius = scaleUnit * (0.22 + Math.pow(ratio, 0.72) * 1.02);
+    const spiralRadius = scaleUnit * (0.2 + Math.pow(ratio, 0.72) * 1.05);
     const spiralAngle = ratio * Math.PI * 4.5 + armOffset;
     const t3: Vec3 = {
       x: Math.cos(spiralAngle) * spiralRadius,
-      y: Math.sin(spiralAngle) * spiralRadius * 0.45 + ((i % 9) - 4) * 5,
+      y: Math.sin(spiralAngle) * spiralRadius * 0.44 + ((i % 9) - 4) * 5,
       z: Math.sin(spiralAngle) * spiralRadius * 0.85,
     };
 
-    // Stage 4 (RSVP, Guestbook & Footer): 3D Celestial Blossom Sphere
+    // Stage 4 (RSVP, Guestbook & Footer): 3D Celestial Star Sphere
     const phi = Math.acos(1 - 2 * ((i + 0.5) / count));
     const theta = Math.PI * (1 + Math.sqrt(5)) * i;
-    const sphereR = scaleUnit * (0.72 + Math.sin(phi * 5) * 0.22);
+    const sphereR = scaleUnit * (0.74 + Math.sin(phi * 5) * 0.2);
     const t4: Vec3 = {
       x: sphereR * Math.sin(phi) * Math.cos(theta),
       y: sphereR * Math.cos(phi),
       z: sphereR * Math.sin(phi) * Math.sin(theta),
     };
 
-    const kind: Particle3D["kind"] =
-      i % 7 === 0 ? "petal" : i % 3 === 0 ? "star" : "orb";
+    const kind: Particle3D["kind"] = i % 3 === 0 ? "star" : "orb";
 
     list.push({
       x: t0.x,
       y: t0.y,
       z: t0.z,
       targets: [t0, t1, t2, t3, t4],
-      baseSize: kind === "petal" ? 5.2 + (i % 3) * 1.1 : 2.3 + (i % 3) * 0.85,
+      baseSize: kind === "star" ? 2.2 + (i % 3) * 0.75 : 1.7 + (i % 3) * 0.75,
       phase: (i * 1.37) % (Math.PI * 2),
-      twinkleSpeed: 0.025 + (i % 5) * 0.008,
+      twinkleSpeed: 0.028 + (i % 5) * 0.009,
       kind,
       color: paletteItem.color,
       glowColor: paletteItem.glow,
@@ -128,6 +136,18 @@ function buildParticles(count: number, scaleUnit: number): Particle3D[] {
   }
 
   return list;
+}
+
+function buildBackgroundStars(width: number, height: number, count: number): BgStar[] {
+  const colors = ["#FFF9EE", "#F7D7A8", "#B5DCFA", "#F3B5C6"];
+  return Array.from({ length: count }, (_, i) => ({
+    x: Math.random() * width,
+    y: Math.random() * height,
+    r: 0.7 + (i % 3) * 0.45,
+    phase: Math.random() * Math.PI * 2,
+    speed: 0.018 + Math.random() * 0.025,
+    color: colors[i % colors.length],
+  }));
 }
 
 export function FullPage3DStage() {
@@ -144,7 +164,6 @@ export function FullPage3DStage() {
     const ctx = canvas.getContext("2d", { alpha: true });
     if (!ctx) return;
 
-    // Dùng DPR = 1 cho hạt bokeh & sợi lụa mềm giúp giảm 2.25x tải vẽ pixel mỗi khung hình
     let width = window.innerWidth;
     let height = window.innerHeight;
     let maxScroll = Math.max(
@@ -156,10 +175,11 @@ export function FullPage3DStage() {
     canvas.height = height;
 
     const isMobile = width < 640;
-    const count = isMobile ? 84 : 132;
+    const count = isMobile ? 88 : 138;
     const scaleUnit = Math.min(width, height) * (isMobile ? 0.56 : 0.48);
 
     let particles = buildParticles(count, scaleUnit);
+    let bgStars = buildBackgroundStars(width, height, isMobile ? 45 : 85);
 
     let pointerX = 0;
     let pointerY = 0;
@@ -172,7 +192,6 @@ export function FullPage3DStage() {
     let lastScrollY = window.scrollY;
     let scrollVelocity = 0;
 
-    // KHÔNG đọc scrollHeight trong sự kiện scroll để tránh ép trình duyệt reflow DOM mỗi lần lăn chuột!
     const handleScroll = () => {
       const currentY = window.scrollY;
       scrollVelocity = Math.max(-40, Math.min(40, currentY - lastScrollY));
@@ -191,11 +210,12 @@ export function FullPage3DStage() {
       maxScroll = Math.max(1, document.documentElement.scrollHeight - height);
       canvas.width = width;
       canvas.height = height;
-      const nextScale = Math.min(width, height) * (width < 640 ? 0.56 : 0.48);
-      particles = buildParticles(width < 640 ? 84 : 132, nextScale);
+      const nextMobile = width < 640;
+      const nextScale = Math.min(width, height) * (nextMobile ? 0.56 : 0.48);
+      particles = buildParticles(nextMobile ? 88 : 138, nextScale);
+      bgStars = buildBackgroundStars(width, height, nextMobile ? 45 : 85);
     };
 
-    // Cập nhật lại chiều cao trang khi ảnh/nội dung nở ra (tránh đọc trong scroll)
     const resizeObserver = new ResizeObserver(() => {
       maxScroll = Math.max(
         1,
@@ -222,6 +242,17 @@ export function FullPage3DStage() {
       tick += 1;
       ctx.clearRect(0, 0, width, height);
 
+      // 1. Distant twinkling astronomical starfield
+      for (let i = 0; i < bgStars.length; i += 1) {
+        const s = bgStars[i];
+        ctx.globalAlpha = 0.22 + 0.55 * Math.abs(Math.sin(tick * s.speed + s.phase));
+        ctx.fillStyle = s.color;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // 2. Smooth 3D Constellation Morphing across scroll
       smoothScrollProgress += (scrollProgress - smoothScrollProgress) * 0.075;
       scrollVelocity *= 0.88;
 
@@ -250,9 +281,9 @@ export function FullPage3DStage() {
         const a = p.targets[stageA];
         const b = p.targets[stageB];
 
-        const waveX = Math.sin(tick * 0.016 + p.phase) * 8;
-        const waveY = Math.cos(tick * 0.014 + p.phase) * 8;
-        const waveZ = Math.sin(tick * 0.012 + p.phase * 1.3) * 9;
+        const waveX = Math.sin(tick * 0.015 + p.phase) * 7;
+        const waveY = Math.cos(tick * 0.013 + p.phase) * 7;
+        const waveZ = Math.sin(tick * 0.011 + p.phase * 1.3) * 8;
 
         const tx = a.x + (b.x - a.x) * blend + waveX;
         const ty = a.y + (b.y - a.y) * blend + waveY;
@@ -275,16 +306,16 @@ export function FullPage3DStage() {
         scArr[i] = scale;
       }
 
-      // Draw batched luminous 3D silk filaments (2 stroke calls total instead of 130!)
+      // 3. Batched glowing constellation lines (2 stroke calls total)
       const filamentAlpha =
-        stageFloat >= 0.4 && stageFloat <= 2.9 ? 0.28 : 0.14;
-      const maxDistSq = (width < 640 ? 80 : 118) ** 2;
+        stageFloat >= 0.35 && stageFloat <= 3.1 ? 0.34 : 0.2;
+      const maxDistSq = (width < 640 ? 84 : 124) ** 2;
 
-      ctx.lineWidth = 1.15;
+      ctx.lineWidth = 1;
       ctx.globalAlpha = filamentAlpha;
 
       for (let strand = 0; strand <= 1; strand += 1) {
-        ctx.strokeStyle = strand === 0 ? "#CC7D8D" : "#D19B66";
+        ctx.strokeStyle = strand === 0 ? "#F3B5C6" : "#F7D7A8";
         ctx.beginPath();
         for (let i = strand; i < len - 2; i += 2) {
           const x1 = sxArr[i];
@@ -301,7 +332,7 @@ export function FullPage3DStage() {
         ctx.stroke();
       }
 
-      // Draw particles directly without ctx.save()/restore() overhead per particle
+      // 4. Luminous 3D Stars & Bokeh Orbs
       for (let i = 0; i < len; i += 1) {
         const sx = sxArr[i];
         const sy = syArr[i];
@@ -312,17 +343,17 @@ export function FullPage3DStage() {
         const p = particles[i];
         const scale = scArr[i];
         const twinkle =
-          0.65 + 0.35 * Math.sin(tick * p.twinkleSpeed + p.phase);
-        const alpha = Math.max(0.2, Math.min(0.92, scale * 0.92)) * twinkle;
+          0.62 + 0.38 * Math.sin(tick * p.twinkleSpeed + p.phase);
+        const alpha = Math.max(0.24, Math.min(0.98, scale)) * twinkle;
         const size = p.baseSize * scale;
 
         ctx.globalAlpha = alpha;
 
         if (p.kind === "star") {
-          const r = size * 2.1;
+          const r = size * 2.25;
           ctx.fillStyle = p.glowColor;
           ctx.beginPath();
-          ctx.arc(sx, sy, size * 2.3, 0, Math.PI * 2);
+          ctx.arc(sx, sy, size * 2.6, 0, Math.PI * 2);
           ctx.fill();
 
           ctx.fillStyle = p.color;
@@ -333,23 +364,10 @@ export function FullPage3DStage() {
           ctx.quadraticCurveTo(sx, sy, sx - r, sy);
           ctx.quadraticCurveTo(sx, sy, sx, sy - r);
           ctx.fill();
-        } else if (p.kind === "petal") {
-          ctx.fillStyle = p.color;
-          ctx.beginPath();
-          ctx.ellipse(
-            sx,
-            sy,
-            size * 0.65,
-            size * 1.15,
-            tick * 0.014 + p.phase,
-            0,
-            Math.PI * 2
-          );
-          ctx.fill();
         } else {
           ctx.fillStyle = p.glowColor;
           ctx.beginPath();
-          ctx.arc(sx, sy, size * 2.1, 0, Math.PI * 2);
+          ctx.arc(sx, sy, size * 2.4, 0, Math.PI * 2);
           ctx.fill();
 
           ctx.fillStyle = p.color;

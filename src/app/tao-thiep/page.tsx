@@ -202,11 +202,11 @@ export default function InviteGeneratorPage() {
               className="w-full rounded-2xl border border-rose-light bg-cream px-4 py-3 text-center text-sm text-ink outline-none focus:border-rose-main"
             />
             {pinError && (
-              <p className="text-xs font-medium text-[#A44D5A]">{pinError}</p>
+              <p className="text-xs font-medium text-[#F7B6C4]">{pinError}</p>
             )}
             <button
               type="submit"
-              className="w-full rounded-full bg-rose-deep py-3 text-sm font-semibold text-cream transition hover:bg-[#a9616e]"
+              className="w-full rounded-full bg-rose-deep py-3 text-sm font-semibold text-cream transition hover:bg-[#f7d0ba]"
             >
               Mở khóa
             </button>
@@ -498,7 +498,7 @@ export default function InviteGeneratorPage() {
                       <button
                         type="button"
                         onClick={() => copyText(`msg-${idx}`, item.message)}
-                        className="btn-shimmer inline-flex items-center gap-1.5 rounded-full bg-rose-deep px-4 py-2 text-xs font-medium text-cream transition hover:bg-[#a9616e]"
+                        className="btn-shimmer inline-flex items-center gap-1.5 rounded-full bg-rose-deep px-4 py-2 text-xs font-semibold text-cream transition hover:bg-[#f7d0ba]"
                       >
                         {copiedKey === `msg-${idx}` ? (
                           <>

@@ -146,14 +146,14 @@ export function HeroSection({
               {weddingConfig.couple.officialDateText}
             </span>
             {invitation.invitedAllDays ? (
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-sage-soft px-3.5 py-1 text-xs font-medium text-[#4F705B]">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-sage-main/30 bg-sage-soft px-3.5 py-1 text-xs font-medium text-[#9CE0CD]">
                 <CalendarHeart className="h-3.5 w-3.5 shrink-0" />
                 <span>
                   Mời chung vui cả 2 ngày: 16:30 (16/01) &amp; 08:00 (17/01)
                 </span>
               </span>
             ) : slot ? (
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-sage-soft px-3.5 py-1 text-xs font-medium text-[#4F705B]">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-sage-main/30 bg-sage-soft px-3.5 py-1 text-xs font-medium text-[#9CE0CD]">
                 <CalendarHeart className="h-3.5 w-3.5 shrink-0" />
                 <span>
                   Lịch mời của bạn: {slot.timeText} • {slot.weekday},{" "}
@@ -173,10 +173,10 @@ export function HeroSection({
         >
           <TiltFoilCard maxTilt={8} foilShapeClass="arch-frame">
             {/* Decorative Double Arch Border */}
-            <div className="arch-frame pointer-events-none absolute -inset-2.5 border border-[#E6BE94]/45 sm:-inset-3" />
-            <div className="arch-frame pointer-events-none absolute -inset-1 border border-cream/90 sm:-inset-1.5" />
+            <div className="arch-frame pointer-events-none absolute -inset-2.5 border border-[#F0C2A8]/45 sm:-inset-3" />
+            <div className="arch-frame pointer-events-none absolute -inset-1 border border-[#F0C2A8]/20 sm:-inset-1.5" />
 
-            <div className="arch-frame relative overflow-hidden bg-blush shadow-[0_24px_60px_-24px_rgba(184,111,124,0.48)]">
+            <div className="arch-frame relative overflow-hidden bg-blush shadow-[0_28px_65px_-20px_rgba(2,5,22,0.92)]">
               <motion.div style={{ y: photoY, scale: photoScale }}>
                 {coverSrc ? (
                   <img
@@ -196,7 +196,7 @@ export function HeroSection({
               </motion.div>
 
               {/* Bottom Glass Ribbon inside Arch */}
-              <div className="absolute inset-x-4 bottom-4 rounded-2xl border border-white/60 bg-cream/85 px-4 py-2.5 backdrop-blur-md">
+              <div className="absolute inset-x-4 bottom-4 rounded-2xl border border-[#F0C2A8]/35 bg-[#0B112B]/85 px-4 py-2.5 backdrop-blur-md">
                 <p className="font-script text-xl text-rose-deep">
                   Forever begins today
                 </p>
@@ -250,7 +250,7 @@ export function HeroSection({
         >
           <a
             href="#rsvp"
-            className="btn-shimmer inline-flex items-center gap-2 rounded-full bg-rose-deep px-6 py-3 text-sm font-medium text-cream shadow-[0_12px_28px_-10px_rgba(184,111,124,0.75)] transition hover:bg-[#a9616e]"
+            className="btn-shimmer inline-flex items-center gap-2 rounded-full bg-rose-deep px-6 py-3 text-sm font-semibold text-cream shadow-[0_0_26px_-6px_rgba(240,194,168,0.65)] transition hover:bg-[#f7d0ba]"
           >
             <Heart className="h-4 w-4 fill-cream/80" />
             <span>Xác Nhận Tham Dự</span>

@@ -204,10 +204,10 @@ export function PhotoGallery({ photos }: PhotoGalleryProps) {
                         className="absolute w-[230px] cursor-pointer sm:w-[290px]"
                       >
                         <div
-                          className={`overflow-hidden rounded-3xl border bg-white p-2 transition-shadow duration-300 ${
+                          className={`overflow-hidden rounded-3xl border bg-[#141D42]/95 p-2 transition-shadow duration-300 ${
                             isCenter
-                              ? "border-[#E6BE94]/80 shadow-[0_26px_60px_-20px_rgba(184,111,124,0.58)]"
-                              : "border-rose-light/70 shadow-md"
+                              ? "border-[#F0C2A8]/70 shadow-[0_28px_65px_-18px_rgba(2,5,22,0.95),0_0_28px_-6px_rgba(240,194,168,0.4)]"
+                              : "border-rose-light/70 shadow-lg"
                           }`}
                         >
                           <div className="relative aspect-[3/4] overflow-hidden rounded-2xl bg-blush/50">
@@ -281,7 +281,7 @@ export function PhotoGallery({ photos }: PhotoGalleryProps) {
                         delay: (index % 4) * 0.04,
                         ease: [0.22, 1, 0.36, 1],
                       }}
-                      className="group relative block w-full break-inside-avoid overflow-hidden rounded-2xl border border-rose-light/60 bg-white p-1 shadow-xs transition hover:shadow-md sm:p-1.5"
+                      className="group relative block w-full break-inside-avoid overflow-hidden rounded-2xl border border-rose-deep/25 bg-[#141D42]/90 p-1 shadow-xs transition hover:border-rose-deep/55 sm:p-1.5"
                     >
                       <div className="relative overflow-hidden rounded-xl bg-blush/50">
                         <img
@@ -332,7 +332,7 @@ export function PhotoGallery({ photos }: PhotoGalleryProps) {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.2 }}
                   transition={{ duration: 0.55, delay: (idx % 4) * 0.06 }}
-                  className="overflow-hidden rounded-2xl border border-rose-light/70 bg-white p-1.5 shadow-xs"
+                  className="overflow-hidden rounded-2xl border border-rose-light/70 bg-[#141D42]/90 p-1.5 shadow-xs"
                 >
                   <PastelPhotoPlaceholder
                     aspectClass={idx % 3 === 0 ? "aspect-[3/4]" : "aspect-[4/5]"}

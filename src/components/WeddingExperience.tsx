@@ -120,7 +120,7 @@ export function WeddingExperience({
               <button
                 type="button"
                 onClick={() => setGiftModalOpen(true)}
-                className="btn-shimmer mt-6 inline-flex items-center gap-2 rounded-full bg-rose-deep px-7 py-3 text-sm font-semibold text-cream shadow-[0_12px_28px_-10px_rgba(184,111,124,0.75)] transition hover:bg-[#a9616e]"
+                className="btn-shimmer mt-6 inline-flex items-center gap-2 rounded-full bg-rose-deep px-7 py-3 text-sm font-semibold text-cream shadow-[0_0_28px_-6px_rgba(240,194,168,0.65)] transition hover:bg-[#f7d0ba]"
               >
                 <Gift className="h-4 w-4" />
                 <span>Mở Hộp Mừng Cưới (QR)</span>

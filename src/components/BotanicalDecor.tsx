@@ -114,7 +114,7 @@ export function PastelPhotoPlaceholder({
 }) {
   return (
     <div
-      className={`relative flex w-full flex-col items-center justify-center overflow-hidden bg-gradient-to-br from-[#FDF1F3] via-[#FFF9F5] to-[#EDF4EF] p-6 text-center ${aspectClass} ${
+      className={`relative flex w-full flex-col items-center justify-center overflow-hidden bg-gradient-to-br from-[#121A3B] via-[#19224B] to-[#13293A] p-6 text-center ${aspectClass} ${
         arch ? "arch-frame" : "rounded-2xl"
       }`}
     >

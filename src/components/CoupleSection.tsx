@@ -153,7 +153,7 @@ function CoupleFlipCard({
             backfaceVisibility: "hidden",
             transform: "rotateY(180deg)",
           }}
-          className="absolute inset-0 flex flex-col justify-between rounded-3xl border border-rose-main/35 bg-gradient-to-br from-[#FFFDF9] via-[#FDF2F4] to-[#EFF6F1] p-6 text-left shadow-[0_18px_45px_-20px_rgba(184,111,124,0.38)] sm:p-8"
+          className="absolute inset-0 flex flex-col justify-between rounded-3xl border border-rose-deep/35 bg-gradient-to-br from-[#121A3D] via-[#1B224C] to-[#13293D] p-6 text-left shadow-[0_24px_55px_-20px_rgba(2,5,20,0.92)] sm:p-8"
         >
           <div>
             <div className="flex items-center justify-between gap-2">
@@ -222,13 +222,13 @@ export function CoupleSection({ groomPhoto, bridePhoto }: CoupleSectionProps) {
           <CoupleFlipCard
             family={groom}
             photo={groomPhoto}
-            badgeClass="bg-sage-soft text-[#4E6E5A]"
+            badgeClass="border border-sage-main/30 bg-sage-soft text-[#9CE0CD]"
           />
 
           <CoupleFlipCard
             family={bride}
             photo={bridePhoto}
-            badgeClass="bg-blush-deep text-rose-deep"
+            badgeClass="border border-rose-deep/30 bg-blush-deep text-rose-deep"
             delay={0.08}
           />
         </div>

@@ -99,7 +99,7 @@ function StoryPhotoSlot({
       <button
         type="button"
         onClick={onOpen}
-        className={`group relative block w-full overflow-hidden rounded-xl bg-[#FAF4F5] ${aspectClass}`}
+        className={`group relative block w-full overflow-hidden rounded-xl bg-[#0D132E] ${aspectClass}`}
       >
         <img
           src={item.thumbSrc}
@@ -116,11 +116,11 @@ function StoryPhotoSlot({
         />
 
         {extraCount > 0 ? (
-          <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#322427]/55 text-cream backdrop-blur-[1.5px] transition-colors group-hover:bg-[#322427]/65">
-            <span className="font-serif text-2xl font-semibold sm:text-3xl">
+          <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#090E23]/65 text-ink backdrop-blur-[1.5px] transition-colors group-hover:bg-[#090E23]/75">
+            <span className="font-serif text-2xl font-semibold text-rose-deep sm:text-3xl">
               +{extraCount}
             </span>
-            <span className="mt-0.5 text-[11px] font-medium tracking-wide">
+            <span className="mt-0.5 text-[11px] font-medium tracking-wide text-ink">
               Xem thêm ảnh
             </span>
           </div>
@@ -135,7 +135,7 @@ function StoryPhotoSlot({
 
   return (
     <div
-      className={`relative flex w-full flex-col items-center justify-center overflow-hidden rounded-xl border border-dashed border-rose-main/35 bg-gradient-to-br from-[#FDF1F3] via-[#FFF9F6] to-[#EDF4EF] p-3 text-center ${aspectClass}`}
+      className={`relative flex w-full flex-col items-center justify-center overflow-hidden rounded-xl border border-dashed border-rose-main/35 bg-gradient-to-br from-[#131B3B] via-[#182047] to-[#13293A] p-3 text-center ${aspectClass}`}
     >
       <span
         className={`relative flex items-center justify-center rounded-full bg-cream/85 text-rose-main shadow-xs ${
@@ -187,7 +187,7 @@ function MilestonePhotoCollage({
           aria-hidden="true"
           className="pointer-events-none absolute -top-2.5 left-1/2 z-10 h-5 w-16 -translate-x-1/2 -rotate-2 rounded-xs bg-rose-light/70 shadow-2xs"
         />
-        <div className="rounded-2xl border border-rose-light/80 bg-white p-2.5 pb-3.5 shadow-[0_18px_40px_-22px_rgba(184,111,124,0.38)] sm:p-3 sm:pb-4">
+        <div className="rounded-2xl border border-rose-deep/30 bg-[#141D42]/92 p-2.5 pb-3.5 shadow-[0_22px_48px_-22px_rgba(2,5,20,0.9)] sm:p-3 sm:pb-4">
           {single && (
             <StoryPhotoSlot
               item={single}
@@ -229,7 +229,7 @@ function MilestonePhotoCollage({
               delay: idx * 0.08,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="rounded-2xl border border-rose-light/80 bg-white p-2 pb-3 shadow-[0_16px_36px_-20px_rgba(184,111,124,0.38)] sm:p-2.5 sm:pb-3.5"
+            className="rounded-2xl border border-rose-deep/30 bg-[#141D42]/92 p-2 pb-3 shadow-[0_20px_44px_-20px_rgba(2,5,20,0.9)] sm:p-2.5 sm:pb-3.5"
           >
             <StoryPhotoSlot
               item={img}
@@ -266,7 +266,7 @@ function MilestonePhotoCollage({
         aria-hidden="true"
         className="pointer-events-none absolute -top-2.5 left-1/2 z-10 h-5 w-20 -translate-x-1/2 rotate-1 rounded-xs bg-sage-soft/90 shadow-2xs"
       />
-      <div className="rounded-2xl border border-rose-light/80 bg-white p-2.5 pb-3.5 shadow-[0_18px_40px_-22px_rgba(184,111,124,0.4)] sm:p-3 sm:pb-4">
+      <div className="rounded-2xl border border-rose-deep/30 bg-[#141D42]/92 p-2.5 pb-3.5 shadow-[0_22px_48px_-22px_rgba(2,5,20,0.9)] sm:p-3 sm:pb-4">
         {isFirstLandscape ? (
           /* Bento ngang: 1 ảnh ngang nổi bật trên (VD: Cầu hôn dưới biển / Ảnh cưới) + 2 ảnh vuông dưới */
           <div className="grid grid-cols-2 gap-2">
@@ -513,7 +513,7 @@ export function LoveStoryTimeline({ storyImageMap }: LoveStoryTimelineProps) {
                           <Sparkles className="h-3 w-3" />
                           <span>{milestone.tag}</span>
                         </span>
-                        <span className="rounded-full bg-sage-soft px-3 py-1 text-xs font-semibold text-[#4E6E5A]">
+                        <span className="rounded-full border border-sage-main/30 bg-sage-soft px-3 py-1 text-xs font-semibold text-[#9CE0CD]">
                           {milestone.date}
                         </span>
                       </div>

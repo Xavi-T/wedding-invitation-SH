@@ -53,15 +53,15 @@ const ATTENDANCE_BADGE: Record<
 > = {
   attending: {
     label: "Chắc chắn đến",
-    className: "bg-sage-soft text-[#3E624C]",
+    className: "border border-sage-main/30 bg-sage-soft text-[#9CE0CD]",
   },
   maybe: {
     label: "Chưa chắc chắn",
-    className: "bg-[#FDF2E3] text-[#9A6833]",
+    className: "border border-[#F4D3A4]/30 bg-[#2C2540] text-[#F4D3A4]",
   },
   declined: {
     label: "Không thể tham dự",
-    className: "bg-blush-deep text-rose-deep",
+    className: "border border-rose-deep/30 bg-blush-deep text-rose-deep",
   },
 };
 
@@ -213,8 +213,8 @@ export function RsvpStatsPanel({ adminPin }: { adminPin: string }) {
   return (
     <div className="space-y-6">
       {data?.needsServiceKey && (
-        <div className="flex items-start gap-3 rounded-2xl border border-[#E7C6A5] bg-[#FFF8F0] p-4 text-xs leading-relaxed text-[#7A532B]">
-          <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-[#B4783A]" />
+        <div className="flex items-start gap-3 rounded-2xl border border-[#F4D3A4]/35 bg-[#231F3D] p-4 text-xs leading-relaxed text-[#F5DEC0]">
+          <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-[#F4D3A4]" />
           <div>
             <p className="font-semibold">
               Bảng <code>rsvps</code> trên Supabase đang được khóa bảo mật RLS
@@ -234,7 +234,7 @@ export function RsvpStatsPanel({ adminPin }: { adminPin: string }) {
       {summary && (
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
           <div className="glass-card rounded-2xl p-4">
-            <div className="flex items-center gap-1.5 text-xs font-medium text-[#3E624C]">
+            <div className="flex items-center gap-1.5 text-xs font-medium text-[#9CE0CD]">
               <CheckCircle2 className="h-4 w-4" />
               <span>Chắc chắn đến</span>
             </div>
@@ -251,7 +251,7 @@ export function RsvpStatsPanel({ adminPin }: { adminPin: string }) {
           </div>
 
           <div className="glass-card rounded-2xl p-4">
-            <div className="flex items-center gap-1.5 text-xs font-medium text-[#9A6833]">
+            <div className="flex items-center gap-1.5 text-xs font-medium text-[#F4D3A4]">
               <HelpCircle className="h-4 w-4" />
               <span>Chưa chắc chắn</span>
             </div>
@@ -338,7 +338,7 @@ export function RsvpStatsPanel({ adminPin }: { adminPin: string }) {
               type="button"
               onClick={handleExportCsv}
               disabled={filteredRsvps.length === 0}
-              className="inline-flex items-center gap-1.5 rounded-full bg-rose-deep px-3.5 py-1.5 font-medium text-cream transition hover:bg-[#a9616e] disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 rounded-full bg-rose-deep px-3.5 py-1.5 font-semibold text-cream transition hover:bg-[#f7d0ba] disabled:opacity-50"
             >
               <Download className="h-3.5 w-3.5" />
               <span>Xuất Excel (CSV)</span>

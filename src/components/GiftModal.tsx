@@ -54,7 +54,7 @@ export function GiftModal({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#2E2224]/55 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#040714]/75 p-4 backdrop-blur-sm"
         >
           <motion.div
             initial={{ opacity: 0, y: 24, scale: 0.95 }}
@@ -187,7 +187,7 @@ export function GiftModal({
                     <button
                       type="button"
                       onClick={handleCopyAccount}
-                      className="inline-flex items-center gap-1.5 rounded-full bg-rose-deep px-4 py-2 text-xs font-medium text-cream transition hover:bg-[#a9616e]"
+                      className="inline-flex items-center gap-1.5 rounded-full bg-rose-deep px-4 py-2 text-xs font-semibold text-cream transition hover:bg-[#f7d0ba]"
                     >
                       {copied ? (
                         <>

@@ -19,15 +19,15 @@ interface GuestbookSectionProps {
 const SIDE_BADGE: Record<GuestSide, { text: string; className: string }> = {
   groom: {
     text: "Nhà Trai",
-    className: "bg-sage-soft text-[#4E6E5A]",
+    className: "border border-sage-main/30 bg-sage-soft text-[#9CE0CD]",
   },
   bride: {
     text: "Nhà Gái",
-    className: "bg-blush-deep text-rose-deep",
+    className: "border border-rose-deep/30 bg-blush-deep text-rose-deep",
   },
   both: {
     text: "Bạn chung",
-    className: "bg-[#F7EFE4] text-[#9A7248]",
+    className: "border border-[#F4D3A4]/30 bg-[#2A2644] text-[#F4D3A4]",
   },
 };
 
@@ -307,13 +307,13 @@ export function GuestbookSection({
               </div>
 
               {errorMsg && (
-                <p className="rounded-xl bg-[#FCECEE] px-3.5 py-2 text-xs font-medium text-[#A44D5A]">
+                <p className="rounded-xl border border-[#F3A8B8]/30 bg-[#35192B] px-3.5 py-2 text-xs font-medium text-[#F7B6C4]">
                   {errorMsg}
                 </p>
               )}
 
               {justSent && (
-                <p className="rounded-xl bg-sage-soft px-3.5 py-2 text-xs font-medium text-[#4A6B56]">
+                <p className="rounded-xl border border-sage-main/30 bg-sage-soft px-3.5 py-2 text-xs font-medium text-[#9CE0CD]">
                   Đã đăng lời chúc của bạn lên tường lưu bút! Cảm ơn bạn thật nhiều.
                 </p>
               )}
@@ -321,7 +321,7 @@ export function GuestbookSection({
               <button
                 type="submit"
                 disabled={submitting}
-                className="btn-shimmer flex w-full items-center justify-center gap-2 rounded-full bg-rose-deep py-3 text-sm font-semibold text-cream shadow-sm transition hover:bg-[#a9616e] disabled:opacity-65"
+                className="btn-shimmer flex w-full items-center justify-center gap-2 rounded-full bg-rose-deep py-3 text-sm font-semibold text-cream shadow-sm transition hover:bg-[#f7d0ba] disabled:opacity-65"
               >
                 {submitting ? (
                   <>

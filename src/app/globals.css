@@ -4,20 +4,22 @@
   --font-cormorant: "Cormorant Garamond", "Times New Roman", serif;
   --font-be-vietnam: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
   --font-great-vibes: "Great Vibes", cursive;
-  --bg-cream: #faf1f3;
-  --bg-blush: #f5e3e8;
-  --bg-blush-deep: #edd2da;
-  --bg-sage: #e6f0ea;
-  --rose-light: #ebc0ca;
-  --rose-main: #cc7d8d;
-  --rose-deep: #a85c6b;
-  --champagne-gold: #d6a979;
-  --sage-main: #7f9e8a;
-  --ink-primary: #3f3133;
-  --ink-secondary: #6e5b5e;
-  --ink-muted: #988487;
-  --glass-bg: rgba(255, 252, 249, 0.76);
-  --glass-border: rgba(204, 125, 141, 0.32);
+
+  /* Astronomical Midnight Sky & Champagne Rose-Gold Palette */
+  --bg-cream: #090e23;          /* Deep Astronomical Night Sky */
+  --bg-blush: #141c3b;          /* Elevated Starlight Indigo */
+  --bg-blush-deep: #212a52;     /* Twilight Nebula Violet */
+  --bg-sage: #14323b;           /* Aurora Teal-Sage Pill */
+  --rose-light: #3d3861;        /* Soft Celestial Border */
+  --rose-main: #e8b0be;         /* Luminous Rose-Gold Accent */
+  --rose-deep: #f0c2a8;         /* Champagne Rose-Gold Primary CTA & Script */
+  --champagne-gold: #f4d3a4;    /* Starlight Champagne */
+  --sage-main: #86d3c1;         /* Aurora Mint */
+  --ink-primary: #f7f2ec;       /* Warm Starlight Ivory Text (AAA contrast) */
+  --ink-secondary: #cbc5dc;     /* Moonlit Silver Secondary Text */
+  --ink-muted: #948ead;         /* Distant Nebula Muted Text */
+  --glass-bg: rgba(16, 23, 50, 0.8);
+  --glass-border: rgba(240, 194, 168, 0.24);
 }
 
 @theme inline {
@@ -58,31 +60,37 @@ body {
 }
 
 ::selection {
-  background-color: #ecc4ce;
-  color: #3f3133;
+  background-color: #f0c2a8;
+  color: #090e23;
 }
 
-/* Nền Pastel đồng nhất hơi trầm dịu để ánh đèn chiếu sáng dọc lúc cuộn nổi bật chân thật */
+/* Uniform Deep Astronomical Night Sky — tạo độ tương phản tối đa cho luồng đèn chiếu và chòm sao 3D */
 .pastel-paper {
-  background-color: #f3e2e7;
+  background-color: #090e23;
+  background-image:
+    radial-gradient(1px 1px at 15% 22%, rgba(255, 250, 240, 0.45), transparent),
+    radial-gradient(1px 1px at 78% 14%, rgba(244, 211, 164, 0.4), transparent),
+    radial-gradient(1.5px 1.5px at 42% 68%, rgba(232, 176, 190, 0.35), transparent),
+    radial-gradient(1px 1px at 88% 76%, rgba(168, 213, 229, 0.4), transparent),
+    radial-gradient(1px 1px at 28% 85%, rgba(255, 250, 240, 0.38), transparent);
+  background-size: 320px 320px;
 }
 
-/* Translucent Pearl Surface Card — bỏ backdrop-filter blur trên card cuộn
-   vì blur trực tiếp đè lên Canvas 3D 60fps buộc GPU vẽ lại toàn bộ khung hình mỗi 16ms gây lag cuộn */
+/* Midnight Velvet Translucent Card (không dùng backdrop-blur động đè lên Canvas 3D để giữ 60fps cuộn mượt) */
 .glass-card {
-  background: rgba(255, 253, 250, 0.88);
+  background: rgba(15, 21, 48, 0.82);
   border: 1px solid var(--glass-border);
   box-shadow:
-    0 12px 30px -16px rgba(152, 84, 98, 0.24),
-    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    0 18px 46px -22px rgba(2, 5, 18, 0.85),
+    inset 0 1px 0 rgba(255, 240, 226, 0.14);
 }
 
 @media (min-width: 768px) {
   .glass-card {
-    background: rgba(255, 253, 250, 0.86);
+    background: rgba(15, 21, 48, 0.78);
     box-shadow:
-      0 18px 42px -20px rgba(152, 84, 98, 0.26),
-      inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      0 24px 56px -24px rgba(2, 5, 18, 0.9),
+      inset 0 1px 0 rgba(255, 240, 226, 0.16);
   }
 }
 
@@ -94,7 +102,7 @@ body {
   top: max(0.85rem, env(safe-area-inset-top));
 }
 
-/* Arch Frame (Signature Korean Wedding Aesthetic) */
+/* Arch Frame */
 .arch-frame {
   border-radius: 999px 999px 24px 24px;
 }
@@ -113,7 +121,7 @@ body {
   background: linear-gradient(
     110deg,
     transparent 20%,
-    rgba(255, 255, 255, 0.48) 50%,
+    rgba(255, 255, 255, 0.45) 50%,
     transparent 80%
   );
   animation: shimmer-slide 3.6s ease-in-out infinite;
@@ -164,20 +172,20 @@ body {
   animation: eq-bar 0.9s ease-in-out infinite 0.3s;
 }
 
-/* Subtle Custom Scrollbar */
+/* Celestial Scrollbar */
 ::-webkit-scrollbar {
   width: 7px;
   height: 7px;
 }
 ::-webkit-scrollbar-track {
-  background: #f8ecef;
+  background: #090e23;
 }
 ::-webkit-scrollbar-thumb {
-  background: #dca8b4;
+  background: #363f6e;
   border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #c87b8b;
+  background: #f0c2a8;
 }
 
 @media (prefers-reduced-motion: reduce) {
