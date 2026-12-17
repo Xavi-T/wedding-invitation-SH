@@ -4,9 +4,12 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import {
   CalendarPlus,
+  Check,
   Clock,
+  Copy,
   ExternalLink,
   MapPin,
+  PhoneCall,
   Sparkles,
 } from "lucide-react";
 import {
@@ -36,6 +39,20 @@ function EventSlotCard({
   highlighted: boolean;
   guestName: string | null;
 }) {
+  const [copiedAddr, setCopiedAddr] = useState(false);
+  const family = weddingConfig.families[slot.side];
+  const copyableAddress = slot.copyAddress || slot.address;
+
+  const handleCopyAddress = async () => {
+    try {
+      await navigator.clipboard.writeText(copyableAddress);
+      setCopiedAddr(true);
+      setTimeout(() => setCopiedAddr(false), 2200);
+    } catch {
+      // Ignore clipboard failure on unsupported webviews
+    }
+  };
+
   return (
     <motion.div
       layout
@@ -93,25 +110,56 @@ function EventSlotCard({
         </div>
       </div>
 
-      <div className="mt-5 flex flex-col gap-2.5 sm:flex-row">
+      <div className="mt-5 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
         <a
           href={slot.mapUrl}
           target="_blank"
           rel="noopener noreferrer"
           className="btn-shimmer inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-full bg-rose-deep px-4 py-2.5 text-xs font-medium text-cream shadow-sm transition hover:bg-[#a9616e] sm:text-sm"
         >
-          <MapPin className="h-4 w-4" />
+          <MapPin className="h-4 w-4 shrink-0" />
           <span>Chỉ đường Google Maps</span>
-          <ExternalLink className="h-3.5 w-3.5 opacity-80" />
+          <ExternalLink className="h-3.5 w-3.5 shrink-0 opacity-80" />
         </a>
-        <button
-          type="button"
-          onClick={() => downloadEventIcs(slot, guestName)}
-          className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full border border-rose-main/40 bg-cream px-4 py-2.5 text-xs font-medium text-rose-deep transition hover:bg-blush sm:text-sm"
-        >
-          <CalendarPlus className="h-4 w-4" />
-          <span>Thêm vào Lịch</span>
-        </button>
+        <div className="grid grid-cols-2 gap-2 sm:flex sm:gap-2">
+          <button
+            type="button"
+            onClick={handleCopyAddress}
+            className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full border border-rose-main/40 bg-cream px-3.5 py-2.5 text-xs font-medium text-rose-deep transition hover:bg-blush sm:px-4 sm:text-sm"
+          >
+            {copiedAddr ? (
+              <>
+                <Check className="h-4 w-4 shrink-0 text-[#4E6E5A]" />
+                <span className="text-[#4E6E5A]">Đã copy</span>
+              </>
+            ) : (
+              <>
+                <Copy className="h-4 w-4 shrink-0" />
+                <span>Copy địa chỉ</span>
+              </>
+            )}
+          </button>
+          <button
+            type="button"
+            onClick={() => downloadEventIcs(slot, guestName)}
+            className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full border border-rose-main/40 bg-cream px-3.5 py-2.5 text-xs font-medium text-rose-deep transition hover:bg-blush sm:px-4 sm:text-sm"
+          >
+            <CalendarPlus className="h-4 w-4 shrink-0" />
+            <span>Lưu vào Lịch</span>
+          </button>
+        </div>
+        {family.contactPhone && (
+          <a
+            href={`tel:${family.contactPhone.replace(/\s+/g, "")}`}
+            className="inline-flex min-h-[42px] w-full items-center justify-center gap-1.5 rounded-full bg-sage-soft/80 px-4 py-2 text-xs font-medium text-[#436350] transition hover:bg-sage-soft"
+          >
+            <PhoneCall className="h-3.5 w-3.5 shrink-0" />
+            <span>
+              Hỗ trợ tìm đường ({family.contactName || family.label}):{" "}
+              {family.contactPhone}
+            </span>
+          </a>
+        )}
       </div>
     </motion.div>
   );
@@ -334,15 +382,15 @@ export function EventsSection({ invitation }: EventsSectionProps) {
 
             <div className="mt-5 space-y-2 border-t border-rose-light/60 pt-4 text-xs text-ink-soft">
               <div className="flex items-center gap-2">
-                <span className="h-3 w-3 rounded-full border border-sage-main bg-sage-soft" />
+                <span className="h-3 w-3 shrink-0 rounded-full border border-sage-main bg-sage-soft" />
                 <span>
-                  <strong>16/01 (Thứ Bảy)</strong>: Tiệc thân mật chiều
+                  <strong>16/01 (Thứ Bảy · 09/12 ÂL)</strong>: Tiệc thân mật 16:30
                 </span>
               </div>
               <div className="flex items-center gap-2">
-                <span className="h-3 w-3 rounded-full border border-rose-deep bg-rose-light" />
+                <span className="h-3 w-3 shrink-0 rounded-full border border-rose-deep bg-rose-light" />
                 <span>
-                  <strong>17/01 (Chủ Nhật)</strong>: Ngày Cưới Chính Thức
+                  <strong>17/01 (Chủ Nhật · 10/12 ÂL)</strong>: Ngày Cưới Chính Thức 08:00
                 </span>
               </div>
             </div>

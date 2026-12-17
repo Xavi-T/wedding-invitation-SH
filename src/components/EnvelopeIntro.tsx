@@ -42,6 +42,15 @@ export function EnvelopeIntro({
           <div className="pointer-events-none absolute -top-24 -left-24 h-72 w-72 rounded-full bg-rose-light/45 blur-3xl" />
           <div className="pointer-events-none absolute -right-24 -bottom-24 h-80 w-80 rounded-full bg-sage-soft/70 blur-3xl" />
 
+          {/* Subtle Skip Button for Returning Guests */}
+          <button
+            type="button"
+            onClick={onOpen}
+            className="safe-top-control absolute right-4 rounded-full px-3 py-1.5 text-xs font-medium text-ink-muted transition hover:bg-cream/70 hover:text-rose-deep"
+          >
+            Vào thẳng thiệp →
+          </button>
+
           {/* Top Script Caption */}
           <motion.div
             initial={{ opacity: 0, y: -12 }}

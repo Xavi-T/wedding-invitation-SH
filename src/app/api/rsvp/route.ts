@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { formatEventSlotLabel } from "@/config/wedding";
+import { addFallbackRsvp } from "@/lib/fallbackStore";
 import { sendRsvpNotificationEmail } from "@/lib/mailer";
 import { getSupabaseServerClient } from "@/lib/supabase";
 
@@ -85,6 +86,15 @@ export async function POST(request: Request) {
       } else {
         savedToDb = true;
       }
+    } else {
+      addFallbackRsvp({
+        guest_name: data.guestName,
+        side: data.side,
+        event_slot: slotLabel,
+        attendance: data.attendance,
+        guest_count: normalizedGuestCount,
+        note: data.note,
+      });
     }
 
     const submittedAt = new Intl.DateTimeFormat("vi-VN", {

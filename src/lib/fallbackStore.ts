@@ -1,4 +1,4 @@
-import type { WishRecord } from "./supabase";
+import type { RsvpRecord, RsvpRecordInput, WishRecord } from "./supabase";
 
 /**
  * Bộ nhớ tạm chỉ dùng khi chưa cấu hình Supabase trong .env.local,
@@ -36,6 +36,7 @@ const seedWishes: WishRecord[] = [
 
 const globalForFallback = globalThis as unknown as {
   __weddingFallbackWishes?: WishRecord[];
+  __weddingFallbackRsvps?: RsvpRecord[];
 };
 
 function getStore(): WishRecord[] {
@@ -43,6 +44,29 @@ function getStore(): WishRecord[] {
     globalForFallback.__weddingFallbackWishes = [...seedWishes];
   }
   return globalForFallback.__weddingFallbackWishes;
+}
+
+function getRsvpStore(): RsvpRecord[] {
+  if (!globalForFallback.__weddingFallbackRsvps) {
+    globalForFallback.__weddingFallbackRsvps = [];
+  }
+  return globalForFallback.__weddingFallbackRsvps;
+}
+
+export function listFallbackRsvps(): RsvpRecord[] {
+  return [...getRsvpStore()].sort(
+    (a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime()
+  );
+}
+
+export function addFallbackRsvp(input: RsvpRecordInput): RsvpRecord {
+  const rec: RsvpRecord = {
+    id: `local-rsvp-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+    ...input,
+    created_at: new Date().toISOString(),
+  };
+  getRsvpStore().unshift(rec);
+  return rec;
 }
 
 export function listFallbackWishes(): WishRecord[] {

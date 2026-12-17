@@ -44,7 +44,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="vi">
+    <html lang="vi" suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
@@ -57,7 +57,10 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="min-h-screen bg-cream text-ink antialiased selection:bg-rose-light selection:text-ink">
+      <body
+        suppressHydrationWarning
+        className="min-h-screen bg-cream text-ink antialiased selection:bg-rose-light selection:text-ink"
+      >
         {children}
       </body>
     </html>

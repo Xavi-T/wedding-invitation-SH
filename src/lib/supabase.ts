@@ -18,6 +18,11 @@ export interface RsvpRecordInput {
   note: string;
 }
 
+export interface RsvpRecord extends RsvpRecordInput {
+  id: string;
+  created_at: string;
+}
+
 function getSupabaseKey(): string | undefined {
   return (
     process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY?.trim() ||
@@ -47,6 +52,17 @@ export function getSupabaseServerClient(): SupabaseClient | null {
   const key = getSupabaseKey();
   if (!process.env.NEXT_PUBLIC_SUPABASE_URL?.trim() || !key) return null;
   return createClient(process.env.NEXT_PUBLIC_SUPABASE_URL.trim(), key, {
+    auth: { persistSession: false },
+  });
+}
+
+export function getSupabaseAdminClient(): SupabaseClient | null {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim();
+  const serviceKey =
+    process.env.SUPABASE_SERVICE_ROLE_KEY?.trim() ||
+    process.env.SUPABASE_SECRET_KEY?.trim();
+  if (!url || !serviceKey) return null;
+  return createClient(url, serviceKey, {
     auth: { persistSession: false },
   });
 }

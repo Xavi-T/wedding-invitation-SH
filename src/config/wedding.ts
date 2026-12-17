@@ -15,6 +15,7 @@ export interface EventSlot {
   endIso: string;
   locationName: string;
   address: string;
+  copyAddress?: string;
   mapUrl: string;
   calendarDay: number;
 }
@@ -30,6 +31,9 @@ export interface FamilyInfo {
   mapUrl: string;
   defaultLocationName: string;
   defaultAddress: string;
+  /** Điền SĐT hỗ trợ tìm đường (VD: "0912345678") để tự động hiện nút gọi nhanh bên cạnh Google Maps */
+  contactName?: string;
+  contactPhone?: string;
   slots: EventSlot[];
 }
 
@@ -61,9 +65,10 @@ export const weddingConfig = {
     monogram: "VS & LH",
     tagline: "Save The Date",
     invitationOpening:
-      "Hôn nhân không phải là đích đến, mà là khởi đầu của hành trình hai trái tim cùng chung một nhịp đập. Sự hiện diện và lời chúc phúc của quý vị là món quà trân quý nhất trong ngày trọng đại của chúng mình.",
+      "Sau chặng đường dài đồng hành cùng nhau, chúng mình chính thức bước sang trang mới. Sự có mặt và lời chúc phúc của gia đình, bạn bè là niềm vui lớn nhất của Sơn & Hương trong ngày trọng đại này.",
     officialDateText: "17 . 01 . 2027",
     officialDateFull: "Chủ Nhật, ngày 17 tháng 01 năm 2027",
+    officialLunarDate: "mùng 10 tháng Chạp năm Bính Ngọ",
     officialDateIso: "2027-01-17T08:00:00+07:00",
     calendarYear: 2027,
     calendarMonth: 1, // Tháng 1 (1-indexed)
@@ -82,12 +87,14 @@ export const weddingConfig = {
       roleLabel: "Chú Rể",
       personName: "Văn Sơn",
       shortBio:
-        "Chàng trai trầm ấm, luôn mang theo sự dịu dàng và bình yên để đồng hành cùng Lan Hương trên chặng đường phía trước.",
+        "Chàng trai bền bỉ qua từng chuyến tàu Hà Nội – Hải Phòng và trọn 52 cuối tuần tuyến buýt 202, nay chính thức đón người thương về chung một nhà.",
       fatherName: "Ông Trần Văn Hà",
       motherName: "Bà Trương Thị Tuyên",
       mapUrl: "https://maps.app.goo.gl/in3srdputuh2xZRd7",
-      defaultLocationName: "Tư gia Nhà Trai",
-      defaultAddress: "Địa điểm tổ chức Nhà Trai (Nhấn nút chỉ đường Google Maps bên dưới)",
+      defaultLocationName: "Nhà văn hóa KDC Đông Nam",
+      defaultAddress: "KDC Đông Nam, Kinh Môn, Hải Dương",
+      contactName: "Chú rể Văn Sơn",
+      contactPhone: "0968 390 201",
       slots: [
         {
           id: "groom-sat-pm",
@@ -97,12 +104,13 @@ export const weddingConfig = {
           subtitle: "Trân trọng đón tiếp quý khách dùng bữa cơm thân mật",
           weekday: "Thứ Bảy",
           dateText: "16/01/2027",
-          lunarDate: "",
+          lunarDate: "mùng 09/12 Âm lịch",
           timeText: "16:30",
           startIso: "2027-01-16T16:30:00+07:00",
           endIso: "2027-01-16T20:30:00+07:00",
-          locationName: "Tư gia Nhà Trai",
-          address: "Địa điểm tổ chức Nhà Trai (Xem chỉ đường chi tiết trên Google Maps)",
+          locationName: "Nhà văn hóa KDC Đông Nam",
+          address: "KDC Đông Nam, Kinh Môn, Hải Dương",
+          copyAddress: "Nhà văn hóa KDC Đông Nam, Kinh Môn, Hải Dương",
           mapUrl: "https://maps.app.goo.gl/in3srdputuh2xZRd7",
           calendarDay: 16,
         },
@@ -114,12 +122,13 @@ export const weddingConfig = {
           subtitle: "Nghi lễ Thành Hôn chính thức & tiệc chung vui cùng gia đình",
           weekday: "Chủ Nhật",
           dateText: "17/01/2027",
-          lunarDate: "",
+          lunarDate: "mùng 10/12 Âm lịch",
           timeText: "08:00",
           startIso: "2027-01-17T08:00:00+07:00",
           endIso: "2027-01-17T12:30:00+07:00",
-          locationName: "Tư gia Nhà Trai",
-          address: "Địa điểm tổ chức Nhà Trai (Xem chỉ đường chi tiết trên Google Maps)",
+          locationName: "Nhà văn hóa KDC Đông Nam",
+          address: "KDC Đông Nam, Kinh Môn, Hải Dương",
+          copyAddress: "Nhà văn hóa KDC Đông Nam, Kinh Môn, Hải Dương",
           mapUrl: "https://maps.app.goo.gl/in3srdputuh2xZRd7",
           calendarDay: 17,
         },
@@ -131,12 +140,14 @@ export const weddingConfig = {
       roleLabel: "Cô Dâu",
       personName: "Lan Hương",
       shortBio:
-        "Cô gái ngọt ngào với nụ cười rạng rỡ, biến mọi khoảnh khắc bình dị trở thành những kỷ niệm đáng nhớ nhất.",
+        "Cô gái ngành Y bản lĩnh, chân thành và luôn giữ nụ cười ấm áp — người đã gật đầu đồng ý trong màn cầu hôn bất ngờ dưới đáy biển Nha Trang.",
       fatherName: "Ông Trần Văn Kỳ",
       motherName: "Bà Nguyễn Thị Hường",
       mapUrl: "https://maps.app.goo.gl/RnKyQwqAvXNCBTEv8",
       defaultLocationName: "Tư gia Nhà Gái",
-      defaultAddress: "Địa điểm tổ chức Nhà Gái (Nhấn nút chỉ đường Google Maps bên dưới)",
+      defaultAddress: "Nhấn chỉ đường Google Maps bên dưới",
+      contactName: "Cô dâu Lan Hương",
+      contactPhone: "0983 982 601",
       slots: [
         {
           id: "bride-sat-pm",
@@ -146,12 +157,13 @@ export const weddingConfig = {
           subtitle: "Trân trọng đón tiếp quý khách đến chung vui chiều Thứ Bảy",
           weekday: "Thứ Bảy",
           dateText: "16/01/2027",
-          lunarDate: "",
+          lunarDate: "mùng 09/12 Âm lịch",
           timeText: "16:30",
           startIso: "2027-01-16T16:30:00+07:00",
           endIso: "2027-01-16T20:30:00+07:00",
           locationName: "Tư gia Nhà Gái",
-          address: "Địa điểm tổ chức Nhà Gái (Xem chỉ đường chi tiết trên Google Maps)",
+          address: "Nhấn chỉ đường Google Maps bên dưới",
+          copyAddress: "20.754658, 106.235484",
           mapUrl: "https://maps.app.goo.gl/RnKyQwqAvXNCBTEv8",
           calendarDay: 16,
         },
@@ -163,12 +175,13 @@ export const weddingConfig = {
           subtitle: "Nghi lễ Vu Quy chính thức & tiệc mừng ngày trọng đại",
           weekday: "Chủ Nhật",
           dateText: "17/01/2027",
-          lunarDate: "",
+          lunarDate: "mùng 10/12 Âm lịch",
           timeText: "08:00",
           startIso: "2027-01-17T08:00:00+07:00",
           endIso: "2027-01-17T12:30:00+07:00",
           locationName: "Tư gia Nhà Gái",
-          address: "Địa điểm tổ chức Nhà Gái (Xem chỉ đường chi tiết trên Google Maps)",
+          address: "Nhấn chỉ đường Google Maps bên dưới",
+          copyAddress: "20.754658, 106.235484",
           mapUrl: "https://maps.app.goo.gl/RnKyQwqAvXNCBTEv8",
           calendarDay: 17,
         },

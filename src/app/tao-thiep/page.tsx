@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
+  BarChart3,
   Check,
   Copy,
   ExternalLink,
@@ -13,6 +14,7 @@ import {
   Sparkles,
   Users,
 } from "lucide-react";
+import { RsvpStatsPanel } from "@/components/RsvpStatsPanel";
 import {
   getFamilySlots,
   weddingConfig,
@@ -30,9 +32,11 @@ export default function InviteGeneratorPage() {
   const [pinRequired, setPinRequired] = useState(false);
   const [unlocked, setUnlocked] = useState(false);
   const [pinInput, setPinInput] = useState("");
+  const [verifiedPin, setVerifiedPin] = useState("");
   const [pinError, setPinError] = useState<string | null>(null);
+  const [activeTool, setActiveTool] = useState<"generator" | "stats">("generator");
 
-  const [origin, setOrigin] = useState("http://localhost:3000");
+  const [origin, setOrigin] = useState("https://vanson-lanhuong.vercel.app");
   const [mode, setMode] = useState<"single" | "batch">("single");
   const [singleName, setSingleName] = useState("");
   const [batchNames, setBatchNames] = useState("");
@@ -86,6 +90,7 @@ export default function InviteGeneratorPage() {
       body: JSON.stringify({ pin: pinInput }),
     });
     if (res.ok) {
+      setVerifiedPin(pinInput.trim());
       setUnlocked(true);
     } else {
       setPinError("Mã PIN chưa chính xác, vui lòng thử lại.");
@@ -237,6 +242,37 @@ export default function InviteGeneratorPage() {
           </Link>
         </div>
 
+        {/* Top Studio Tabs: Link Generator vs RSVP Stats */}
+        <div className="mb-6 flex max-w-md rounded-full border border-rose-light bg-blush/75 p-1">
+          <button
+            type="button"
+            onClick={() => setActiveTool("generator")}
+            className={`flex flex-1 items-center justify-center gap-1.5 rounded-full py-2.5 text-xs font-semibold transition sm:text-sm ${
+              activeTool === "generator"
+                ? "bg-rose-deep text-cream shadow-xs"
+                : "text-ink-soft hover:text-ink"
+            }`}
+          >
+            <Link2 className="h-4 w-4" />
+            <span>Tạo Link Mời</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveTool("stats")}
+            className={`flex flex-1 items-center justify-center gap-1.5 rounded-full py-2.5 text-xs font-semibold transition sm:text-sm ${
+              activeTool === "stats"
+                ? "bg-rose-deep text-cream shadow-xs"
+                : "text-ink-soft hover:text-ink"
+            }`}
+          >
+            <BarChart3 className="h-4 w-4" />
+            <span>Thống Kê RSVP</span>
+          </button>
+        </div>
+
+        {activeTool === "stats" ? (
+          <RsvpStatsPanel adminPin={verifiedPin} />
+        ) : (
         <div className="grid gap-6 lg:grid-cols-12 lg:items-start">
           {/* Left Builder Panel */}
           <div className="glass-card rounded-3xl p-6 lg:col-span-5">
@@ -483,6 +519,7 @@ export default function InviteGeneratorPage() {
             )}
           </div>
         </div>
+        )}
       </div>
     </div>
   );
