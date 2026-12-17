@@ -4,19 +4,20 @@
   --font-cormorant: "Cormorant Garamond", "Times New Roman", serif;
   --font-be-vietnam: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
   --font-great-vibes: "Great Vibes", cursive;
-  --bg-cream: #fffdf9;
-  --bg-blush: #fdf2f4;
-  --bg-blush-deep: #f9e4e8;
-  --bg-sage: #eef5f0;
-  --rose-light: #f3cfd5;
-  --rose-main: #d8929e;
-  --rose-deep: #b86f7c;
-  --sage-main: #8ca896;
-  --ink-primary: #46393a;
-  --ink-secondary: #7e6c6e;
-  --ink-muted: #a69597;
-  --glass-bg: rgba(255, 253, 249, 0.78);
-  --glass-border: rgba(216, 146, 158, 0.28);
+  --bg-cream: #faf1f3;
+  --bg-blush: #f5e3e8;
+  --bg-blush-deep: #edd2da;
+  --bg-sage: #e6f0ea;
+  --rose-light: #ebc0ca;
+  --rose-main: #cc7d8d;
+  --rose-deep: #a85c6b;
+  --champagne-gold: #d6a979;
+  --sage-main: #7f9e8a;
+  --ink-primary: #3f3133;
+  --ink-secondary: #6e5b5e;
+  --ink-muted: #988487;
+  --glass-bg: rgba(255, 252, 249, 0.76);
+  --glass-border: rgba(204, 125, 141, 0.32);
 }
 
 @theme inline {
@@ -57,33 +58,31 @@ body {
 }
 
 ::selection {
-  background-color: #f4d3d9;
-  color: #46393a;
+  background-color: #ecc4ce;
+  color: #3f3133;
 }
 
-/* Soft Korean Paper Grain Overlay */
+/* Nền Pastel đồng nhất hơi trầm dịu để ánh đèn chiếu sáng dọc lúc cuộn nổi bật chân thật */
 .pastel-paper {
-  background-image:
-    radial-gradient(circle at 12% 18%, rgba(249, 224, 230, 0.55) 0%, transparent 45%),
-    radial-gradient(circle at 88% 12%, rgba(220, 234, 224, 0.45) 0%, transparent 42%),
-    radial-gradient(circle at 50% 85%, rgba(252, 236, 240, 0.5) 0%, transparent 50%);
+  background-color: #f3e2e7;
 }
 
-/* Frosted Pastel Glass Card — nhẹ GPU hơn trên mobile, sâu hơn trên desktop */
+/* Translucent Pearl Surface Card — bỏ backdrop-filter blur trên card cuộn
+   vì blur trực tiếp đè lên Canvas 3D 60fps buộc GPU vẽ lại toàn bộ khung hình mỗi 16ms gây lag cuộn */
 .glass-card {
-  background: rgba(255, 253, 249, 0.88);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: rgba(255, 253, 250, 0.88);
   border: 1px solid var(--glass-border);
-  box-shadow: 0 10px 28px -16px rgba(184, 111, 124, 0.2);
+  box-shadow:
+    0 12px 30px -16px rgba(152, 84, 98, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
 @media (min-width: 768px) {
   .glass-card {
-    background: var(--glass-bg);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    box-shadow: 0 14px 40px -18px rgba(184, 111, 124, 0.22);
+    background: rgba(255, 253, 250, 0.86);
+    box-shadow:
+      0 18px 42px -20px rgba(152, 84, 98, 0.26),
+      inset 0 1px 0 rgba(255, 255, 255, 0.95);
   }
 }
 
@@ -114,7 +113,7 @@ body {
   background: linear-gradient(
     110deg,
     transparent 20%,
-    rgba(255, 255, 255, 0.45) 50%,
+    rgba(255, 255, 255, 0.48) 50%,
     transparent 80%
   );
   animation: shimmer-slide 3.6s ease-in-out infinite;
@@ -171,14 +170,14 @@ body {
   height: 7px;
 }
 ::-webkit-scrollbar-track {
-  background: #fdf6f7;
+  background: #f8ecef;
 }
 ::-webkit-scrollbar-thumb {
-  background: #e5bcc3;
+  background: #dca8b4;
   border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #d8929e;
+  background: #c87b8b;
 }
 
 @media (prefers-reduced-motion: reduce) {

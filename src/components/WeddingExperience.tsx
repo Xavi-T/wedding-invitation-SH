@@ -9,8 +9,8 @@ import type { WishRecord } from "@/lib/supabase";
 import { CoupleSection } from "./CoupleSection";
 import { EnvelopeIntro } from "./EnvelopeIntro";
 import { EventsSection } from "./EventsSection";
-import { FallingPetals } from "./FallingPetals";
 import { FloatingNav } from "./FloatingNav";
+import { FullPage3DStage } from "./FullPage3DStage";
 import { GiftModal } from "./GiftModal";
 import { GlowingRibbonOverlay } from "./GlowingRibbonOverlay";
 import { GuestbookSection } from "./GuestbookSection";
@@ -19,8 +19,9 @@ import { LoveStoryTimeline } from "./LoveStoryTimeline";
 import { MusicPlayer } from "./MusicPlayer";
 import { PhotoGallery } from "./PhotoGallery";
 import { RsvpSection } from "./RsvpSection";
+import { ScrollDepth3D } from "./ScrollDepth3D";
+import { ScrollSpotlight } from "./ScrollSpotlight";
 import { SmoothScrollProvider } from "./SmoothScrollProvider";
-import { WeddingRingsShowcase } from "./WeddingRingsShowcase";
 
 interface WeddingExperienceProps {
   invitation: ResolvedInvitation;
@@ -46,13 +47,16 @@ export function WeddingExperience({
           onOpen={() => setEnvelopeOpen(true)}
         />
 
-        {/* Ambient Pastel Petals & Rose-Gold Stardust Canvas */}
-        <FallingPetals />
+        {/* Warm Wedding Spotlight Beam following scroll (pure GPU transform) */}
+        <ScrollSpotlight />
+
+        {/* Full-Page 3D Morphing Particle & Silk Constellation Stage (0% -> 100% scroll) */}
+        <FullPage3DStage />
 
         {/* Scroll-Driven Glowing Silk Ribbons */}
         <GlowingRibbonOverlay />
 
-        {/* Main Invitation Flow */}
+        {/* Main Invitation Flow with 3D Scroll Depth Perspective */}
         <main className="relative z-10 pb-24">
           <HeroSection
             invitation={invitation}
@@ -60,25 +64,35 @@ export function WeddingExperience({
             fallbackPhoto={media.gallery[0]?.src ?? null}
           />
 
-          <WeddingRingsShowcase active={envelopeOpen} />
+          <ScrollDepth3D>
+            <CoupleSection
+              groomPhoto={media.groomPhoto}
+              bridePhoto={media.bridePhoto}
+            />
+          </ScrollDepth3D>
 
-          <CoupleSection
-            groomPhoto={media.groomPhoto}
-            bridePhoto={media.bridePhoto}
-          />
+          <ScrollDepth3D>
+            <LoveStoryTimeline storyImageMap={media.storyImageMap} />
+          </ScrollDepth3D>
 
-          <LoveStoryTimeline storyImageMap={media.storyImageMap} />
+          <ScrollDepth3D>
+            <EventsSection invitation={invitation} />
+          </ScrollDepth3D>
 
-          <EventsSection invitation={invitation} />
+          <ScrollDepth3D>
+            <PhotoGallery photos={media.gallery} />
+          </ScrollDepth3D>
 
-          <PhotoGallery photos={media.gallery} />
+          <ScrollDepth3D>
+            <RsvpSection invitation={invitation} />
+          </ScrollDepth3D>
 
-          <RsvpSection invitation={invitation} />
-
-          <GuestbookSection
-            invitation={invitation}
-            initialWishes={initialWishes}
-          />
+          <ScrollDepth3D>
+            <GuestbookSection
+              invitation={invitation}
+              initialWishes={initialWishes}
+            />
+          </ScrollDepth3D>
 
           {/* Digital Gift Box Banner Section */}
           <section className="px-4 py-14 sm:py-20">

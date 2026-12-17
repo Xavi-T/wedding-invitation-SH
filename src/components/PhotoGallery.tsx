@@ -79,7 +79,7 @@ export function PhotoGallery({ photos }: PhotoGalleryProps) {
   return (
     <section
       id="gallery"
-      className="relative overflow-hidden bg-gradient-to-b from-cream via-blush/50 to-cream px-4 py-16 sm:py-24"
+      className="relative overflow-hidden px-4 py-16 sm:py-24"
     >
       <div className="mx-auto max-w-5xl">
         <SectionHeading

@@ -400,7 +400,7 @@ export function LoveStoryTimeline({ storyImageMap }: LoveStoryTimelineProps) {
   return (
     <section
       id="story"
-      className="relative overflow-hidden bg-gradient-to-b from-cream via-blush/55 to-cream px-4 py-16 sm:py-24"
+      className="relative overflow-hidden px-4 py-16 sm:py-24"
     >
       <div className="mx-auto max-w-5xl">
         <SectionHeading

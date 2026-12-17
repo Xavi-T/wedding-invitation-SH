@@ -183,7 +183,7 @@ export function GuestbookSection({
   return (
     <section
       id="guestbook"
-      className="relative bg-gradient-to-b from-cream via-blush/55 to-cream px-4 py-16 sm:py-24"
+      className="relative px-4 py-16 sm:py-24"
     >
       <div className="mx-auto max-w-5xl">
         <SectionHeading
