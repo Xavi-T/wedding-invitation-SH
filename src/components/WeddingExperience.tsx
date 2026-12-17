@@ -12,6 +12,7 @@ import { EventsSection } from "./EventsSection";
 import { FallingPetals } from "./FallingPetals";
 import { FloatingNav } from "./FloatingNav";
 import { GiftModal } from "./GiftModal";
+import { GlowingRibbonOverlay } from "./GlowingRibbonOverlay";
 import { GuestbookSection } from "./GuestbookSection";
 import { HeroSection } from "./HeroSection";
 import { LoveStoryTimeline } from "./LoveStoryTimeline";
@@ -19,6 +20,7 @@ import { MusicPlayer } from "./MusicPlayer";
 import { PhotoGallery } from "./PhotoGallery";
 import { RsvpSection } from "./RsvpSection";
 import { SmoothScrollProvider } from "./SmoothScrollProvider";
+import { WeddingRingsShowcase } from "./WeddingRingsShowcase";
 
 interface WeddingExperienceProps {
   invitation: ResolvedInvitation;
@@ -44,8 +46,11 @@ export function WeddingExperience({
           onOpen={() => setEnvelopeOpen(true)}
         />
 
-        {/* Ambient Pastel Petals Canvas */}
+        {/* Ambient Pastel Petals & Rose-Gold Stardust Canvas */}
         <FallingPetals />
+
+        {/* Scroll-Driven Glowing Silk Ribbons */}
+        <GlowingRibbonOverlay />
 
         {/* Main Invitation Flow */}
         <main className="relative z-10 pb-24">
@@ -54,6 +59,8 @@ export function WeddingExperience({
             heroCover={media.heroCover}
             fallbackPhoto={media.gallery[0]?.src ?? null}
           />
+
+          <WeddingRingsShowcase active={envelopeOpen} />
 
           <CoupleSection
             groomPhoto={media.groomPhoto}

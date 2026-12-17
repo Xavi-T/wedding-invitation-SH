@@ -5,6 +5,7 @@ import { motion, useScroll, useSpring, useTransform } from "motion/react";
 import { CalendarHeart, ChevronDown, Heart, Sparkles } from "lucide-react";
 import { weddingConfig, type ResolvedInvitation } from "@/config/wedding";
 import { PastelPhotoPlaceholder } from "./BotanicalDecor";
+import { TiltFoilCard } from "./TiltFoilCard";
 
 interface HeroSectionProps {
   invitation: ResolvedInvitation;
@@ -163,46 +164,48 @@ export function HeroSection({
           </motion.div>
         </motion.div>
 
-        {/* Signature Korean Arch Portrait with Scroll-Linked Parallax */}
+        {/* Signature Korean Arch Portrait with 3D Holographic Foil Tilt + Scroll Parallax */}
         <motion.div
           initial={{ opacity: 0, y: 24, scale: 0.97 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 0.85, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
           className="relative mt-7 w-full max-w-[300px] sm:mt-10 sm:max-w-[370px]"
         >
-          {/* Decorative Double Arch Border */}
-          <div className="arch-frame pointer-events-none absolute -inset-2.5 border border-rose-main/30 sm:-inset-3" />
-          <div className="arch-frame pointer-events-none absolute -inset-1 border border-cream/90 sm:-inset-1.5" />
+          <TiltFoilCard maxTilt={8} foilShapeClass="arch-frame">
+            {/* Decorative Double Arch Border */}
+            <div className="arch-frame pointer-events-none absolute -inset-2.5 border border-[#E6BE94]/45 sm:-inset-3" />
+            <div className="arch-frame pointer-events-none absolute -inset-1 border border-cream/90 sm:-inset-1.5" />
 
-          <div className="arch-frame relative overflow-hidden bg-blush shadow-[0_24px_60px_-24px_rgba(184,111,124,0.45)]">
-            <motion.div style={{ y: photoY, scale: photoScale }}>
-              {coverSrc ? (
-                <img
-                  src={coverSrc}
-                  alt={`Ảnh cưới ${weddingConfig.couple.displayTitle}`}
-                  fetchPriority="high"
-                  decoding="async"
-                  className="aspect-[3/4] w-full object-cover object-top"
-                />
-              ) : (
-                <PastelPhotoPlaceholder
-                  arch
-                  label={weddingConfig.couple.displayTitle}
-                  sublabel="Thả ảnh bìa cover.jpg vào public/images/hero/ hoặc ảnh cưới vào public/images/gallery/"
-                />
-              )}
-            </motion.div>
+            <div className="arch-frame relative overflow-hidden bg-blush shadow-[0_24px_60px_-24px_rgba(184,111,124,0.48)]">
+              <motion.div style={{ y: photoY, scale: photoScale }}>
+                {coverSrc ? (
+                  <img
+                    src={coverSrc}
+                    alt={`Ảnh cưới ${weddingConfig.couple.displayTitle}`}
+                    fetchPriority="high"
+                    decoding="async"
+                    className="aspect-[3/4] w-full object-cover object-top"
+                  />
+                ) : (
+                  <PastelPhotoPlaceholder
+                    arch
+                    label={weddingConfig.couple.displayTitle}
+                    sublabel="Thả ảnh bìa cover.jpg vào public/images/hero/ hoặc ảnh cưới vào public/images/gallery/"
+                  />
+                )}
+              </motion.div>
 
-            {/* Bottom Glass Ribbon inside Arch */}
-            <div className="absolute inset-x-4 bottom-4 rounded-2xl border border-white/60 bg-cream/80 px-4 py-2.5 backdrop-blur-md">
-              <p className="font-script text-xl text-rose-deep">
-                Forever begins today
-              </p>
-              <p className="text-[11px] tracking-[0.18em] text-ink-soft uppercase">
-                {weddingConfig.couple.officialDateFull}
-              </p>
+              {/* Bottom Glass Ribbon inside Arch */}
+              <div className="absolute inset-x-4 bottom-4 rounded-2xl border border-white/60 bg-cream/85 px-4 py-2.5 backdrop-blur-md">
+                <p className="font-script text-xl text-rose-deep">
+                  Forever begins today
+                </p>
+                <p className="text-[11px] tracking-[0.18em] text-ink-soft uppercase">
+                  {weddingConfig.couple.officialDateFull}
+                </p>
+              </div>
             </div>
-          </div>
+          </TiltFoilCard>
         </motion.div>
 
         {/* Live Animated Countdown */}

@@ -1,8 +1,9 @@
 "use client";
 
+import { useState } from "react";
 import { motion } from "motion/react";
-import { Heart } from "lucide-react";
-import { weddingConfig } from "@/config/wedding";
+import { Heart, RotateCw, Sparkles } from "lucide-react";
+import { weddingConfig, type FamilyInfo } from "@/config/wedding";
 import { PastelPhotoPlaceholder, SectionHeading } from "./BotanicalDecor";
 
 interface CoupleSectionProps {
@@ -10,11 +11,195 @@ interface CoupleSectionProps {
   bridePhoto: string | null;
 }
 
+const FUN_FACTS: Record<"groom" | "bride", { label: string; value: string }[]> = {
+  groom: [
+    {
+      label: "Kỷ lục yêu xa",
+      value: "Đủ 52 cuối tuần đi tuyến buýt 202 về Hải Dương suốt năm 2025",
+    },
+    {
+      label: "Chiến tích đáng nhớ",
+      value: "Sáng mùa đông trời tối om đạp xe ra ga Hà Nội bắt tàu đi dỗ",
+    },
+    {
+      label: "Điểm bắt đầu duyên",
+      value: "Tiệm bánh mì nhà Xuân — chiều 29 Tết 2023",
+    },
+    {
+      label: "Màn chốt đơn",
+      value: "Cầu hôn bất ngờ dưới đáy biển Nha Trang (09/2026)",
+    },
+  ],
+  bride: [
+    {
+      label: "Câu nói bất hủ",
+      value: '"Nhưng t không sản xuất chương trình kết bạn bốn phương nhé"',
+    },
+    {
+      label: "Xuất thân",
+      value: "Cô gái ngành Y bản lĩnh, trưởng thành từ Y Hải Phòng",
+    },
+    {
+      label: "Món quà đầu tiên",
+      value: "Chiếc vòng đôi trao tay sau buổi xem phim tại AEON Lê Chân",
+    },
+    {
+      label: "Cột mốc mới",
+      value: "Chính thức hết yêu xa, về chung một nhà ngày 17/01/2027",
+    },
+  ],
+};
+
+function CoupleFlipCard({
+  family,
+  photo,
+  badgeClass,
+  delay = 0,
+}: {
+  family: FamilyInfo;
+  photo: string | null;
+  badgeClass: string;
+  delay?: number;
+}) {
+  const [flipped, setFlipped] = useState(false);
+  const facts = FUN_FACTS[family.side];
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 22 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.25 }}
+      transition={{ duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] }}
+      style={{ perspective: 1200 }}
+      className="h-full"
+    >
+      <motion.div
+        animate={{ rotateY: flipped ? 180 : 0 }}
+        transition={{ duration: 0.72, ease: [0.22, 1, 0.36, 1] }}
+        style={{ transformStyle: "preserve-3d" }}
+        onClick={() => setFlipped((prev) => !prev)}
+        role="button"
+        tabIndex={0}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            setFlipped((prev) => !prev);
+          }
+        }}
+        aria-label={`Lật thẻ 3D xem thêm về ${family.roleLabel} ${family.personName}`}
+        className="relative min-h-[470px] w-full cursor-pointer sm:min-h-[500px]"
+      >
+        {/* Front Face */}
+        <article
+          style={{ backfaceVisibility: "hidden" }}
+          className="glass-card group absolute inset-0 flex flex-col items-center justify-between rounded-3xl p-5 text-center sm:p-8"
+        >
+          <div className="flex w-full flex-col items-center">
+            <span
+              className={`rounded-full px-3.5 py-1 text-[11px] font-semibold tracking-[0.2em] uppercase ${badgeClass}`}
+            >
+              {family.label}
+            </span>
+
+            <div className="mt-4 w-40 overflow-hidden rounded-full border-2 border-rose-light/80 p-1.5 shadow-sm transition-transform duration-500 group-hover:scale-[1.03] sm:w-44">
+              <div className="aspect-square overflow-hidden rounded-full">
+                {photo ? (
+                  <img
+                    src={photo}
+                    alt={`${family.roleLabel} ${family.personName}`}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover object-top"
+                  />
+                ) : (
+                  <PastelPhotoPlaceholder
+                    aspectClass="aspect-square"
+                    label={family.personName}
+                    sublabel={`${family.side}.jpg`}
+                  />
+                )}
+              </div>
+            </div>
+
+            <p className="mt-4 font-script text-2xl text-rose-deep">
+              {family.roleLabel}
+            </p>
+            <h3 className="font-serif text-3xl font-semibold text-ink">
+              {family.personName}
+            </h3>
+
+            <div className="mt-3.5 w-full rounded-2xl bg-blush/65 px-4 py-2.5 text-sm">
+              <p className="text-[11px] tracking-[0.18em] text-ink-muted uppercase">
+                Con Ông &amp; Bà
+              </p>
+              <p className="mt-1 font-medium text-ink">{family.fatherName}</p>
+              <p className="font-medium text-ink">{family.motherName}</p>
+            </div>
+
+            <p className="mt-3 text-xs leading-relaxed text-ink-soft sm:text-sm">
+              {family.shortBio}
+            </p>
+          </div>
+
+          <span className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-rose-main/30 bg-cream/90 px-3.5 py-1.5 text-[11px] font-medium text-rose-deep shadow-2xs transition group-hover:bg-blush">
+            <RotateCw className="h-3 w-3" />
+            <span>Chạm để lật 3D xem fun facts</span>
+          </span>
+        </article>
+
+        {/* Back Face (180° 3D Flipped) */}
+        <article
+          style={{
+            backfaceVisibility: "hidden",
+            transform: "rotateY(180deg)",
+          }}
+          className="absolute inset-0 flex flex-col justify-between rounded-3xl border border-rose-main/35 bg-gradient-to-br from-[#FFFDF9] via-[#FDF2F4] to-[#EFF6F1] p-6 text-left shadow-[0_18px_45px_-20px_rgba(184,111,124,0.38)] sm:p-8"
+        >
+          <div>
+            <div className="flex items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-rose-deep px-3 py-1 text-[11px] font-medium text-cream">
+                <Sparkles className="h-3 w-3" />
+                <span>Góc nhỏ về {family.personName}</span>
+              </span>
+              <span className="font-script text-xl text-rose-deep">
+                {family.roleLabel}
+              </span>
+            </div>
+
+            <div className="mt-5 space-y-3">
+              {facts.map((fact) => (
+                <div
+                  key={fact.label}
+                  className="rounded-2xl border border-rose-light/70 bg-cream/90 px-4 py-3"
+                >
+                  <p className="text-[11px] font-semibold tracking-wider text-rose-deep uppercase">
+                    {fact.label}
+                  </p>
+                  <p className="mt-1 text-xs leading-relaxed text-ink sm:text-sm">
+                    {fact.value}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="mt-4 text-center">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-rose-main/35 bg-cream px-4 py-1.5 text-[11px] font-medium text-rose-deep">
+              <RotateCw className="h-3 w-3" />
+              <span>Chạm để lật lại mặt trước</span>
+            </span>
+          </div>
+        </article>
+      </motion.div>
+    </motion.div>
+  );
+}
+
 export function CoupleSection({ groomPhoto, bridePhoto }: CoupleSectionProps) {
   const { groom, bride } = weddingConfig.families;
 
   return (
-    <section id="couple" className="relative px-4 py-16 sm:py-24">
+    <section id="couple" className="relative px-4 py-14 sm:py-20">
       <div className="mx-auto max-w-4xl">
         <SectionHeading
           script="Our Families"
@@ -22,7 +207,6 @@ export function CoupleSection({ groomPhoto, bridePhoto }: CoupleSectionProps) {
           subtitle={weddingConfig.couple.invitationOpening}
         />
 
-        {/* Two Families Cards */}
         <div className="relative grid gap-6 md:grid-cols-2 md:gap-10">
           {/* Center Animated Heart Badge on Desktop */}
           <motion.div
@@ -30,114 +214,23 @@ export function CoupleSection({ groomPhoto, bridePhoto }: CoupleSectionProps) {
             whileInView={{ scale: 1, opacity: 1 }}
             viewport={{ once: true, amount: 0.5 }}
             transition={{ type: "spring", stiffness: 220, damping: 18, delay: 0.25 }}
-            className="pointer-events-none absolute top-1/2 left-1/2 z-10 hidden h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-rose-light bg-cream shadow-md md:flex"
+            className="pointer-events-none absolute top-1/2 left-1/2 z-20 hidden h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-rose-light bg-cream shadow-md md:flex"
           >
             <Heart className="h-5 w-5 fill-rose-main/80 text-rose-deep" />
           </motion.div>
 
-          {/* Groom / Nhà Trai */}
-          <motion.article
-            initial={{ opacity: 0, y: 22 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            className="glass-card group flex flex-col items-center rounded-3xl p-5 text-center sm:p-8"
-          >
-            <span className="rounded-full bg-sage-soft px-3.5 py-1 text-[11px] font-semibold tracking-[0.2em] text-[#4E6E5A] uppercase">
-              {groom.label}
-            </span>
+          <CoupleFlipCard
+            family={groom}
+            photo={groomPhoto}
+            badgeClass="bg-sage-soft text-[#4E6E5A]"
+          />
 
-            <div className="mt-5 w-44 overflow-hidden rounded-full border-2 border-rose-light/80 p-1.5 shadow-sm transition-transform duration-500 group-hover:scale-[1.03] sm:w-48">
-              <div className="aspect-square overflow-hidden rounded-full">
-                {groomPhoto ? (
-                  <img
-                    src={groomPhoto}
-                    alt={`Chú rể ${groom.personName}`}
-                    loading="lazy"
-                    decoding="async"
-                    className="h-full w-full object-cover object-top"
-                  />
-                ) : (
-                  <PastelPhotoPlaceholder
-                    aspectClass="aspect-square"
-                    label={groom.personName}
-                    sublabel="groom.jpg"
-                  />
-                )}
-              </div>
-            </div>
-
-            <p className="mt-5 font-script text-2xl text-rose-deep">
-              {groom.roleLabel}
-            </p>
-            <h3 className="font-serif text-3xl font-semibold text-ink">
-              {groom.personName}
-            </h3>
-
-            <div className="mt-4 w-full rounded-2xl bg-blush/65 px-4 py-3 text-sm">
-              <p className="text-[11px] tracking-[0.18em] text-ink-muted uppercase">
-                Con Ông &amp; Bà
-              </p>
-              <p className="mt-1 font-medium text-ink">{groom.fatherName}</p>
-              <p className="font-medium text-ink">{groom.motherName}</p>
-            </div>
-
-            <p className="mt-4 text-sm leading-relaxed text-ink-soft">
-              {groom.shortBio}
-            </p>
-          </motion.article>
-
-          {/* Bride / Nhà Gái */}
-          <motion.article
-            initial={{ opacity: 0, y: 22 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.7, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-            className="glass-card group flex flex-col items-center rounded-3xl p-5 text-center sm:p-8"
-          >
-            <span className="rounded-full bg-blush-deep px-3.5 py-1 text-[11px] font-semibold tracking-[0.2em] text-rose-deep uppercase">
-              {bride.label}
-            </span>
-
-            <div className="mt-5 w-44 overflow-hidden rounded-full border-2 border-rose-light/80 p-1.5 shadow-sm transition-transform duration-500 group-hover:scale-[1.03] sm:w-48">
-              <div className="aspect-square overflow-hidden rounded-full">
-                {bridePhoto ? (
-                  <img
-                    src={bridePhoto}
-                    alt={`Cô dâu ${bride.personName}`}
-                    loading="lazy"
-                    decoding="async"
-                    className="h-full w-full object-cover object-top"
-                  />
-                ) : (
-                  <PastelPhotoPlaceholder
-                    aspectClass="aspect-square"
-                    label={bride.personName}
-                    sublabel="bride.jpg"
-                  />
-                )}
-              </div>
-            </div>
-
-            <p className="mt-5 font-script text-2xl text-rose-deep">
-              {bride.roleLabel}
-            </p>
-            <h3 className="font-serif text-3xl font-semibold text-ink">
-              {bride.personName}
-            </h3>
-
-            <div className="mt-4 w-full rounded-2xl bg-blush/65 px-4 py-3 text-sm">
-              <p className="text-[11px] tracking-[0.18em] text-ink-muted uppercase">
-                Con Ông &amp; Bà
-              </p>
-              <p className="mt-1 font-medium text-ink">{bride.fatherName}</p>
-              <p className="font-medium text-ink">{bride.motherName}</p>
-            </div>
-
-            <p className="mt-4 text-sm leading-relaxed text-ink-soft">
-              {bride.shortBio}
-            </p>
-          </motion.article>
+          <CoupleFlipCard
+            family={bride}
+            photo={bridePhoto}
+            badgeClass="bg-blush-deep text-rose-deep"
+            delay={0.08}
+          />
         </div>
       </div>
     </section>
