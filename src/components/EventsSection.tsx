@@ -19,6 +19,7 @@ import {
   type ResolvedInvitation,
 } from "@/config/wedding";
 import { downloadEventIcs } from "@/lib/calendar";
+import { copyToClipboard } from "@/lib/clipboard";
 import { SectionHeading } from "./BotanicalDecor";
 
 interface EventsSectionProps {
@@ -44,12 +45,10 @@ function EventSlotCard({
   const copyableAddress = slot.copyAddress || slot.address;
 
   const handleCopyAddress = async () => {
-    try {
-      await navigator.clipboard.writeText(copyableAddress);
+    const ok = await copyToClipboard(copyableAddress);
+    if (ok) {
       setCopiedAddr(true);
       setTimeout(() => setCopiedAddr(false), 2200);
-    } catch {
-      // Ignore clipboard failure on unsupported webviews
     }
   };
 

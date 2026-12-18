@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "motion/react";
 import { Check, Copy, Download, Gift, QrCode, X } from "lucide-react";
 import { weddingConfig, type FamilySide } from "@/config/wedding";
+import { copyToClipboard } from "@/lib/clipboard";
 
 interface GiftModalProps {
   isOpen: boolean;
@@ -38,12 +39,10 @@ export function GiftModal({
 
   const handleCopyAccount = async () => {
     if (!gift.accountNumber) return;
-    try {
-      await navigator.clipboard.writeText(gift.accountNumber);
+    const ok = await copyToClipboard(gift.accountNumber);
+    if (ok) {
       setCopied(true);
       setTimeout(() => setCopied(false), 2200);
-    } catch {
-      // Clipboard fallback ignored cleanly
     }
   };
 

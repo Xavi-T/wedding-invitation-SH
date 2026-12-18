@@ -5,14 +5,17 @@ import Link from "next/link";
 import {
   BarChart3,
   Check,
+  CheckCircle2,
   Copy,
   ExternalLink,
   Heart,
   Link2,
   Lock,
   MessageSquareText,
+  Share2,
   Sparkles,
   Users,
+  X,
 } from "lucide-react";
 import { RsvpStatsPanel } from "@/components/RsvpStatsPanel";
 import {
@@ -20,12 +23,15 @@ import {
   weddingConfig,
   type FamilySide,
 } from "@/config/wedding";
+import { copyToClipboard } from "@/lib/clipboard";
 
 interface GeneratedInvite {
   guestName: string;
   url: string;
   message: string;
 }
+
+const SALUTATION_PREFIXES = ["Anh ", "Chị ", "Em ", "Bạn ", "Gia đình "];
 
 export default function InviteGeneratorPage() {
   const [pinChecked, setPinChecked] = useState(false);
@@ -37,6 +43,7 @@ export default function InviteGeneratorPage() {
   const [activeTool, setActiveTool] = useState<"generator" | "stats">("generator");
 
   const [origin, setOrigin] = useState("https://vanson-lanhuong.vercel.app");
+  const [canNativeShare, setCanNativeShare] = useState(false);
   const [mode, setMode] = useState<"single" | "batch">("single");
   const [singleName, setSingleName] = useState("");
   const [batchNames, setBatchNames] = useState("");
@@ -48,9 +55,11 @@ export default function InviteGeneratorPage() {
   const [customDate, setCustomDate] = useState("");
 
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
+  const [sentGuests, setSentGuests] = useState<Record<string, boolean>>({});
 
   useEffect(() => {
     setOrigin(window.location.origin);
+    setCanNativeShare(typeof navigator !== "undefined" && Boolean(navigator.share));
 
     fetch("/api/admin/verify-pin")
       .then((res) => res.json())
@@ -77,7 +86,8 @@ export default function InviteGeneratorPage() {
   const isBothDays = slotId === "both";
 
   const selectedSlot = useMemo(
-    () => (isBothDays ? null : sideSlots.find((s) => s.id === slotId) ?? sideSlots[0]),
+    () =>
+      isBothDays ? null : sideSlots.find((s) => s.id === slotId) ?? sideSlots[0],
     [isBothDays, sideSlots, slotId]
   );
 
@@ -110,7 +120,8 @@ export default function InviteGeneratorPage() {
 
     const familyLabel = weddingConfig.families[side].label;
     const effectiveTime = customTime.trim() || selectedSlot?.timeText || "";
-    const effectiveDate = customDate.trim() || selectedSlot?.dateText || "17/01/2027";
+    const effectiveDate =
+      customDate.trim() || selectedSlot?.dateText || "17/01/2027";
     const weekday = selectedSlot?.weekday || "";
 
     return names.map((guestName) => {
@@ -162,19 +173,46 @@ export default function InviteGeneratorPage() {
     origin,
   ]);
 
-  const copyText = async (key: string, text: string) => {
-    try {
-      await navigator.clipboard.writeText(text);
+  const handleCopy = async (key: string, text: string, guestKey?: string) => {
+    const ok = await copyToClipboard(text);
+    if (ok) {
       setCopiedKey(key);
+      if (guestKey) {
+        setSentGuests((prev) => ({ ...prev, [guestKey]: true }));
+      }
       setTimeout(() => setCopiedKey(null), 2000);
-    } catch {
-      // Fallback ignored
     }
+  };
+
+  const handleNativeShare = async (item: GeneratedInvite, guestKey?: string) => {
+    if (!navigator.share) {
+      await handleCopy(`share-fallback-${guestKey}`, item.message, guestKey);
+      return;
+    }
+    try {
+      await navigator.share({
+        title: `Thiệp Cưới Văn Sơn & Lan Hương — Kính mời ${item.guestName}`,
+        text: item.message,
+      });
+      if (guestKey) {
+        setSentGuests((prev) => ({ ...prev, [guestKey]: true }));
+      }
+    } catch {
+      // User dismissed share sheet cleanly
+    }
+  };
+
+  const applySalutation = (prefix: string) => {
+    const cleaned = singleName.replace(
+      /^(Anh|Chị|Em|Bạn|Gia đình)\s+/i,
+      ""
+    );
+    setSingleName(`${prefix}${cleaned}`);
   };
 
   if (!pinChecked) {
     return (
-      <div className="pastel-paper flex min-h-screen items-center justify-center p-4">
+      <div className="pastel-paper flex min-h-[100dvh] items-center justify-center p-4">
         <p className="text-sm text-ink-soft">Đang tải công cụ tạo thiệp...</p>
       </div>
     );
@@ -182,7 +220,7 @@ export default function InviteGeneratorPage() {
 
   if (pinRequired && !unlocked) {
     return (
-      <div className="pastel-paper flex min-h-screen items-center justify-center p-4">
+      <div className="pastel-paper flex min-h-[100dvh] items-center justify-center p-4">
         <div className="glass-card w-full max-w-sm rounded-3xl p-7 text-center">
           <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-blush-deep text-rose-deep">
             <Lock className="h-5 w-5" />
@@ -196,17 +234,18 @@ export default function InviteGeneratorPage() {
           <form onSubmit={handleVerifyPin} className="mt-5 space-y-3">
             <input
               type="password"
+              inputMode="numeric"
               value={pinInput}
               onChange={(e) => setPinInput(e.target.value)}
               placeholder="Nhập mã PIN..."
-              className="w-full rounded-2xl border border-rose-light bg-cream px-4 py-3 text-center text-sm text-ink outline-none focus:border-rose-main"
+              className="w-full rounded-2xl border border-rose-light bg-cream px-4 py-3 text-center text-base text-ink outline-none focus:border-rose-main sm:text-sm"
             />
             {pinError && (
               <p className="text-xs font-medium text-[#F7B6C4]">{pinError}</p>
             )}
             <button
               type="submit"
-              className="w-full rounded-full bg-rose-deep py-3 text-sm font-semibold text-cream transition hover:bg-[#f7d0ba]"
+              className="min-h-[46px] w-full rounded-full bg-rose-deep py-3 text-sm font-semibold text-cream transition hover:bg-[#f7d0ba]"
             >
               Mở khóa
             </button>
@@ -216,38 +255,39 @@ export default function InviteGeneratorPage() {
     );
   }
 
+  const primarySingleItem = mode === "single" ? generatedList[0] : null;
+
   return (
-    <div className="pastel-paper min-h-screen px-4 py-10 sm:py-14">
+    <div className="pastel-paper min-h-[100dvh] px-3.5 pt-6 pb-28 sm:px-4 sm:py-12">
       <div className="mx-auto max-w-4xl">
         {/* Header */}
-        <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-3 sm:mb-8">
           <div>
-            <p className="font-script text-3xl text-rose-deep">
+            <p className="font-script text-2xl text-rose-deep sm:text-3xl">
               Invitation Studio
             </p>
-            <h1 className="font-serif text-3xl font-semibold text-ink">
-              Tạo Link Thiệp Cá Nhân Hóa
+            <h1 className="font-serif text-2xl font-semibold text-ink sm:text-3xl">
+              Tạo Link Thiệp &amp; Quản Lý
             </h1>
-            <p className="mt-1 text-sm text-ink-soft">
-              Dành cho Văn Sơn &amp; Lan Hương — chọn nhà, chọn khung giờ mời và
-              sao chép gửi thẳng qua Zalo / Messenger.
+            <p className="mt-1 text-xs text-ink-soft sm:text-sm">
+              Chọn nhà, chọn khung giờ mời rồi bấm gửi thẳng qua Zalo / Messenger.
             </p>
           </div>
           <Link
             href="/"
-            className="inline-flex items-center gap-2 rounded-full border border-rose-main/40 bg-cream px-5 py-2.5 text-xs font-medium text-rose-deep transition hover:bg-blush"
+            className="inline-flex min-h-[40px] items-center gap-2 rounded-full border border-rose-main/40 bg-cream px-4 py-2 text-xs font-medium text-rose-deep transition hover:bg-blush"
           >
             <Heart className="h-3.5 w-3.5 fill-rose-main text-rose-deep" />
-            <span>Xem trang thiệp gốc</span>
+            <span>Trang thiệp gốc</span>
           </Link>
         </div>
 
         {/* Top Studio Tabs: Link Generator vs RSVP Stats */}
-        <div className="mb-6 flex max-w-md rounded-full border border-rose-light bg-blush/75 p-1">
+        <div className="mb-5 flex max-w-md rounded-full border border-rose-light bg-blush/85 p-1 sm:mb-6">
           <button
             type="button"
             onClick={() => setActiveTool("generator")}
-            className={`flex flex-1 items-center justify-center gap-1.5 rounded-full py-2.5 text-xs font-semibold transition sm:text-sm ${
+            className={`flex min-h-[42px] flex-1 items-center justify-center gap-1.5 rounded-full py-2 text-xs font-semibold transition sm:text-sm ${
               activeTool === "generator"
                 ? "bg-rose-deep text-cream shadow-xs"
                 : "text-ink-soft hover:text-ink"
@@ -259,7 +299,7 @@ export default function InviteGeneratorPage() {
           <button
             type="button"
             onClick={() => setActiveTool("stats")}
-            className={`flex flex-1 items-center justify-center gap-1.5 rounded-full py-2.5 text-xs font-semibold transition sm:text-sm ${
+            className={`flex min-h-[42px] flex-1 items-center justify-center gap-1.5 rounded-full py-2 text-xs font-semibold transition sm:text-sm ${
               activeTool === "stats"
                 ? "bg-rose-deep text-cream shadow-xs"
                 : "text-ink-soft hover:text-ink"
@@ -273,254 +313,385 @@ export default function InviteGeneratorPage() {
         {activeTool === "stats" ? (
           <RsvpStatsPanel adminPin={verifiedPin} />
         ) : (
-        <div className="grid gap-6 lg:grid-cols-12 lg:items-start">
-          {/* Left Builder Panel */}
-          <div className="glass-card rounded-3xl p-6 lg:col-span-5">
-            {/* Mode Switch */}
-            <div className="mb-5 flex rounded-full border border-rose-light bg-blush/70 p-1">
-              <button
-                type="button"
-                onClick={() => setMode("single")}
-                className={`flex flex-1 items-center justify-center gap-1.5 rounded-full py-2 text-xs font-semibold transition ${
-                  mode === "single"
-                    ? "bg-rose-deep text-cream"
-                    : "text-ink-soft hover:text-ink"
-                }`}
-              >
-                <Sparkles className="h-3.5 w-3.5" />
-                <span>Tạo 1 khách</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setMode("batch")}
-                className={`flex flex-1 items-center justify-center gap-1.5 rounded-full py-2 text-xs font-semibold transition ${
-                  mode === "batch"
-                    ? "bg-rose-deep text-cream"
-                    : "text-ink-soft hover:text-ink"
-                }`}
-              >
-                <Users className="h-3.5 w-3.5" />
-                <span>Tạo hàng loạt</span>
-              </button>
-            </div>
-
-            <div className="space-y-4">
-              {/* Guest Name(s) */}
-              {mode === "single" ? (
-                <div>
-                  <label className="mb-1.5 block text-xs font-semibold tracking-wider text-ink-soft uppercase">
-                    Tên khách mời (hiển thị trên thiệp)
-                  </label>
-                  <input
-                    type="text"
-                    value={singleName}
-                    onChange={(e) => setSingleName(e.target.value)}
-                    placeholder="VD: Anh Minh & Gia Đình"
-                    className="w-full rounded-2xl border border-rose-light bg-cream px-4 py-2.5 text-base text-ink outline-none focus:border-rose-main sm:text-sm"
-                  />
-                </div>
-              ) : (
-                <div>
-                  <label className="mb-1.5 block text-xs font-semibold tracking-wider text-ink-soft uppercase">
-                    Danh sách khách mời (mỗi dòng 1 tên)
-                  </label>
-                  <textarea
-                    rows={5}
-                    value={batchNames}
-                    onChange={(e) => setBatchNames(e.target.value)}
-                    placeholder={"Anh Minh & Gia Đình\nChị Linh\nBạn Hoàng Tuấn"}
-                    className="w-full resize-none rounded-2xl border border-rose-light bg-cream px-4 py-2.5 text-base text-ink outline-none focus:border-rose-main sm:text-sm"
-                  />
-                </div>
-              )}
-
-              {/* Family Side */}
-              <div>
-                <span className="mb-1.5 block text-xs font-semibold tracking-wider text-ink-soft uppercase">
-                  Phía gia đình mời
-                </span>
-                <div className="grid grid-cols-2 gap-2">
-                  {(["groom", "bride"] as FamilySide[]).map((item) => (
-                    <button
-                      key={item}
-                      type="button"
-                      onClick={() => handleSideChange(item)}
-                      className={`rounded-2xl border py-2.5 text-xs font-semibold transition ${
-                        side === item
-                          ? "border-rose-deep bg-rose-deep text-cream"
-                          : "border-rose-light bg-cream text-ink-soft hover:bg-blush"
-                      }`}
-                    >
-                      {item === "groom"
-                        ? "Nhà Trai (Văn Sơn)"
-                        : "Nhà Gái (Lan Hương)"}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              {/* Dynamic Slots for Selected Side */}
-              <div>
-                <label className="mb-1.5 block text-xs font-semibold tracking-wider text-ink-soft uppercase">
-                  Khung giờ mời ({weddingConfig.families[side].label})
-                </label>
-                <select
-                  value={slotId}
-                  onChange={(e) => setSlotId(e.target.value)}
-                  className="w-full rounded-2xl border border-rose-light bg-cream px-4 py-2.5 text-base text-ink outline-none focus:border-rose-main sm:text-sm"
+          <div className="grid gap-5 lg:grid-cols-12 lg:items-start lg:gap-6">
+            {/* Left Builder Panel */}
+            <div className="glass-card rounded-3xl p-4 sm:p-6 lg:col-span-5">
+              {/* Mode Switch */}
+              <div className="mb-4 flex rounded-full border border-rose-light bg-blush/75 p-1 sm:mb-5">
+                <button
+                  type="button"
+                  onClick={() => setMode("single")}
+                  className={`flex min-h-[40px] flex-1 items-center justify-center gap-1.5 rounded-full py-2 text-xs font-semibold transition ${
+                    mode === "single"
+                      ? "bg-rose-deep text-cream"
+                      : "text-ink-soft hover:text-ink"
+                  }`}
                 >
-                  <option value="both">
-                    Cả 2 ngày (Bạn thân) — Chiều 16/01 (16:30) &amp; Sáng 17/01
-                    (08:00)
-                  </option>
-                  {sideSlots.map((slot) => (
-                    <option key={slot.id} value={slot.id}>
-                      {slot.shortLabel} ({slot.timeText}) — {slot.title}
-                    </option>
-                  ))}
-                </select>
+                  <Sparkles className="h-3.5 w-3.5" />
+                  <span>Tạo 1 khách</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setMode("batch")}
+                  className={`flex min-h-[40px] flex-1 items-center justify-center gap-1.5 rounded-full py-2 text-xs font-semibold transition ${
+                    mode === "batch"
+                      ? "bg-rose-deep text-cream"
+                      : "text-ink-soft hover:text-ink"
+                  }`}
+                >
+                  <Users className="h-3.5 w-3.5" />
+                  <span>Tạo hàng loạt</span>
+                </button>
               </div>
 
-              {/* Optional Dynamic Custom Time / Date Override */}
-              {!isBothDays && (
-                <div className="rounded-2xl border border-dashed border-rose-light bg-blush/45 p-3.5">
-                  <p className="text-[11px] font-semibold tracking-wider text-rose-deep uppercase">
-                    Tùy chỉnh giờ riêng cho tệp khách này (không bắt buộc)
-                  </p>
-                  <div className="mt-2.5 grid grid-cols-2 gap-2.5">
-                    <input
-                      type="text"
-                      value={customTime}
-                      onChange={(e) => setCustomTime(e.target.value)}
-                      placeholder={`Giờ (VD: ${selectedSlot?.timeText || "16:30"})`}
-                      className="rounded-xl border border-rose-light bg-cream px-3 py-2 text-xs text-ink outline-none focus:border-rose-main"
-                    />
-                    <input
-                      type="text"
-                      value={customDate}
-                      onChange={(e) => setCustomDate(e.target.value)}
-                      placeholder={`Ngày (VD: ${selectedSlot?.dateText || "16/01/2027"})`}
-                      className="rounded-xl border border-rose-light bg-cream px-3 py-2 text-xs text-ink outline-none focus:border-rose-main"
+              <div className="space-y-4">
+                {/* Guest Name(s) with 1-tap Clear & Quick Salutation Chips */}
+                {mode === "single" ? (
+                  <div>
+                    <label className="mb-1.5 block text-xs font-semibold tracking-wider text-ink-soft uppercase">
+                      Tên khách mời (hiển thị trên thiệp)
+                    </label>
+                    <div className="relative">
+                      <input
+                        type="text"
+                        value={singleName}
+                        onChange={(e) => setSingleName(e.target.value)}
+                        placeholder="VD: Anh Minh & Gia Đình"
+                        className="w-full rounded-2xl border border-rose-light bg-cream py-3 pr-11 pl-4 text-base text-ink outline-none focus:border-rose-main sm:py-2.5 sm:text-sm"
+                      />
+                      {singleName && (
+                        <button
+                          type="button"
+                          onClick={() => setSingleName("")}
+                          aria-label="Xóa tên để nhập khách tiếp theo"
+                          className="absolute top-1/2 right-2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-blush text-ink-soft transition hover:bg-blush-deep hover:text-rose-deep"
+                        >
+                          <X className="h-4 w-4" />
+                        </button>
+                      )}
+                    </div>
+                    <div className="mt-2 flex flex-wrap gap-1.5">
+                      {SALUTATION_PREFIXES.map((prefix) => (
+                        <button
+                          key={prefix}
+                          type="button"
+                          onClick={() => applySalutation(prefix)}
+                          className="rounded-full border border-rose-light/80 bg-blush/70 px-3 py-1 text-xs font-medium text-ink-soft transition hover:border-rose-deep hover:text-rose-deep active:scale-95"
+                        >
+                          + {prefix.trim()}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                ) : (
+                  <div>
+                    <div className="mb-1.5 flex items-center justify-between">
+                      <label className="text-xs font-semibold tracking-wider text-ink-soft uppercase">
+                        Danh sách khách (mỗi dòng 1 tên)
+                      </label>
+                      {batchNames && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setBatchNames("");
+                            setSentGuests({});
+                          }}
+                          className="text-xs font-medium text-rose-deep hover:underline"
+                        >
+                          Xóa danh sách
+                        </button>
+                      )}
+                    </div>
+                    <textarea
+                      rows={5}
+                      value={batchNames}
+                      onChange={(e) => setBatchNames(e.target.value)}
+                      placeholder={"Anh Minh & Gia Đình\nChị Linh\nBạn Hoàng Tuấn"}
+                      className="w-full resize-none rounded-2xl border border-rose-light bg-cream px-4 py-3 text-base text-ink outline-none focus:border-rose-main sm:text-sm"
                     />
                   </div>
+                )}
+
+                {/* Family Side */}
+                <div>
+                  <span className="mb-1.5 block text-xs font-semibold tracking-wider text-ink-soft uppercase">
+                    Phía gia đình mời
+                  </span>
+                  <div className="grid grid-cols-2 gap-2">
+                    {(["groom", "bride"] as FamilySide[]).map((item) => (
+                      <button
+                        key={item}
+                        type="button"
+                        onClick={() => handleSideChange(item)}
+                        className={`min-h-[44px] rounded-2xl border py-2.5 text-xs font-semibold transition ${
+                          side === item
+                            ? "border-rose-deep bg-rose-deep text-cream"
+                            : "border-rose-light bg-cream text-ink-soft hover:bg-blush"
+                        }`}
+                      >
+                        {item === "groom"
+                          ? "Nhà Trai (Văn Sơn)"
+                          : "Nhà Gái (Lan Hương)"}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Dynamic Slots for Selected Side */}
+                <div>
+                  <label className="mb-1.5 block text-xs font-semibold tracking-wider text-ink-soft uppercase">
+                    Khung giờ mời ({weddingConfig.families[side].label})
+                  </label>
+                  <select
+                    value={slotId}
+                    onChange={(e) => setSlotId(e.target.value)}
+                    className="min-h-[46px] w-full rounded-2xl border border-rose-light bg-cream px-4 py-2.5 text-base text-ink outline-none focus:border-rose-main sm:text-sm"
+                  >
+                    <option value="both">
+                      Cả 2 ngày (Bạn thân) — Chiều 16/01 (16:30) &amp; Sáng 17/01
+                      (08:00)
+                    </option>
+                    {sideSlots.map((slot) => (
+                      <option key={slot.id} value={slot.id}>
+                        {slot.shortLabel} ({slot.timeText}) — {slot.title}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                {/* Optional Dynamic Custom Time / Date Override */}
+                {!isBothDays && (
+                  <div className="rounded-2xl border border-dashed border-rose-light bg-blush/55 p-3.5">
+                    <p className="text-[11px] font-semibold tracking-wider text-rose-deep uppercase">
+                      Tùy chỉnh giờ riêng (không bắt buộc)
+                    </p>
+                    <div className="mt-2.5 grid grid-cols-2 gap-2.5">
+                      <input
+                        type="text"
+                        value={customTime}
+                        onChange={(e) => setCustomTime(e.target.value)}
+                        placeholder={`Giờ (${selectedSlot?.timeText || "16:30"})`}
+                        className="rounded-xl border border-rose-light bg-cream px-3 py-2 text-base text-ink outline-none focus:border-rose-main sm:text-xs"
+                      />
+                      <input
+                        type="text"
+                        value={customDate}
+                        onChange={(e) => setCustomDate(e.target.value)}
+                        placeholder={`Ngày (${selectedSlot?.dateText || "16/01/2027"})`}
+                        className="rounded-xl border border-rose-light bg-cream px-3 py-2 text-base text-ink outline-none focus:border-rose-main sm:text-xs"
+                      />
+                    </div>
+                  </div>
+                )}
+              </div>
+            </div>
+
+            {/* Right Generated Output */}
+            <div className="space-y-4 lg:col-span-7">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h2 className="font-serif text-xl font-semibold text-ink">
+                  Kết quả ({generatedList.length} thiệp)
+                </h2>
+                {generatedList.length > 1 && (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      void handleCopy(
+                        "copy-all",
+                        generatedList
+                          .map((item) => `${item.guestName}: ${item.url}`)
+                          .join("\n")
+                      )
+                    }
+                    className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-rose-deep px-4 py-2 text-xs font-semibold text-cream"
+                  >
+                    {copiedKey === "copy-all" ? (
+                      <>
+                        <Check className="h-3.5 w-3.5" />
+                        <span>Đã copy toàn bộ link</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="h-3.5 w-3.5" />
+                        <span>Copy tất cả link</span>
+                      </>
+                    )}
+                  </button>
+                )}
+              </div>
+
+              {generatedList.length === 0 ? (
+                <div className="glass-card rounded-3xl p-8 text-center text-sm text-ink-soft">
+                  Nhập tên khách mời ở khung trên để tạo link cá nhân hóa nhé.
+                </div>
+              ) : (
+                <div className="space-y-3.5">
+                  {generatedList.map((item, idx) => {
+                    const guestKey = `${item.guestName}-${idx}`;
+                    const isSent = Boolean(sentGuests[guestKey]);
+
+                    return (
+                      <div
+                        key={guestKey}
+                        className={`glass-card rounded-3xl p-4 transition sm:p-5 ${
+                          isSent ? "border-sage-main/45 opacity-85" : ""
+                        }`}
+                      >
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <div className="flex items-center gap-2">
+                            <h3 className="font-serif text-xl font-semibold text-ink">
+                              {item.guestName}
+                            </h3>
+                            {isSent && (
+                              <span className="inline-flex items-center gap-1 rounded-full border border-sage-main/30 bg-sage-soft px-2.5 py-0.5 text-[11px] font-medium text-[#9CE0CD]">
+                                <CheckCircle2 className="h-3 w-3" />
+                                <span>Đã copy</span>
+                              </span>
+                            )}
+                          </div>
+                          <a
+                            href={item.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex min-h-[36px] items-center gap-1 rounded-full px-2.5 text-xs font-medium text-rose-deep hover:underline"
+                          >
+                            <span>Xem thử</span>
+                            <ExternalLink className="h-3.5 w-3.5" />
+                          </a>
+                        </div>
+
+                        <div className="mt-2 break-all rounded-xl bg-blush/75 px-3 py-2 font-mono text-[11px] text-ink-soft sm:text-xs">
+                          {item.url}
+                        </div>
+
+                        <div className="mt-2.5 rounded-xl border border-rose-light/70 bg-cream/90 p-3 text-xs leading-relaxed whitespace-pre-line text-ink-soft">
+                          {item.message}
+                        </div>
+
+                        <div className="mt-3.5 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
+                          <button
+                            type="button"
+                            onClick={() =>
+                              void handleCopy(`link-${idx}`, item.url, guestKey)
+                            }
+                            className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full border border-rose-main/40 bg-cream px-3.5 py-2 text-xs font-medium text-rose-deep transition hover:bg-blush active:scale-95"
+                          >
+                            {copiedKey === `link-${idx}` ? (
+                              <>
+                                <Check className="h-4 w-4 text-[#9CE0CD]" />
+                                <span className="text-[#9CE0CD]">Đã copy</span>
+                              </>
+                            ) : (
+                              <>
+                                <Link2 className="h-4 w-4" />
+                                <span>Copy Link</span>
+                              </>
+                            )}
+                          </button>
+
+                          <button
+                            type="button"
+                            onClick={() =>
+                              void handleCopy(
+                                `msg-${idx}`,
+                                item.message,
+                                guestKey
+                              )
+                            }
+                            className="btn-shimmer inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full bg-rose-deep px-3.5 py-2 text-xs font-semibold text-cream transition hover:bg-[#f7d0ba] active:scale-95"
+                          >
+                            {copiedKey === `msg-${idx}` ? (
+                              <>
+                                <Check className="h-4 w-4" />
+                                <span>Đã copy lời mời</span>
+                              </>
+                            ) : (
+                              <>
+                                <MessageSquareText className="h-4 w-4" />
+                                <span>Copy Lời Mời</span>
+                              </>
+                            )}
+                          </button>
+
+                          {canNativeShare && (
+                            <button
+                              type="button"
+                              onClick={() =>
+                                void handleNativeShare(item, guestKey)
+                              }
+                              className="col-span-2 inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full border border-sage-main/35 bg-sage-soft px-4 py-2 text-xs font-semibold text-[#9CE0CD] transition hover:brightness-110 active:scale-95 sm:col-span-1"
+                            >
+                              <Share2 className="h-4 w-4" />
+                              <span>Gửi ngay (Zalo / App)</span>
+                            </button>
+                          )}
+                        </div>
+                      </div>
+                    );
+                  })}
                 </div>
               )}
             </div>
           </div>
+        )}
+      </div>
 
-          {/* Right Generated Output */}
-          <div className="space-y-4 lg:col-span-7">
-            <div className="flex items-center justify-between">
-              <h2 className="font-serif text-xl font-semibold text-ink">
-                Kết quả ({generatedList.length} thiệp)
-              </h2>
-              {generatedList.length > 1 && (
-                <button
-                  type="button"
-                  onClick={() =>
-                    copyText(
-                      "copy-all",
-                      generatedList
-                        .map((item) => `${item.guestName}: ${item.url}`)
-                        .join("\n")
-                    )
-                  }
-                  className="inline-flex items-center gap-1.5 rounded-full bg-rose-deep px-4 py-2 text-xs font-medium text-cream"
-                >
-                  {copiedKey === "copy-all" ? (
-                    <>
-                      <Check className="h-3.5 w-3.5" />
-                      <span>Đã copy toàn bộ link</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="h-3.5 w-3.5" />
-                      <span>Copy tất cả link</span>
-                    </>
-                  )}
-                </button>
+      {/* Mobile Sticky Quick Thumb Bar (chỉ hiện ở tab Tạo 1 khách trên màn hình nhỏ) */}
+      {activeTool === "generator" && primarySingleItem && (
+        <div
+          style={{ paddingBottom: "max(0.75rem, env(safe-area-inset-bottom))" }}
+          className="fixed inset-x-0 bottom-0 z-40 border-t border-rose-light/70 bg-[#0B1026]/95 px-3.5 pt-2.5 shadow-[0_-12px_30px_rgba(2,5,20,0.75)] backdrop-blur-md lg:hidden"
+        >
+          <div className="mx-auto flex max-w-md items-center gap-2">
+            <button
+              type="button"
+              onClick={() =>
+                void handleCopy("sticky-link", primarySingleItem.url)
+              }
+              className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-full border border-rose-main/40 bg-blush px-3.5 text-xs font-medium text-rose-deep active:scale-95"
+            >
+              {copiedKey === "sticky-link" ? (
+                <Check className="h-4 w-4 text-[#9CE0CD]" />
+              ) : (
+                <Link2 className="h-4 w-4" />
               )}
-            </div>
+              <span>Link</span>
+            </button>
 
-            {generatedList.length === 0 ? (
-              <div className="glass-card rounded-3xl p-8 text-center text-sm text-ink-soft">
-                Nhập tên khách mời ở cột bên trái để tạo link cá nhân hóa nhé.
-              </div>
-            ) : (
-              <div className="space-y-3.5">
-                {generatedList.map((item, idx) => (
-                  <div
-                    key={`${item.guestName}-${idx}`}
-                    className="glass-card rounded-3xl p-5"
-                  >
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <h3 className="font-serif text-xl font-semibold text-ink">
-                        {item.guestName}
-                      </h3>
-                      <a
-                        href={item.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-xs font-medium text-rose-deep hover:underline"
-                      >
-                        <span>Xem thử thiệp</span>
-                        <ExternalLink className="h-3.5 w-3.5" />
-                      </a>
-                    </div>
+            <button
+              type="button"
+              onClick={() =>
+                void handleCopy("sticky-msg", primarySingleItem.message)
+              }
+              className="btn-shimmer flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-full bg-rose-deep px-4 text-xs font-semibold text-cream active:scale-95"
+            >
+              {copiedKey === "sticky-msg" ? (
+                <>
+                  <Check className="h-4 w-4" />
+                  <span>Đã copy lời mời!</span>
+                </>
+              ) : (
+                <>
+                  <MessageSquareText className="h-4 w-4" />
+                  <span>Copy Lời Mời + Link</span>
+                </>
+              )}
+            </button>
 
-                    <div className="mt-2.5 break-all rounded-xl bg-blush/65 px-3.5 py-2.5 font-mono text-xs text-ink-soft">
-                      {item.url}
-                    </div>
-
-                    <div className="mt-3 rounded-xl border border-rose-light/70 bg-cream/90 p-3 text-xs leading-relaxed whitespace-pre-line text-ink-soft">
-                      {item.message}
-                    </div>
-
-                    <div className="mt-3.5 flex flex-wrap gap-2">
-                      <button
-                        type="button"
-                        onClick={() => copyText(`link-${idx}`, item.url)}
-                        className="inline-flex items-center gap-1.5 rounded-full border border-rose-main/40 bg-cream px-4 py-2 text-xs font-medium text-rose-deep transition hover:bg-blush"
-                      >
-                        {copiedKey === `link-${idx}` ? (
-                          <>
-                            <Check className="h-3.5 w-3.5" />
-                            <span>Đã copy Link</span>
-                          </>
-                        ) : (
-                          <>
-                            <Link2 className="h-3.5 w-3.5" />
-                            <span>Copy Link</span>
-                          </>
-                        )}
-                      </button>
-
-                      <button
-                        type="button"
-                        onClick={() => copyText(`msg-${idx}`, item.message)}
-                        className="btn-shimmer inline-flex items-center gap-1.5 rounded-full bg-rose-deep px-4 py-2 text-xs font-semibold text-cream transition hover:bg-[#f7d0ba]"
-                      >
-                        {copiedKey === `msg-${idx}` ? (
-                          <>
-                            <Check className="h-3.5 w-3.5" />
-                            <span>Đã copy Lời Mời + Link</span>
-                          </>
-                        ) : (
-                          <>
-                            <MessageSquareText className="h-3.5 w-3.5" />
-                            <span>Copy Lời Mời Kèm Link</span>
-                          </>
-                        )}
-                      </button>
-                    </div>
-                  </div>
-                ))}
-              </div>
+            {canNativeShare && (
+              <button
+                type="button"
+                onClick={() => void handleNativeShare(primarySingleItem)}
+                aria-label="Chia sẻ qua Zalo hoặc ứng dụng"
+                className="flex min-h-[44px] items-center justify-center gap-1 rounded-full border border-sage-main/40 bg-sage-soft px-3.5 text-xs font-semibold text-[#9CE0CD] active:scale-95"
+              >
+                <Share2 className="h-4 w-4" />
+                <span>Gửi</span>
+              </button>
             )}
           </div>
         </div>
-        )}
-      </div>
+      )}
     </div>
   );
 }
