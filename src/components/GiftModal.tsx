@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "motion/react";
 import { Check, Copy, Download, Gift, QrCode, X } from "lucide-react";
 import { weddingConfig, type FamilySide } from "@/config/wedding";
@@ -46,7 +47,9 @@ export function GiftModal({
     }
   };
 
-  return (
+  if (typeof document === "undefined") return null;
+
+  return createPortal(
     <AnimatePresence>
       {isOpen && (
         <motion.div
@@ -54,7 +57,7 @@ export function GiftModal({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#040714]/75 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-[100] flex h-[100dvh] w-screen items-center justify-center bg-[#040714]/80 p-4 backdrop-blur-sm"
         >
           <motion.div
             initial={{ opacity: 0, y: 24, scale: 0.95 }}
@@ -219,6 +222,7 @@ export function GiftModal({
           </motion.div>
         </motion.div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body
   );
 }

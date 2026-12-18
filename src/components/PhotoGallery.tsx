@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "motion/react";
 import {
   ChevronLeft,
@@ -346,90 +347,115 @@ export function PhotoGallery({ photos }: PhotoGalleryProps) {
         )}
       </div>
 
-      {/* Fullscreen Swipeable Lightbox */}
-      <AnimatePresence>
-        {lightboxIndex !== null && photos[lightboxIndex] && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#281E20]/92 p-4 backdrop-blur-md"
-            onClick={closeLightbox}
-          >
-            <div
-              className="absolute inset-x-0 top-0 flex items-center justify-between px-5 py-4 text-cream"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <span className="rounded-full bg-white/10 px-3.5 py-1 text-xs font-medium tracking-wider">
-                {String(lightboxIndex + 1).padStart(2, "0")} /{" "}
-                {String(photos.length).padStart(2, "0")}
-              </span>
-              <button
-                type="button"
+      {/* Fullscreen Swipeable Lightbox — Portaled trực tiếp vào document.body để không bao giờ bị kẹt fixed trong transform cha trên mobile */}
+      {typeof document !== "undefined" &&
+        createPortal(
+          <AnimatePresence>
+            {lightboxIndex !== null && photos[lightboxIndex] && (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                role="dialog"
+                aria-modal="true"
+                aria-label="Xem ảnh cưới phóng to"
+                className="fixed inset-0 z-[100] flex h-[100dvh] w-screen flex-col items-center justify-between bg-[#060918]/95 backdrop-blur-md"
                 onClick={closeLightbox}
-                aria-label="Đóng xem ảnh"
-                className="flex h-10 w-10 items-center justify-center rounded-full bg-white/12 text-cream transition hover:bg-white/25"
               >
-                <X className="h-5 w-5" />
-              </button>
-            </div>
+                {/* Safe-Area Top Bar (always above image layer) */}
+                <div
+                  style={{
+                    paddingTop: "max(1rem, env(safe-area-inset-top))",
+                  }}
+                  className="relative z-30 flex w-full shrink-0 items-center justify-between px-4 pb-3 text-ink sm:px-6"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  <span className="rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 text-xs font-medium tracking-wider text-ink">
+                    {String(lightboxIndex + 1).padStart(2, "0")} /{" "}
+                    {String(photos.length).padStart(2, "0")}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={closeLightbox}
+                    aria-label="Đóng xem ảnh"
+                    className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-rose-deep/40 bg-blush-deep/90 px-4 py-2 text-xs font-semibold text-ink shadow-md transition hover:bg-rose-deep hover:text-cream active:scale-95"
+                  >
+                    <X className="h-4 w-4" />
+                    <span>Đóng</span>
+                  </button>
+                </div>
 
-            {photos.length > 1 && (
-              <>
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    showPrevLightbox();
+                {/* Middle Stage with Prev / Next Controls */}
+                <div className="relative flex w-full flex-1 items-center justify-center overflow-hidden px-3 py-2">
+                  {photos.length > 1 && (
+                    <>
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          showPrevLightbox();
+                        }}
+                        aria-label="Ảnh trước"
+                        className="absolute left-2.5 z-20 flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-[#0B1026]/80 text-ink shadow-md transition hover:bg-white/25 active:scale-95 sm:left-6"
+                      >
+                        <ChevronLeft className="h-6 w-6" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          showNextLightbox();
+                        }}
+                        aria-label="Ảnh tiếp theo"
+                        className="absolute right-2.5 z-20 flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-[#0B1026]/80 text-ink shadow-md transition hover:bg-white/25 active:scale-95 sm:right-6"
+                      >
+                        <ChevronRight className="h-6 w-6" />
+                      </button>
+                    </>
+                  )}
+
+                  <motion.div
+                    key={photos[lightboxIndex].src}
+                    drag="x"
+                    dragConstraints={{ left: 0, right: 0 }}
+                    dragElastic={0.22}
+                    onDragEnd={(_, info) => {
+                      if (info.offset.x < -55) showNextLightbox();
+                      else if (info.offset.x > 55) showPrevLightbox();
+                    }}
+                    initial={{ opacity: 0, scale: 0.96 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.96 }}
+                    transition={{ duration: 0.2 }}
+                    onClick={(e) => e.stopPropagation()}
+                    className="relative z-10 flex max-h-full max-w-[92vw] cursor-grab items-center justify-center active:cursor-grabbing"
+                  >
+                    <img
+                      src={photos[lightboxIndex].src}
+                      alt={photos[lightboxIndex].alt}
+                      decoding="async"
+                      draggable={false}
+                      className="max-h-[72dvh] max-w-full rounded-2xl object-contain shadow-2xl"
+                    />
+                  </motion.div>
+                </div>
+
+                {/* Safe-Area Bottom Hint */}
+                <div
+                  style={{
+                    paddingBottom: "max(1rem, env(safe-area-inset-bottom))",
                   }}
-                  aria-label="Ảnh trước"
-                  className="absolute left-3 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-white/12 text-cream transition hover:bg-white/25 sm:left-6"
+                  className="relative z-30 flex w-full shrink-0 flex-col items-center gap-1 px-4 pt-2 text-center"
                 >
-                  <ChevronLeft className="h-6 w-6" />
-                </button>
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    showNextLightbox();
-                  }}
-                  aria-label="Ảnh tiếp theo"
-                  className="absolute right-3 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-white/12 text-cream transition hover:bg-white/25 sm:right-6"
-                >
-                  <ChevronRight className="h-6 w-6" />
-                </button>
-              </>
+                  <p className="text-[11px] text-white/65">
+                    Vuốt trái / phải để chuyển ảnh · Chạm vùng tối để đóng
+                  </p>
+                </div>
+              </motion.div>
             )}
-
-            <motion.div
-              key={photos[lightboxIndex].src}
-              drag="x"
-              dragConstraints={{ left: 0, right: 0 }}
-              dragElastic={0.25}
-              onDragEnd={(_, info) => {
-                if (info.offset.x < -60) showNextLightbox();
-                else if (info.offset.x > 60) showPrevLightbox();
-              }}
-              initial={{ opacity: 0, scale: 0.96 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.96 }}
-              transition={{ duration: 0.22 }}
-              onClick={(e) => e.stopPropagation()}
-              className="flex max-h-[82dvh] max-w-[94vw] cursor-grab flex-col items-center active:cursor-grabbing"
-            >
-              <img
-                src={photos[lightboxIndex].src}
-                alt={photos[lightboxIndex].alt}
-                decoding="async"
-                className="max-h-[76dvh] max-w-full rounded-2xl object-contain shadow-2xl"
-              />
-              <p className="mt-3 text-[11px] text-white/65 sm:hidden">
-                Vuốt trái / phải để chuyển ảnh
-              </p>
-            </motion.div>
-          </motion.div>
+          </AnimatePresence>,
+          document.body
         )}
-      </AnimatePresence>
     </section>
   );
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { AnimatePresence, motion, useScroll, useSpring } from "motion/react";
 import {
   Camera,
@@ -534,102 +535,128 @@ export function LoveStoryTimeline({ storyImageMap }: LoveStoryTimelineProps) {
         </div>
       </div>
 
-      {/* Story Photo Lightbox with Handwritten Caption & Swipe */}
-      <AnimatePresence>
-        {lightbox && lightbox.images[lightbox.index] && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={closeLightbox}
-            className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#281E20]/94 p-4 backdrop-blur-md"
-          >
-            <div
-              className="absolute inset-x-0 top-0 flex items-center justify-between gap-3 px-4 py-4 text-cream sm:px-6"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <div className="min-w-0">
-                <p className="text-xs font-semibold text-rose-light">
-                  {lightbox.milestoneDate} · {lightbox.index + 1}/
-                  {lightbox.images.length}
-                </p>
-                <p className="truncate text-xs text-white/80">
-                  {lightbox.milestoneTitle}
-                </p>
-              </div>
-              <button
-                type="button"
+      {/* Story Photo Lightbox — Portaled trực tiếp vào document.body để nút Đóng luôn nằm chuẩn trong khung màn hình mobile */}
+      {typeof document !== "undefined" &&
+        createPortal(
+          <AnimatePresence>
+            {lightbox && lightbox.images[lightbox.index] && (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                role="dialog"
+                aria-modal="true"
+                aria-label="Xem ảnh kỷ niệm"
                 onClick={closeLightbox}
-                aria-label="Đóng xem ảnh"
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/12 text-cream transition hover:bg-white/25"
+                className="fixed inset-0 z-[100] flex h-[100dvh] w-screen flex-col items-center justify-between bg-[#060918]/95 backdrop-blur-md"
               >
-                <X className="h-5 w-5" />
-              </button>
-            </div>
+                {/* Safe-Area Top Bar */}
+                <div
+                  style={{
+                    paddingTop: "max(1rem, env(safe-area-inset-top))",
+                  }}
+                  className="relative z-30 flex w-full shrink-0 items-center justify-between gap-3 px-4 pb-3 text-ink sm:px-6"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  <div className="min-w-0">
+                    <p className="text-xs font-semibold text-rose-deep">
+                      {lightbox.milestoneDate} · {lightbox.index + 1}/
+                      {lightbox.images.length}
+                    </p>
+                    <p className="truncate text-xs text-white/80">
+                      {lightbox.milestoneTitle}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={closeLightbox}
+                    aria-label="Đóng xem ảnh"
+                    className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-full border border-rose-deep/40 bg-blush-deep/90 px-4 py-2 text-xs font-semibold text-ink shadow-md transition hover:bg-rose-deep hover:text-cream active:scale-95"
+                  >
+                    <X className="h-4 w-4" />
+                    <span>Đóng</span>
+                  </button>
+                </div>
 
-            {lightbox.images.length > 1 && (
-              <>
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    showPrev();
+                {/* Middle Stage */}
+                <div className="relative flex w-full flex-1 items-center justify-center overflow-hidden px-3 py-2">
+                  {lightbox.images.length > 1 && (
+                    <>
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          showPrev();
+                        }}
+                        aria-label="Ảnh trước"
+                        className="absolute left-2.5 z-20 flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-[#0B1026]/80 text-ink shadow-md transition hover:bg-white/25 active:scale-95 sm:left-6"
+                      >
+                        <ChevronLeft className="h-6 w-6" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          showNext();
+                        }}
+                        aria-label="Ảnh tiếp theo"
+                        className="absolute right-2.5 z-20 flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-[#0B1026]/80 text-ink shadow-md transition hover:bg-white/25 active:scale-95 sm:right-6"
+                      >
+                        <ChevronRight className="h-6 w-6" />
+                      </button>
+                    </>
+                  )}
+
+                  <motion.div
+                    key={lightbox.images[lightbox.index].src}
+                    drag="x"
+                    dragConstraints={{ left: 0, right: 0 }}
+                    dragElastic={0.22}
+                    onDragEnd={(_, info) => {
+                      if (info.offset.x < -55) showNext();
+                      else if (info.offset.x > 55) showPrev();
+                    }}
+                    initial={{ opacity: 0, scale: 0.96 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.96 }}
+                    transition={{ duration: 0.2 }}
+                    onClick={(e) => e.stopPropagation()}
+                    className="relative z-10 flex max-h-full max-w-[92vw] cursor-grab items-center justify-center active:cursor-grabbing"
+                  >
+                    <img
+                      src={lightbox.images[lightbox.index].src}
+                      alt={lightbox.images[lightbox.index].alt}
+                      decoding="async"
+                      draggable={false}
+                      className="max-h-[68dvh] max-w-full rounded-2xl object-contain shadow-2xl"
+                    />
+                  </motion.div>
+                </div>
+
+                {/* Safe-Area Bottom Caption & Hint */}
+                <div
+                  style={{
+                    paddingBottom: "max(1rem, env(safe-area-inset-bottom))",
                   }}
-                  aria-label="Ảnh trước"
-                  className="absolute left-3 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-white/14 text-cream transition hover:bg-white/25 sm:left-6"
+                  className="relative z-30 flex w-full shrink-0 flex-col items-center gap-1.5 px-4 pt-2 text-center"
+                  onClick={(e) => e.stopPropagation()}
                 >
-                  <ChevronLeft className="h-6 w-6" />
-                </button>
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    showNext();
-                  }}
-                  aria-label="Ảnh tiếp theo"
-                  className="absolute right-3 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-white/14 text-cream transition hover:bg-white/25 sm:right-6"
-                >
-                  <ChevronRight className="h-6 w-6" />
-                </button>
-              </>
+                  {lightbox.images[lightbox.index].caption && (
+                    <p className="max-w-lg rounded-full border border-white/10 bg-white/10 px-4 py-1.5 text-center text-xs text-ink sm:text-sm">
+                      {lightbox.images[lightbox.index].caption}
+                    </p>
+                  )}
+                  <p className="text-[11px] text-white/60">
+                    {lightbox.images.length > 1
+                      ? "Vuốt trái / phải để xem tiếp · Chạm nền tối để đóng"
+                      : "Chạm nút Đóng hoặc vùng tối để quay lại"}
+                  </p>
+                </div>
+              </motion.div>
             )}
-
-            <motion.div
-              key={lightbox.images[lightbox.index].src}
-              drag="x"
-              dragConstraints={{ left: 0, right: 0 }}
-              dragElastic={0.25}
-              onDragEnd={(_, info) => {
-                if (info.offset.x < -55) showNext();
-                else if (info.offset.x > 55) showPrev();
-              }}
-              initial={{ opacity: 0, scale: 0.96 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.96 }}
-              transition={{ duration: 0.2 }}
-              onClick={(e) => e.stopPropagation()}
-              className="flex max-h-[82dvh] max-w-[94vw] cursor-grab flex-col items-center active:cursor-grabbing"
-            >
-              <img
-                src={lightbox.images[lightbox.index].src}
-                alt={lightbox.images[lightbox.index].alt}
-                decoding="async"
-                className="max-h-[70dvh] max-w-full rounded-2xl object-contain shadow-2xl"
-              />
-              {lightbox.images[lightbox.index].caption && (
-                <p className="mt-3 max-w-lg rounded-full bg-white/10 px-4 py-1.5 text-center text-xs text-cream sm:text-sm">
-                  {lightbox.images[lightbox.index].caption}
-                </p>
-              )}
-              {lightbox.images.length > 1 && (
-                <p className="mt-1.5 text-[11px] text-white/55 sm:hidden">
-                  Vuốt trái / phải để xem tiếp
-                </p>
-              )}
-            </motion.div>
-          </motion.div>
+          </AnimatePresence>,
+          document.body
         )}
-      </AnimatePresence>
     </section>
   );
 }
