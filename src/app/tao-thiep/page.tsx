@@ -12,11 +12,13 @@ import {
   Link2,
   Lock,
   MessageSquareText,
+  QrCode,
   Share2,
   Sparkles,
   Users,
   X,
 } from "lucide-react";
+import { PrintQrPanel } from "@/components/PrintQrPanel";
 import { RsvpStatsPanel } from "@/components/RsvpStatsPanel";
 import {
   getFamilySlots,
@@ -40,7 +42,10 @@ export default function InviteGeneratorPage() {
   const [pinInput, setPinInput] = useState("");
   const [verifiedPin, setVerifiedPin] = useState("");
   const [pinError, setPinError] = useState<string | null>(null);
-  const [activeTool, setActiveTool] = useState<"generator" | "stats">("generator");
+  const [activeTool, setActiveTool] = useState<"generator" | "qr" | "stats">(
+    "generator"
+  );
+  const [qrInitialUrl, setQrInitialUrl] = useState<string | null>(null);
 
   const [origin, setOrigin] = useState("https://vanson-lanhuong.vercel.app");
   const [canNativeShare, setCanNativeShare] = useState(false);
@@ -210,6 +215,16 @@ export default function InviteGeneratorPage() {
     setSingleName(`${prefix}${cleaned}`);
   };
 
+  const handleOpenQrForUrl = (rawUrl: string) => {
+    const prodUrl = rawUrl.replace(
+      /^https?:\/\/(localhost|127\.0\.0\.1|192\.168\.\d+\.\d+)(:\d+)?/i,
+      "https://vanson-lanhuong.vercel.app"
+    );
+    setQrInitialUrl(prodUrl);
+    setActiveTool("qr");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   if (!pinChecked) {
     return (
       <div className="pastel-paper flex min-h-[100dvh] items-center justify-center p-4">
@@ -282,36 +297,50 @@ export default function InviteGeneratorPage() {
           </Link>
         </div>
 
-        {/* Top Studio Tabs: Link Generator vs RSVP Stats */}
-        <div className="mb-5 flex max-w-md rounded-full border border-rose-light bg-blush/85 p-1 sm:mb-6">
+        {/* Top Studio Tabs: Link Generator vs Print QR vs RSVP Stats */}
+        <div className="mb-5 grid max-w-xl grid-cols-3 gap-1 rounded-full border border-rose-light bg-blush/85 p-1 sm:mb-6">
           <button
             type="button"
             onClick={() => setActiveTool("generator")}
-            className={`flex min-h-[42px] flex-1 items-center justify-center gap-1.5 rounded-full py-2 text-xs font-semibold transition sm:text-sm ${
+            className={`flex min-h-[42px] items-center justify-center gap-1.5 rounded-full px-2 py-2 text-[11px] font-semibold transition sm:px-3 sm:text-sm ${
               activeTool === "generator"
                 ? "bg-rose-deep text-cream shadow-xs"
                 : "text-ink-soft hover:text-ink"
             }`}
           >
-            <Link2 className="h-4 w-4" />
-            <span>Tạo Link Mời</span>
+            <Link2 className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
+            <span className="truncate">Tạo Link</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveTool("qr")}
+            className={`flex min-h-[42px] items-center justify-center gap-1.5 rounded-full px-2 py-2 text-[11px] font-semibold transition sm:px-3 sm:text-sm ${
+              activeTool === "qr"
+                ? "bg-rose-deep text-cream shadow-xs"
+                : "text-ink-soft hover:text-ink"
+            }`}
+          >
+            <QrCode className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
+            <span className="truncate">QR In Thiệp</span>
           </button>
           <button
             type="button"
             onClick={() => setActiveTool("stats")}
-            className={`flex min-h-[42px] flex-1 items-center justify-center gap-1.5 rounded-full py-2 text-xs font-semibold transition sm:text-sm ${
+            className={`flex min-h-[42px] items-center justify-center gap-1.5 rounded-full px-2 py-2 text-[11px] font-semibold transition sm:px-3 sm:text-sm ${
               activeTool === "stats"
                 ? "bg-rose-deep text-cream shadow-xs"
                 : "text-ink-soft hover:text-ink"
             }`}
           >
-            <BarChart3 className="h-4 w-4" />
-            <span>Thống Kê RSVP</span>
+            <BarChart3 className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
+            <span className="truncate">Thống Kê</span>
           </button>
         </div>
 
         {activeTool === "stats" ? (
           <RsvpStatsPanel adminPin={verifiedPin} />
+        ) : activeTool === "qr" ? (
+          <PrintQrPanel initialUrl={qrInitialUrl} />
         ) : (
           <div className="grid gap-5 lg:grid-cols-12 lg:items-start lg:gap-6">
             {/* Left Builder Panel */}
@@ -549,15 +578,25 @@ export default function InviteGeneratorPage() {
                               </span>
                             )}
                           </div>
-                          <a
-                            href={item.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex min-h-[36px] items-center gap-1 rounded-full px-2.5 text-xs font-medium text-rose-deep hover:underline"
-                          >
-                            <span>Xem thử</span>
-                            <ExternalLink className="h-3.5 w-3.5" />
-                          </a>
+                          <div className="flex items-center gap-1">
+                            <button
+                              type="button"
+                              onClick={() => handleOpenQrForUrl(item.url)}
+                              className="inline-flex min-h-[36px] items-center gap-1 rounded-full border border-rose-light/80 bg-blush/60 px-2.5 text-xs font-medium text-ink-soft transition hover:border-rose-deep hover:text-rose-deep"
+                            >
+                              <QrCode className="h-3.5 w-3.5" />
+                              <span>Tạo QR</span>
+                            </button>
+                            <a
+                              href={item.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex min-h-[36px] items-center gap-1 rounded-full px-2.5 text-xs font-medium text-rose-deep hover:underline"
+                            >
+                              <span>Xem thử</span>
+                              <ExternalLink className="h-3.5 w-3.5" />
+                            </a>
+                          </div>
                         </div>
 
                         <div className="mt-2 break-all rounded-xl bg-blush/75 px-3 py-2 font-mono text-[11px] text-ink-soft sm:text-xs">

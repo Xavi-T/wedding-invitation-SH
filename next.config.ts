@@ -4,6 +4,20 @@ const nextConfig: NextConfig = {
   images: {
     unoptimized: true,
   },
+  async redirects() {
+    return [
+      {
+        source: "/nhatrai",
+        destination: "/?side=groom",
+        permanent: false,
+      },
+      {
+        source: "/nhagai",
+        destination: "/?side=bride",
+        permanent: false,
+      },
+    ];
+  },
   async headers() {
     return [
       {
