@@ -3,7 +3,11 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Heart, Sparkles } from "lucide-react";
-import { weddingConfig, type ResolvedInvitation } from "@/config/wedding";
+import {
+  getBothDaysSummary,
+  weddingConfig,
+  type ResolvedInvitation,
+} from "@/config/wedding";
 
 interface EnvelopeIntroProps {
   invitation: ResolvedInvitation;
@@ -242,7 +246,9 @@ export function EnvelopeIntro({
               {invitation.invitedAllDays ? (
                 <div className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-rose-deep/30 bg-blush-deep/80 px-3.5 py-1 text-xs font-medium text-rose-deep">
                   <Sparkles className="h-3.5 w-3.5 shrink-0" />
-                  <span>Cả 2 ngày • 16:30 (16/01) &amp; 08:00 (17/01)</span>
+                  <span>
+                    Cả 2 ngày • {getBothDaysSummary(invitation.preferredSide)}
+                  </span>
                 </div>
               ) : slot ? (
                 <div className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-rose-deep/30 bg-blush-deep/80 px-3.5 py-1 text-xs font-medium text-rose-deep">

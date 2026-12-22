@@ -3,7 +3,11 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useSpring, useTransform } from "motion/react";
 import { CalendarHeart, ChevronDown, Heart, Sparkles } from "lucide-react";
-import { weddingConfig, type ResolvedInvitation } from "@/config/wedding";
+import {
+  getBothDaysSummary,
+  weddingConfig,
+  type ResolvedInvitation,
+} from "@/config/wedding";
 import { PastelPhotoPlaceholder } from "./BotanicalDecor";
 import { TiltFoilCard } from "./TiltFoilCard";
 
@@ -149,7 +153,8 @@ export function HeroSection({
               <span className="inline-flex items-center gap-1.5 rounded-full border border-sage-main/30 bg-sage-soft px-3.5 py-1 text-xs font-medium text-[#9CE0CD]">
                 <CalendarHeart className="h-3.5 w-3.5 shrink-0" />
                 <span>
-                  Mời chung vui cả 2 ngày: 16:30 (16/01) &amp; 08:00 (17/01)
+                  Mời chung vui cả 2 ngày:{" "}
+                  {getBothDaysSummary(invitation.preferredSide)}
                 </span>
               </span>
             ) : slot ? (

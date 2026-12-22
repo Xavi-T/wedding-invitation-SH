@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import { WeddingExperience } from "@/components/WeddingExperience";
-import { resolveInvitationContext, weddingConfig } from "@/config/wedding";
+import {
+  getBothDaysSummary,
+  resolveInvitationContext,
+  weddingConfig,
+} from "@/config/wedding";
 import { listFallbackWishes } from "@/lib/fallbackStore";
 import { getMediaManifest } from "@/lib/media";
 import { getSupabaseServerClient, type WishRecord } from "@/lib/supabase";
@@ -46,7 +50,7 @@ export async function generateMetadata({
   let description: string;
 
   if (invitation.invitedAllDays) {
-    description = `Trân trọng mời ${greetingTarget} đến chung vui cả 2 ngày cùng gia đình ${familyLabel}: Chiều 16/01 (16:30) & Sáng 17/01/2027 (08:00).`;
+    description = `Trân trọng mời ${greetingTarget} đến chung vui cả 2 ngày cùng gia đình ${familyLabel}: ${getBothDaysSummary(invitation.preferredSide)}.`;
   } else if (invitation.spotlightSlot) {
     const slot = invitation.spotlightSlot;
     description = `Trân trọng kính mời ${greetingTarget} đến dự ${slot.title} lúc ${slot.timeText} ${slot.weekday}, ${slot.dateText}${

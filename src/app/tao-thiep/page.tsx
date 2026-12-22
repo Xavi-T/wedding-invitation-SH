@@ -21,6 +21,7 @@ import {
 import { PrintQrPanel } from "@/components/PrintQrPanel";
 import { RsvpStatsPanel } from "@/components/RsvpStatsPanel";
 import {
+  getBothDaysSummary,
   getFamilySlots,
   weddingConfig,
   type FamilySide,
@@ -152,7 +153,7 @@ export default function InviteGeneratorPage() {
         guestName === "Quý Khách" ? "bạn cùng gia đình" : guestName;
 
       const timeLine = isBothDays
-        ? "Thời gian: Cả 2 ngày — Chiều Thứ Bảy 16/01/2027 (16:30) & Sáng Chủ Nhật 17/01/2027 (08:00)"
+        ? `Thời gian: Cả 2 ngày — ${getBothDaysSummary(side)}`
         : `Thời gian: ${effectiveTime} — ${weekday ? `${weekday}, ` : ""}${effectiveDate}`;
 
       const message = [
@@ -477,8 +478,7 @@ export default function InviteGeneratorPage() {
                     className="min-h-[46px] w-full rounded-2xl border border-rose-light bg-cream px-4 py-2.5 text-base text-ink outline-none focus:border-rose-main sm:text-sm"
                   >
                     <option value="both">
-                      Cả 2 ngày (Bạn thân) — Chiều 16/01 (16:30) &amp; Sáng 17/01
-                      (08:00)
+                      Cả 2 ngày (Bạn thân) — {getBothDaysSummary(side)}
                     </option>
                     {sideSlots.map((slot) => (
                       <option key={slot.id} value={slot.id}>

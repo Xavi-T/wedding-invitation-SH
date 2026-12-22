@@ -124,8 +124,8 @@ function CoupleFlipCard({
             <p className="mt-4 font-script text-2xl text-rose-deep">
               {family.roleLabel}
             </p>
-            <h3 className="font-serif text-3xl font-semibold text-ink">
-              {family.personName}
+            <h3 className="font-serif text-2xl font-semibold text-ink sm:text-[26px]">
+              {family.fullName}
             </h3>
 
             <div className="mt-3.5 w-full rounded-2xl bg-blush/65 px-4 py-2.5 text-sm">

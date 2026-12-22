@@ -25,6 +25,7 @@ export interface FamilyInfo {
   label: string;
   roleLabel: string;
   personName: string;
+  fullName: string;
   shortBio: string;
   fatherName: string;
   motherName: string;
@@ -68,8 +69,8 @@ export const weddingConfig = {
       "Sau chặng đường dài đồng hành cùng nhau, chúng mình chính thức bước sang trang mới. Sự có mặt và lời chúc phúc của gia đình, bạn bè là niềm vui lớn nhất của Sơn & Hương trong ngày trọng đại này.",
     officialDateText: "17 . 01 . 2027",
     officialDateFull: "Chủ Nhật, ngày 17 tháng 01 năm 2027",
-    officialLunarDate: "mùng 10 tháng Chạp năm Bính Ngọ",
-    officialDateIso: "2027-01-17T08:00:00+07:00",
+    officialLunarDate: "ngày 10 tháng 12 năm 2026 Âm lịch (năm Bính Ngọ)",
+    officialDateIso: "2027-01-17T11:00:00+07:00",
     calendarYear: 2027,
     calendarMonth: 1, // Tháng 1 (1-indexed)
     officialCalendarDay: 17,
@@ -86,6 +87,7 @@ export const weddingConfig = {
       label: "Nhà Trai",
       roleLabel: "Chú Rể",
       personName: "Văn Sơn",
+      fullName: "Trần Văn Sơn",
       shortBio:
         "Chàng trai bền bỉ qua từng chuyến tàu Hà Nội – Hải Phòng và trọn 52 cuối tuần tuyến buýt 202, nay chính thức đón người thương về chung một nhà.",
       fatherName: "Ông Trần Văn Hà",
@@ -93,7 +95,7 @@ export const weddingConfig = {
       mapUrl: "https://maps.app.goo.gl/in3srdputuh2xZRd7",
       defaultLocationName: "Nhà văn hóa KDC Đông Nam",
       defaultAddress: "KDC Đông Nam, Kinh Môn, Hải Dương",
-      contactName: "Chú rể Văn Sơn",
+      contactName: "Chú rể Trần Văn Sơn",
       contactPhone: "0968 390 201",
       slots: [
         {
@@ -104,7 +106,7 @@ export const weddingConfig = {
           subtitle: "Trân trọng đón tiếp quý khách dùng bữa cơm thân mật",
           weekday: "Thứ Bảy",
           dateText: "16/01/2027",
-          lunarDate: "mùng 09/12 Âm lịch",
+          lunarDate: "09/12/2026 Âm lịch",
           timeText: "16:30",
           startIso: "2027-01-16T16:30:00+07:00",
           endIso: "2027-01-16T20:30:00+07:00",
@@ -117,15 +119,15 @@ export const weddingConfig = {
         {
           id: "groom-sun-am",
           side: "groom",
-          shortLabel: "Sáng 17/01",
-          title: "Lễ Thành Hôn & Tiệc Cưới Nhà Trai",
+          shortLabel: "Trưa 17/01",
+          title: "Lễ Thành Hôn Nhà Trai",
           subtitle: "Nghi lễ Thành Hôn chính thức & tiệc chung vui cùng gia đình",
           weekday: "Chủ Nhật",
           dateText: "17/01/2027",
-          lunarDate: "mùng 10/12 Âm lịch",
-          timeText: "08:00",
-          startIso: "2027-01-17T08:00:00+07:00",
-          endIso: "2027-01-17T12:30:00+07:00",
+          lunarDate: "10/12/2026 Âm lịch",
+          timeText: "11:00",
+          startIso: "2027-01-17T11:00:00+07:00",
+          endIso: "2027-01-17T14:00:00+07:00",
           locationName: "Nhà văn hóa KDC Đông Nam",
           address: "KDC Đông Nam, Kinh Môn, Hải Dương",
           copyAddress: "Nhà văn hóa KDC Đông Nam, Kinh Môn, Hải Dương",
@@ -139,14 +141,15 @@ export const weddingConfig = {
       label: "Nhà Gái",
       roleLabel: "Cô Dâu",
       personName: "Lan Hương",
+      fullName: "Trần Thị Lan Hương",
       shortBio:
         "Cô gái ngành Y bản lĩnh, chân thành và luôn giữ nụ cười ấm áp — người đã gật đầu đồng ý trong màn cầu hôn bất ngờ dưới đáy biển Nha Trang.",
       fatherName: "Ông Trần Văn Kỳ",
-      motherName: "Bà Nguyễn Thị Hường",
+      motherName: "Bà Vũ Thị Hường",
       mapUrl: "https://maps.app.goo.gl/RnKyQwqAvXNCBTEv8",
       defaultLocationName: "Tư gia Nhà Gái",
       defaultAddress: "Nhấn chỉ đường Google Maps bên dưới",
-      contactName: "Cô dâu Lan Hương",
+      contactName: "Cô dâu Trần Thị Lan Hương",
       contactPhone: "0983 982 601",
       slots: [
         {
@@ -157,10 +160,10 @@ export const weddingConfig = {
           subtitle: "Trân trọng đón tiếp quý khách đến chung vui chiều Thứ Bảy",
           weekday: "Thứ Bảy",
           dateText: "16/01/2027",
-          lunarDate: "mùng 09/12 Âm lịch",
-          timeText: "16:30",
-          startIso: "2027-01-16T16:30:00+07:00",
-          endIso: "2027-01-16T20:30:00+07:00",
+          lunarDate: "09/12/2026 Âm lịch",
+          timeText: "17:00",
+          startIso: "2027-01-16T17:00:00+07:00",
+          endIso: "2027-01-16T21:00:00+07:00",
           locationName: "Tư gia Nhà Gái",
           address: "Nhấn chỉ đường Google Maps bên dưới",
           copyAddress: "20.754658, 106.235484",
@@ -171,13 +174,13 @@ export const weddingConfig = {
           id: "bride-sun-am",
           side: "bride",
           shortLabel: "Sáng 17/01",
-          title: "Lễ Vu Quy & Tiệc Cưới Nhà Gái",
+          title: "Lễ Vu Quy Nhà Gái",
           subtitle: "Nghi lễ Vu Quy chính thức & tiệc mừng ngày trọng đại",
           weekday: "Chủ Nhật",
           dateText: "17/01/2027",
-          lunarDate: "mùng 10/12 Âm lịch",
-          timeText: "08:00",
-          startIso: "2027-01-17T08:00:00+07:00",
+          lunarDate: "10/12/2026 Âm lịch",
+          timeText: "09:00",
+          startIso: "2027-01-17T09:00:00+07:00",
           endIso: "2027-01-17T12:30:00+07:00",
           locationName: "Tư gia Nhà Gái",
           address: "Nhấn chỉ đường Google Maps bên dưới",
@@ -380,15 +383,23 @@ export function isBothDaysSlotId(slotId?: string | null): boolean {
   return slotId === "both" || slotId === "groom-both" || slotId === "bride-both" || slotId === "both-days";
 }
 
+export function getBothDaysSummary(side: GuestSide): string {
+  if (side === "groom" || side === "bride") {
+    const slots = weddingConfig.families[side].slots;
+    return slots.map((s) => `${s.shortLabel} (${s.timeText})`).join(" & ");
+  }
+  return "Chiều 16/01 & Ngày 17/01/2027";
+}
+
 export function formatEventSlotLabel(slotId: string): string {
   if (slotId === "groom-both") {
-    return "Tham dự cả 2 ngày — Nhà Trai (Chiều 16/01 lúc 16:30 & Sáng 17/01 lúc 08:00)";
+    return `Tham dự cả 2 ngày — Nhà Trai (${getBothDaysSummary("groom")})`;
   }
   if (slotId === "bride-both") {
-    return "Tham dự cả 2 ngày — Nhà Gái (Chiều 16/01 lúc 16:30 & Sáng 17/01 lúc 08:00)";
+    return `Tham dự cả 2 ngày — Nhà Gái (${getBothDaysSummary("bride")})`;
   }
   if (slotId === "both" || slotId === "both-days") {
-    return "Tham dự cả 2 ngày (Chiều 16/01 lúc 16:30 & Sáng 17/01 lúc 08:00)";
+    return `Tham dự cả 2 ngày (${getBothDaysSummary("both")})`;
   }
   const matched = findSlotById(slotId);
   if (matched) {
@@ -519,6 +530,10 @@ export function resolveInvitationContext(
     };
   }
 
+  const mainCeremonySlot =
+    weddingConfig.families[preferredSide].slots[1] ??
+    weddingConfig.families[preferredSide].slots[0];
+
   return {
     guestName,
     preferredSide,
@@ -528,9 +543,13 @@ export function resolveInvitationContext(
     spotlightSlot,
     countdownIso: spotlightSlot
       ? spotlightSlot.startIso
+      : hasExplicitSide && mainCeremonySlot
+      ? mainCeremonySlot.startIso
       : weddingConfig.couple.officialDateIso,
     countdownLabel: spotlightSlot
       ? `Đếm ngược tới ${spotlightSlot.shortLabel} (${spotlightSlot.timeText})`
+      : hasExplicitSide && mainCeremonySlot
+      ? `Đếm ngược tới ${mainCeremonySlot.title} (${mainCeremonySlot.timeText} · 17/01/2027)`
       : "Đếm ngược tới ngày chung đôi 17/01/2027",
   };
 }

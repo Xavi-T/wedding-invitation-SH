@@ -13,6 +13,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import {
+  getBothDaysSummary,
   weddingConfig,
   type EventSlot,
   type FamilySide,
@@ -207,8 +208,8 @@ export function EventsSection({ invitation }: EventsSectionProps) {
               <strong>
                 {weddingConfig.families[invitation.preferredSide].label}
               </strong>
-              : <strong>Chiều 16/01 (16:30)</strong> &amp;{" "}
-              <strong>Sáng 17/01 (08:00)</strong>!
+              :{" "}
+              <strong>{getBothDaysSummary(invitation.preferredSide)}</strong>!
             </p>
           </motion.div>
         ) : spotlight ? (
@@ -380,18 +381,24 @@ export function EventsSection({ invitation }: EventsSectionProps) {
             </div>
 
             <div className="mt-5 space-y-2 border-t border-rose-light/60 pt-4 text-xs text-ink-soft">
-              <div className="flex items-center gap-2">
-                <span className="h-3 w-3 shrink-0 rounded-full border border-sage-main bg-sage-soft" />
-                <span>
-                  <strong>16/01 (Thứ Bảy · 09/12 ÂL)</strong>: Tiệc thân mật 16:30
-                </span>
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="h-3 w-3 shrink-0 rounded-full border border-rose-deep bg-rose-light" />
-                <span>
-                  <strong>17/01 (Chủ Nhật · 10/12 ÂL)</strong>: Ngày Cưới Chính Thức 08:00
-                </span>
-              </div>
+              {displayedSlots.map((slot, index) => (
+                <div key={slot.id} className="flex items-center gap-2">
+                  <span
+                    className={`h-3 w-3 shrink-0 rounded-full border ${
+                      index === 0
+                        ? "border-sage-main bg-sage-soft"
+                        : "border-rose-deep bg-rose-light"
+                    }`}
+                  />
+                  <span>
+                    <strong>
+                      {slot.dateText.slice(0, 5)} ({slot.weekday}
+                      {slot.lunarDate ? ` · ${slot.lunarDate}` : ""})
+                    </strong>
+                    : {slot.title} · <strong>{slot.timeText}</strong>
+                  </span>
+                </div>
+              ))}
             </div>
           </motion.div>
         </div>
