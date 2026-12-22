@@ -164,8 +164,8 @@ export function PrintQrPanel({ initialUrl }: PrintQrPanelProps) {
   }, [qrMode, normalizedBaseUrl, isManualOverride, manualUrl, autoBuiltDynamicUrl]);
 
   const activeTitle = useMemo(() => {
-    if (qrMode === "nhatrai") return "Thiệp Giấy Nhà Trai (/nhatrai)";
-    if (qrMode === "nhagai") return "Thiệp Giấy Nhà Gái (/nhagai)";
+    if (qrMode === "nhatrai") return "Nhà Trai · Chiều 16/01 (16:30)";
+    if (qrMode === "nhagai") return "Nhà Gái · Chiều 16/01 (17:00)";
     return "Mã QR Tùy Chỉnh (Dynamic)";
   }, [qrMode]);
 
@@ -313,10 +313,10 @@ export function PrintQrPanel({ initialUrl }: PrintQrPanelProps) {
                     qrMode === "nhatrai" ? "text-rose-deep" : "text-ink"
                   }`}
                 >
-                  Nhà Trai
+                  Nhà Trai (/nhatrai)
                 </span>
-                <span className="mt-0.5 font-mono text-[11px] text-ink-soft">
-                  /nhatrai
+                <span className="mt-0.5 text-[11px] text-ink-soft">
+                  Tiệc chiều T7 · 16/01 (16:30)
                 </span>
               </button>
 
@@ -334,10 +334,10 @@ export function PrintQrPanel({ initialUrl }: PrintQrPanelProps) {
                     qrMode === "nhagai" ? "text-rose-deep" : "text-ink"
                   }`}
                 >
-                  Nhà Gái
+                  Nhà Gái (/nhagai)
                 </span>
-                <span className="mt-0.5 font-mono text-[11px] text-ink-soft">
-                  /nhagai
+                <span className="mt-0.5 text-[11px] text-ink-soft">
+                  Tiệc chiều T7 · 16/01 (17:00)
                 </span>
               </button>
 

@@ -8,12 +8,12 @@ const nextConfig: NextConfig = {
     return [
       {
         source: "/nhatrai",
-        destination: "/?side=groom",
+        destination: "/?side=groom&slot=groom-sat-pm",
         permanent: false,
       },
       {
         source: "/nhagai",
-        destination: "/?side=bride",
+        destination: "/?side=bride&slot=bride-sat-pm",
         permanent: false,
       },
     ];

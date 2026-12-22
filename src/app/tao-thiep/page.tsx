@@ -478,7 +478,7 @@ export default function InviteGeneratorPage() {
                     className="min-h-[46px] w-full rounded-2xl border border-rose-light bg-cream px-4 py-2.5 text-base text-ink outline-none focus:border-rose-main sm:text-sm"
                   >
                     <option value="both">
-                      Cả 2 ngày (Bạn thân) — {getBothDaysSummary(side)}
+                      Cả 2 ngày (Bạn bè / Gần nhà) — {getBothDaysSummary(side)}
                     </option>
                     {sideSlots.map((slot) => (
                       <option key={slot.id} value={slot.id}>
