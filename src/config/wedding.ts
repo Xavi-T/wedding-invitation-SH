@@ -103,7 +103,8 @@ export const weddingConfig = {
           side: "groom",
           shortLabel: "Chiều 16/01",
           title: "Tiệc Thân Mật Nhà Trai",
-          subtitle: "Trân trọng đón tiếp quý khách dùng bữa cơm thân mật",
+          subtitle:
+            "Trân trọng kính mời quý khách đến dự bữa tiệc chung vui thân mật cùng gia đình Nhà Trai",
           weekday: "Thứ Bảy",
           dateText: "16/01/2027",
           lunarDate: "09/12/2026 Âm lịch",
@@ -157,7 +158,8 @@ export const weddingConfig = {
           side: "bride",
           shortLabel: "Chiều 16/01",
           title: "Tiệc Thân Mật Nhà Gái",
-          subtitle: "Trân trọng đón tiếp quý khách đến chung vui chiều Thứ Bảy",
+          subtitle:
+            "Trân trọng kính mời quý khách đến dự bữa tiệc chung vui thân mật cùng gia đình Nhà Gái",
           weekday: "Thứ Bảy",
           dateText: "16/01/2027",
           lunarDate: "09/12/2026 Âm lịch",
@@ -547,9 +549,9 @@ export function resolveInvitationContext(
       ? mainCeremonySlot.startIso
       : weddingConfig.couple.officialDateIso,
     countdownLabel: spotlightSlot
-      ? `Đếm ngược tới ${spotlightSlot.shortLabel} (${spotlightSlot.timeText})`
+      ? `Đếm ngược tới ${spotlightSlot.title} • ${spotlightSlot.timeText} (${spotlightSlot.dateText})`
       : hasExplicitSide && mainCeremonySlot
-      ? `Đếm ngược tới ${mainCeremonySlot.title} (${mainCeremonySlot.timeText} · 17/01/2027)`
+      ? `Đếm ngược tới ${mainCeremonySlot.title} • ${mainCeremonySlot.timeText} (17/01/2027)`
       : "Đếm ngược tới ngày chung đôi 17/01/2027",
   };
 }

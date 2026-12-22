@@ -153,7 +153,7 @@ export function HeroSection({
               <span className="inline-flex items-center gap-1.5 rounded-full border border-sage-main/30 bg-sage-soft px-3.5 py-1 text-xs font-medium text-[#9CE0CD]">
                 <CalendarHeart className="h-3.5 w-3.5 shrink-0" />
                 <span>
-                  Mời chung vui cả 2 ngày:{" "}
+                  Trân trọng đón tiếp:{" "}
                   {getBothDaysSummary(invitation.preferredSide)}
                 </span>
               </span>
@@ -161,8 +161,8 @@ export function HeroSection({
               <span className="inline-flex items-center gap-1.5 rounded-full border border-sage-main/30 bg-sage-soft px-3.5 py-1 text-xs font-medium text-[#9CE0CD]">
                 <CalendarHeart className="h-3.5 w-3.5 shrink-0" />
                 <span>
-                  Lịch mời của bạn: {slot.timeText} • {slot.weekday},{" "}
-                  {slot.dateText}
+                  {slot.title} • {slot.timeText} ({slot.weekday},{" "}
+                  {slot.dateText})
                 </span>
               </span>
             ) : null}

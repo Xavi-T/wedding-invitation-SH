@@ -70,8 +70,8 @@ function EventSlotCard({
           <Sparkles className="h-3.5 w-3.5" />
           <span>
             {guestName
-              ? `Khung giờ mời dành cho ${guestName}`
-              : "Khung giờ mời của bạn"}
+              ? `Trân trọng đón tiếp ${guestName}`
+              : "Trân trọng kính mời"}
           </span>
         </div>
       )}
@@ -183,10 +183,10 @@ export function EventsSection({ invitation }: EventsSectionProps) {
         <SectionHeading
           script="Wedding Schedule"
           title="Thời Gian & Địa Điểm"
-          subtitle="Ngày cưới chính thức 17/01/2027 — Lịch đón tiếp được sắp xếp riêng chu đáo tại Nhà Trai & Nhà Gái."
+          subtitle="Hai gia đình trân trọng đón tiếp quý khách đến chung vui trong không khí ấm áp của tiệc thân mật và lễ cưới."
         />
 
-        {/* Personalized Spotlight Card (single slot) OR Close-Friend Both-Days Banner */}
+        {/* Warm Both-Days Banner (only when invited to both days) */}
         {invitation.invitedAllDays ? (
           <motion.div
             initial={{ opacity: 0, y: 16 }}
@@ -197,34 +197,20 @@ export function EventsSection({ invitation }: EventsSectionProps) {
           >
             <div className="inline-flex items-center gap-1.5 rounded-full bg-rose-deep px-3.5 py-1 text-[11px] font-medium text-cream">
               <Sparkles className="h-3.5 w-3.5" />
-              <span>Thiệp Mời Đặc Biệt — Cả 2 Ngày</span>
+              <span>Trân Trọng Kính Mời Chung Vui Cả 2 Ngày</span>
             </div>
             <p className="mt-2.5 text-sm leading-relaxed text-ink">
-              Trân trọng mời{" "}
+              Rất mong được đón{" "}
               <strong className="text-rose-deep">
-                {invitation.guestName || "bạn thân"}
+                {invitation.guestName || "bạn"}
               </strong>{" "}
-              chung vui trọn vẹn cả 2 buổi cùng gia đình{" "}
+              đến chung vui trọn vẹn cùng gia đình{" "}
               <strong>
                 {weddingConfig.families[invitation.preferredSide].label}
               </strong>
               :{" "}
               <strong>{getBothDaysSummary(invitation.preferredSide)}</strong>!
             </p>
-          </motion.div>
-        ) : spotlight ? (
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.4 }}
-            transition={{ duration: 0.7 }}
-            className="mx-auto mb-10 max-w-2xl"
-          >
-            <EventSlotCard
-              slot={spotlight}
-              highlighted
-              guestName={invitation.guestName}
-            />
           </motion.div>
         ) : null}
 
