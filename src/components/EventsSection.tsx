@@ -264,7 +264,10 @@ export function EventsSection({ invitation }: EventsSectionProps) {
                   <EventSlotCard
                     key={slot.id}
                     slot={slot}
-                    highlighted={invitation.highlightedSlotIds.includes(slot.id)}
+                    highlighted={
+                      !invitation.invitedAllDays &&
+                      invitation.highlightedSlotIds.includes(slot.id)
+                    }
                     guestName={invitation.guestName}
                   />
                 ))}

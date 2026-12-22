@@ -2,12 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useSpring, useTransform } from "motion/react";
-import { CalendarHeart, ChevronDown, Heart, Sparkles } from "lucide-react";
-import {
-  getBothDaysSummary,
-  weddingConfig,
-  type ResolvedInvitation,
-} from "@/config/wedding";
+import { ChevronDown, Heart, Sparkles } from "lucide-react";
+import { weddingConfig, type ResolvedInvitation } from "@/config/wedding";
 import { PastelPhotoPlaceholder } from "./BotanicalDecor";
 import { TiltFoilCard } from "./TiltFoilCard";
 
@@ -64,7 +60,6 @@ export function HeroSection({
   }, [invitation.countdownIso]);
 
   const coverSrc = heroCover || fallbackPhoto;
-  const slot = invitation.spotlightSlot;
 
   const countdownUnits = [
     {
@@ -139,7 +134,7 @@ export function HeroSection({
             <span>{weddingConfig.couple.brideName}</span>
           </motion.h1>
 
-          {/* Date & Invited Slot Pill */}
+          {/* Clean Wedding Dates */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
@@ -147,25 +142,8 @@ export function HeroSection({
             className="mt-4 flex flex-wrap items-center justify-center gap-2 text-sm text-ink-soft"
           >
             <span className="font-serif text-lg tracking-[0.22em] text-ink">
-              {weddingConfig.couple.officialDateText}
+              16 – 17 . 01 . 2027
             </span>
-            {invitation.invitedAllDays ? (
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-sage-main/30 bg-sage-soft px-3.5 py-1 text-xs font-medium text-[#9CE0CD]">
-                <CalendarHeart className="h-3.5 w-3.5 shrink-0" />
-                <span>
-                  Trân trọng đón tiếp:{" "}
-                  {getBothDaysSummary(invitation.preferredSide)}
-                </span>
-              </span>
-            ) : slot ? (
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-sage-main/30 bg-sage-soft px-3.5 py-1 text-xs font-medium text-[#9CE0CD]">
-                <CalendarHeart className="h-3.5 w-3.5 shrink-0" />
-                <span>
-                  {slot.title} • {slot.timeText} ({slot.weekday},{" "}
-                  {slot.dateText})
-                </span>
-              </span>
-            ) : null}
           </motion.div>
         </motion.div>
 

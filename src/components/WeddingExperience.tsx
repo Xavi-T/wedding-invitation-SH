@@ -56,7 +56,7 @@ export function WeddingExperience({
         {/* Scroll-Driven Glowing Silk Ribbons */}
         <GlowingRibbonOverlay />
 
-        {/* Main Invitation Flow with 3D Scroll Depth Perspective */}
+        {/* Main Invitation Flow — Priority-First Order */}
         <main className="relative z-10 pb-24">
           <HeroSection
             invitation={invitation}
@@ -65,18 +65,14 @@ export function WeddingExperience({
           />
 
           <ScrollDepth3D>
+            <EventsSection invitation={invitation} />
+          </ScrollDepth3D>
+
+          <ScrollDepth3D>
             <CoupleSection
               groomPhoto={media.groomPhoto}
               bridePhoto={media.bridePhoto}
             />
-          </ScrollDepth3D>
-
-          <ScrollDepth3D>
-            <LoveStoryTimeline storyImageMap={media.storyImageMap} />
-          </ScrollDepth3D>
-
-          <ScrollDepth3D>
-            <EventsSection invitation={invitation} />
           </ScrollDepth3D>
 
           <ScrollDepth3D>
@@ -92,6 +88,10 @@ export function WeddingExperience({
               invitation={invitation}
               initialWishes={initialWishes}
             />
+          </ScrollDepth3D>
+
+          <ScrollDepth3D>
+            <LoveStoryTimeline storyImageMap={media.storyImageMap} />
           </ScrollDepth3D>
 
           {/* Digital Gift Box Banner Section */}
