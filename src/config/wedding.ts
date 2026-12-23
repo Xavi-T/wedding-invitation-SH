@@ -66,7 +66,7 @@ export const weddingConfig = {
     monogram: "VS & LH",
     tagline: "Save The Date",
     invitationOpening:
-      "Sau chặng đường dài đồng hành cùng nhau, chúng mình chính thức bước sang trang mới. Sự có mặt và lời chúc phúc của gia đình, bạn bè là niềm vui lớn nhất của Sơn & Hương trong ngày trọng đại này.",
+      "Cảm ơn gia đình hai bên và bạn bè đã đồng hành cùng tụi mình suốt thời gian qua. Rất mong được đón mọi người đến chung vui trong ngày cưới của Sơn & Hương.",
     officialDateText: "17 . 01 . 2027",
     officialDateFull: "Chủ Nhật, ngày 17 tháng 01 năm 2027",
     officialLunarDate: "ngày 10 tháng 12 năm 2026 Âm lịch (năm Bính Ngọ)",
@@ -89,7 +89,7 @@ export const weddingConfig = {
       personName: "Văn Sơn",
       fullName: "Trần Văn Sơn",
       shortBio:
-        "Chàng trai bền bỉ qua từng chuyến tàu Hà Nội – Hải Phòng và trọn 52 cuối tuần tuyến buýt 202, nay chính thức đón người thương về chung một nhà.",
+        "Hết 4 năm ngược xuôi tàu xe Hà Nội – Hải Phòng – Hải Dương, cuối cùng cũng đến ngày đón được Hương về chung một nhà.",
       fatherName: "Ông Trần Văn Hà",
       motherName: "Bà Trương Thị Tuyên",
       mapUrl: "https://maps.app.goo.gl/in3srdputuh2xZRd7",
@@ -104,7 +104,7 @@ export const weddingConfig = {
           shortLabel: "Chiều 16/01",
           title: "Tiệc Thân Mật Nhà Trai",
           subtitle:
-            "Trân trọng kính mời quý khách đến dự bữa tiệc chung vui thân mật cùng gia đình Nhà Trai",
+            "Trân trọng mời quý khách đến dự bữa cơm thân mật cùng gia đình Nhà Trai",
           weekday: "Thứ Bảy",
           dateText: "16/01/2027",
           lunarDate: "09/12/2026 Âm lịch",
@@ -122,7 +122,7 @@ export const weddingConfig = {
           side: "groom",
           shortLabel: "Trưa 17/01",
           title: "Lễ Thành Hôn Nhà Trai",
-          subtitle: "Nghi lễ Thành Hôn chính thức & tiệc chung vui cùng gia đình",
+          subtitle: "Lễ Thành Hôn và tiệc cưới chính thức tại gia đình Nhà Trai",
           weekday: "Chủ Nhật",
           dateText: "17/01/2027",
           lunarDate: "10/12/2026 Âm lịch",
@@ -144,7 +144,7 @@ export const weddingConfig = {
       personName: "Lan Hương",
       fullName: "Trần Thị Lan Hương",
       shortBio:
-        "Cô gái ngành Y bản lĩnh, chân thành và luôn giữ nụ cười ấm áp — người đã gật đầu đồng ý trong màn cầu hôn bất ngờ dưới đáy biển Nha Trang.",
+        'Cô bác sĩ trẻ từng tuyên bố "không sản xuất chương trình kết bạn bốn phương", nhưng cuối cùng vẫn gật đầu đồng ý trong chuyến đi Nha Trang.',
       fatherName: "Ông Trần Văn Kỳ",
       motherName: "Bà Vũ Thị Hường",
       mapUrl: "https://maps.app.goo.gl/RnKyQwqAvXNCBTEv8",
@@ -159,7 +159,7 @@ export const weddingConfig = {
           shortLabel: "Chiều 16/01",
           title: "Tiệc Thân Mật Nhà Gái",
           subtitle:
-            "Trân trọng kính mời quý khách đến dự bữa tiệc chung vui thân mật cùng gia đình Nhà Gái",
+            "Trân trọng mời quý khách đến dự bữa cơm thân mật cùng gia đình Nhà Gái",
           weekday: "Thứ Bảy",
           dateText: "16/01/2027",
           lunarDate: "09/12/2026 Âm lịch",
@@ -177,7 +177,7 @@ export const weddingConfig = {
           side: "bride",
           shortLabel: "Sáng 17/01",
           title: "Lễ Vu Quy Nhà Gái",
-          subtitle: "Nghi lễ Vu Quy chính thức & tiệc mừng ngày trọng đại",
+          subtitle: "Lễ Vu Quy và tiệc cưới chính thức tại gia đình Nhà Gái",
           weekday: "Chủ Nhật",
           dateText: "17/01/2027",
           lunarDate: "10/12/2026 Âm lịch",
@@ -351,11 +351,11 @@ export const weddingConfig = {
    * Gợi ý lời chúc nhanh 1 chạm cho khách mời
    */
   wishPresets: [
-    "Chúc Văn Sơn & Lan Hương trăm năm hạnh phúc, mãi giữ trọn nụ cười như ngày hôm nay!",
-    "Chúc hai bạn sớm có tin vui, gia đình luôn ngập tràn tiếng cười và yêu thương!",
-    "Happy Wedding! Chúc cặp đôi đẹp nhất mùa xuân 2027 mãi bền chặt và viên mãn nhé!",
-    "Thật hạnh phúc khi được chứng kiến ngày trọng đại của hai bạn. Chúc đôi uyên ương vạn sự như ý!",
-    "Chúc Văn Sơn & Lan Hương tay nắm tay đi qua mọi mùa yêu thương thật bình an!",
+    "Chúc Sơn & Hương trăm năm hạnh phúc, sống với nhau thật vui và bình an nhé!",
+    "Chúc mừng hai bạn chính thức về chung một nhà. Sớm có tin vui nhé!",
+    "Hết cảnh yêu xa rồi, chúc hai vợ chồng lúc nào cũng hòa thuận và nhiều tiếng cười!",
+    "Chúc hai bạn có một ngày cưới thật trọn vẹn và chặng đường sắp tới nhiều sức khỏe, may mắn!",
+    "Happy Wedding Sơn & Hương! Chúc hai bạn luôn yêu thương và đồng hành cùng nhau thật bền lâu nhé.",
   ],
 } as const;
 

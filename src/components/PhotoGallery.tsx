@@ -88,8 +88,8 @@ export function PhotoGallery({ photos }: PhotoGalleryProps) {
           title="Album Ảnh Cưới"
           subtitle={
             hasPhotos
-              ? `Lưu giữ ${photos.length} khoảnh khắc ngọt ngào của Văn Sơn & Lan Hương — vuốt 3D hoặc chạm vào từng ảnh để xem trọn vẹn.`
-              : "Khoảnh khắc hạnh phúc của Văn Sơn & Lan Hương sẽ sớm được cập nhật tại đây."
+              ? `Một vài tấm ảnh cưới tụi mình chụp kỷ niệm (${photos.length} ảnh) — vuốt ngang hoặc chạm vào từng ảnh để xem rõ hơn.`
+              : "Ảnh cưới của Văn Sơn & Lan Hương sẽ sớm được cập nhật tại đây."
           }
         />
 

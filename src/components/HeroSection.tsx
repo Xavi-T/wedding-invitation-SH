@@ -181,7 +181,7 @@ export function HeroSection({
               {/* Bottom Glass Ribbon inside Arch */}
               <div className="absolute inset-x-4 bottom-4 rounded-2xl border border-[#F0C2A8]/35 bg-[#0B112B]/85 px-4 py-2.5 backdrop-blur-md">
                 <p className="font-script text-xl text-rose-deep">
-                  Forever begins today
+                  We&apos;re getting married
                 </p>
                 <p className="text-[11px] tracking-[0.18em] text-ink-soft uppercase">
                   {weddingConfig.couple.officialDateFull}
@@ -242,13 +242,13 @@ export function HeroSection({
             href="#guestbook"
             className="inline-flex items-center gap-2 rounded-full border border-rose-main/40 bg-cream/90 px-6 py-3 text-sm font-medium text-rose-deep transition hover:bg-blush"
           >
-            <span>Gửi Lời Chúc Mừng</span>
+            <span>Gửi Lời Chúc</span>
           </a>
         </motion.div>
 
         {/* Animated Scroll Hint */}
         <motion.a
-          href="#couple"
+          href="#events"
           aria-label="Cuộn xuống xem thêm"
           animate={{ y: [0, 7, 0] }}
           transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}

@@ -134,9 +134,9 @@ export function RsvpSection({ invitation }: RsvpSectionProps) {
     <section id="rsvp" className="relative px-4 py-16 sm:py-24">
       <div className="mx-auto max-w-2xl">
         <SectionHeading
-          script="RSVP"
+          script="Join Us"
           title="Xác Nhận Tham Dự"
-          subtitle="Sự hiện diện của bạn là niềm vinh hạnh lớn của hai gia đình. Hãy xác nhận giúp chúng mình đón tiếp thật chu đáo nhé!"
+          subtitle="Cho tụi mình biết bạn có sắp xếp đến chung vui được không để hai gia đình chuẩn bị đón tiếp chu đáo nhé."
         />
 
         <motion.div
@@ -163,8 +163,8 @@ export function RsvpSection({ invitation }: RsvpSectionProps) {
                 </h3>
                 <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-ink-soft">
                   {attendance === "declined"
-                    ? "Văn Sơn & Lan Hương đã nhận được phản hồi của bạn. Rất tiếc vì chưa thể gặp bạn trong ngày vui, hẹn dịp gần nhất chúng mình hội ngộ nhé!"
-                    : "Văn Sơn & Lan Hương đã nhận được xác nhận tham dự của bạn qua thông báo. Rất mong được đón tiếp và chung vui cùng bạn!"}
+                    ? "Cảm ơn bạn đã báo trước cho Sơn & Hương nhé. Tiếc quá dịp này chưa gặp được, hẹn hôm khác tụi mình tụ tập sau nha!"
+                    : "Sơn & Hương đã nhận được phản hồi của bạn rồi. Hẹn gặp bạn trong ngày vui của hai đứa nhé!"}
                 </p>
 
                 <div className="mt-6 flex flex-wrap justify-center gap-3">
@@ -173,7 +173,7 @@ export function RsvpSection({ invitation }: RsvpSectionProps) {
                     className="btn-shimmer inline-flex items-center gap-2 rounded-full bg-rose-deep px-6 py-2.5 text-sm font-medium text-cream"
                   >
                     <Heart className="h-4 w-4 fill-cream/80" />
-                    <span>Gửi thêm lời chúc phúc</span>
+                    <span>Viết thêm lời chúc</span>
                   </a>
                   <button
                     type="button"

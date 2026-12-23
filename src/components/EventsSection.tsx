@@ -183,7 +183,7 @@ export function EventsSection({ invitation }: EventsSectionProps) {
         <SectionHeading
           script="Wedding Schedule"
           title="Thời Gian & Địa Điểm"
-          subtitle="Hai gia đình trân trọng đón tiếp quý khách đến chung vui trong không khí ấm áp của tiệc thân mật và lễ cưới."
+          subtitle="Lịch đón tiếp và địa điểm tổ chức tại hai gia đình — bấm vào chỉ đường để mở Google Maps nhanh."
         />
 
         {/* Warm Both-Days Banner (only when invited to both days) */}
@@ -197,14 +197,14 @@ export function EventsSection({ invitation }: EventsSectionProps) {
           >
             <div className="inline-flex items-center gap-1.5 rounded-full bg-rose-deep px-3.5 py-1 text-[11px] font-medium text-cream">
               <Sparkles className="h-3.5 w-3.5" />
-              <span>Trân Trọng Kính Mời Chung Vui Cả 2 Ngày</span>
+              <span>Hẹn Gặp Chung Vui Cả 2 Ngày</span>
             </div>
             <p className="mt-2.5 text-sm leading-relaxed text-ink">
-              Rất mong được đón{" "}
+              Hẹn gặp{" "}
               <strong className="text-rose-deep">
                 {invitation.guestName || "bạn"}
               </strong>{" "}
-              đến chung vui trọn vẹn cùng gia đình{" "}
+              đến chung vui cả 2 buổi cùng gia đình{" "}
               <strong>
                 {weddingConfig.families[invitation.preferredSide].label}
               </strong>

@@ -189,7 +189,7 @@ export function GuestbookSection({
         <SectionHeading
           script="Guestbook & Wishes"
           title="Sổ Lưu Bút Lời Chúc"
-          subtitle="Gửi gắm lời chúc ngọt ngào để Văn Sơn & Lan Hương cùng mọi người lưu giữ mãi kỷ niệm đẹp này."
+          subtitle="Để lại vài dòng chúc mừng hoặc nhắn nhủ cho Sơn & Hương — tụi mình sẽ đọc hết từng lời chúc của mọi người."
         />
 
         <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
@@ -281,7 +281,7 @@ export function GuestbookSection({
                   maxLength={500}
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
-                  placeholder="Viết đôi lời yêu thương gửi tới Văn Sơn & Lan Hương..."
+                  placeholder="Viết vài dòng chúc mừng Sơn & Hương..."
                   className="w-full resize-none rounded-2xl border border-rose-light bg-cream px-4 py-3 text-base text-ink outline-none transition placeholder:text-ink-muted focus:border-rose-main focus:ring-2 focus:ring-rose-light/60 sm:text-sm"
                 />
               </div>

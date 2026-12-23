@@ -86,8 +86,7 @@ export function GiftModal({
                 Hộp Mừng Cưới
               </h3>
               <p className="mt-1 text-xs leading-relaxed text-ink-soft">
-                Mọi lời chúc phúc và tình cảm của quý vị luôn là món quà trân quý
-                nhất với Văn Sơn &amp; Lan Hương.
+                Cảm ơn tình cảm và lời chúc của bạn dành cho Sơn &amp; Hương nhé.
               </p>
             </div>
 

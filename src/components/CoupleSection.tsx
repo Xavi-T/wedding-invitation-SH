@@ -15,37 +15,37 @@ const FUN_FACTS: Record<"groom" | "bride", { label: string; value: string }[]> =
   groom: [
     {
       label: "Kỷ lục yêu xa",
-      value: "Đủ 52 cuối tuần đi tuyến buýt 202 về Hải Dương suốt năm 2025",
+      value: "Đủ 52 cuối tuần đi xe buýt 202 về Hải Dương suốt năm 2025",
     },
     {
-      label: "Chiến tích đáng nhớ",
-      value: "Sáng mùa đông trời tối om đạp xe ra ga Hà Nội bắt tàu đi dỗ",
+      label: "Lần đi dỗ đáng nhớ",
+      value: "Dậy từ lúc trời còn tối om, đạp xe ra ga Hà Nội bắt tàu về Hải Phòng",
     },
     {
-      label: "Điểm bắt đầu duyên",
+      label: "Bắt đầu từ đâu",
       value: "Tiệm bánh mì nhà Xuân — chiều 29 Tết 2023",
     },
     {
       label: "Màn chốt đơn",
-      value: "Cầu hôn bất ngờ dưới đáy biển Nha Trang (09/2026)",
+      value: "Đi lặn biển ở Nha Trang xong tranh thủ cầu hôn luôn dưới nước (09/2026)",
     },
   ],
   bride: [
     {
-      label: "Câu nói bất hủ",
+      label: "Câu nói mở màn",
       value: '"Nhưng t không sản xuất chương trình kết bạn bốn phương nhé"',
     },
     {
-      label: "Xuất thân",
-      value: "Cô gái ngành Y bản lĩnh, trưởng thành từ Y Hải Phòng",
+      label: "Học tập & công việc",
+      value: "Tốt nghiệp Đại học Y Dược Hải Phòng, cô bác sĩ trẻ hay trực quên ăn",
     },
     {
       label: "Món quà đầu tiên",
-      value: "Chiếc vòng đôi trao tay sau buổi xem phim tại AEON Lê Chân",
+      value: "Chiếc vòng đôi nhận được sau buổi xem phim ở AEON Lê Chân",
     },
     {
-      label: "Cột mốc mới",
-      value: "Chính thức hết yêu xa, về chung một nhà ngày 17/01/2027",
+      label: "Từ 17/01/2027",
+      value: "Chính thức hết cảnh cuối tuần mới được gặp nhau",
     },
   ],
 };
@@ -143,7 +143,7 @@ function CoupleFlipCard({
 
           <span className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-rose-main/30 bg-cream/90 px-3.5 py-1.5 text-[11px] font-medium text-rose-deep shadow-2xs transition group-hover:bg-blush">
             <RotateCw className="h-3 w-3" />
-            <span>Chạm để lật 3D xem fun facts</span>
+            <span>Chạm để xem thêm vài điều vui</span>
           </span>
         </article>
 
@@ -159,7 +159,7 @@ function CoupleFlipCard({
             <div className="flex items-center justify-between gap-2">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-rose-deep px-3 py-1 text-[11px] font-medium text-cream">
                 <Sparkles className="h-3 w-3" />
-                <span>Góc nhỏ về {family.personName}</span>
+                <span>Vài nét về {family.personName}</span>
               </span>
               <span className="font-script text-xl text-rose-deep">
                 {family.roleLabel}

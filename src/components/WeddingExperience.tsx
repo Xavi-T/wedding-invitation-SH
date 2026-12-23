@@ -113,9 +113,8 @@ export function WeddingExperience({
                 Hộp Mừng Cưới
               </h2>
               <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-ink-soft">
-                Nếu bạn ở xa hoặc chưa tiện sắp xếp thời gian đến chung vui, bạn
-                có thể gửi gắm tình cảm đến Văn Sơn &amp; Lan Hương qua hộp mừng
-                cưới trực tuyến nhé.
+                Nếu bạn ở xa hoặc bận công việc chưa sắp xếp về chung vui được,
+                tụi mình để sẵn thông tin mừng cưới ở đây cho tiện nhé.
               </p>
               <button
                 type="button"
@@ -139,7 +138,7 @@ export function WeddingExperience({
                 {weddingConfig.couple.officialDateText}
               </p>
               <p className="mt-4 inline-flex items-center gap-1.5 text-xs text-ink-soft">
-                <span>Chân thành cảm ơn sự hiện diện và lời chúc phúc của quý vị</span>
+                <span>Cảm ơn mọi người đã dành thời gian xem thiệp và chung vui cùng Sơn &amp; Hương</span>
                 <Heart className="h-3.5 w-3.5 fill-rose-main text-rose-deep" />
               </p>
             </div>

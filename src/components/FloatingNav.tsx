@@ -22,7 +22,7 @@ export function FloatingNav({ onOpenGift }: FloatingNavProps) {
         <a
           href="#events"
           aria-label="Lịch trình"
-          className="flex min-h-[40px] items-center gap-1.5 rounded-full px-2.5 py-2 text-xs font-medium text-ink-soft transition hover:bg-blush hover:text-rose-deep sm:px-3"
+          className="flex min-h-[40px] items-center gap-1.5 rounded-full px-2.5 py-2 text-[11px] font-medium text-ink-soft transition hover:bg-blush hover:text-rose-deep sm:px-3 sm:text-xs"
         >
           <CalendarHeart className="h-4 w-4 shrink-0" />
           <span className="hidden sm:inline">Lịch trình</span>
@@ -30,21 +30,22 @@ export function FloatingNav({ onOpenGift }: FloatingNavProps) {
         <a
           href="#gallery"
           aria-label="Album ảnh"
-          className="flex min-h-[40px] items-center gap-1.5 rounded-full px-2.5 py-2 text-xs font-medium text-ink-soft transition hover:bg-blush hover:text-rose-deep sm:px-3"
+          className="flex min-h-[40px] items-center gap-1.5 rounded-full px-2.5 py-2 text-[11px] font-medium text-ink-soft transition hover:bg-blush hover:text-rose-deep sm:px-3 sm:text-xs"
         >
           <Images className="h-4 w-4 shrink-0" />
           <span className="hidden sm:inline">Album</span>
         </a>
         <a
           href="#rsvp"
-          className="flex min-h-[40px] items-center gap-1 rounded-full px-2.5 py-2 text-xs font-medium text-ink-soft transition hover:bg-blush hover:text-rose-deep sm:gap-1.5 sm:px-3"
+          aria-label="Xác nhận tham dự"
+          className="btn-shimmer flex min-h-[40px] items-center gap-1 rounded-full bg-rose-deep px-3 py-2 text-[11px] font-semibold text-cream shadow-xs transition hover:bg-[#f7d0ba] sm:gap-1.5 sm:px-3.5 sm:text-xs"
         >
           <HeartHandshake className="h-4 w-4 shrink-0" />
-          <span>RSVP</span>
+          <span>Tham dự</span>
         </a>
         <a
           href="#guestbook"
-          className="flex min-h-[40px] items-center gap-1 rounded-full px-2.5 py-2 text-xs font-medium text-ink-soft transition hover:bg-blush hover:text-rose-deep sm:gap-1.5 sm:px-3"
+          className="flex min-h-[40px] items-center gap-1 rounded-full px-2 py-2 text-[11px] font-medium text-ink-soft transition hover:bg-blush hover:text-rose-deep sm:gap-1.5 sm:px-3 sm:text-xs"
         >
           <MessageCircleHeart className="h-4 w-4 shrink-0" />
           <span>Lời chúc</span>
@@ -52,7 +53,7 @@ export function FloatingNav({ onOpenGift }: FloatingNavProps) {
         <button
           type="button"
           onClick={onOpenGift}
-          className="btn-shimmer flex min-h-[40px] items-center gap-1 rounded-full bg-rose-deep px-3 py-2 text-xs font-semibold text-cream shadow-xs transition hover:bg-[#f7d0ba] sm:gap-1.5 sm:px-3.5"
+          className="flex min-h-[40px] items-center gap-1 rounded-full px-2 py-2 text-[11px] font-medium text-ink-soft transition hover:bg-blush hover:text-rose-deep sm:gap-1.5 sm:px-3 sm:text-xs"
         >
           <Gift className="h-4 w-4 shrink-0" />
           <span>Mừng cưới</span>
