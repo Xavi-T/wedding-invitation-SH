@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion } from "motion/react";
-import { Heart, RotateCw, Sparkles } from "lucide-react";
+import { Heart, RotateCw } from "lucide-react";
 import { weddingConfig, type FamilyInfo } from "@/config/wedding";
 import { PastelPhotoPlaceholder, SectionHeading } from "./BotanicalDecor";
 
@@ -10,45 +10,6 @@ interface CoupleSectionProps {
   groomPhoto: string | null;
   bridePhoto: string | null;
 }
-
-const FUN_FACTS: Record<"groom" | "bride", { label: string; value: string }[]> = {
-  groom: [
-    {
-      label: "Kỷ lục yêu xa",
-      value: "Đủ 52 cuối tuần đi xe buýt 202 về Hải Dương suốt năm 2025",
-    },
-    {
-      label: "Lần đi dỗ đáng nhớ",
-      value: "Dậy từ lúc trời còn tối om, đạp xe ra ga Hà Nội bắt tàu về Hải Phòng",
-    },
-    {
-      label: "Bắt đầu từ đâu",
-      value: "Tiệm bánh mì nhà Xuân — chiều 29 Tết 2023",
-    },
-    {
-      label: "Màn chốt đơn",
-      value: "Đi lặn biển ở Nha Trang xong tranh thủ cầu hôn luôn dưới nước (09/2026)",
-    },
-  ],
-  bride: [
-    {
-      label: "Câu nói mở màn",
-      value: '"Nhưng t không sản xuất chương trình kết bạn bốn phương nhé"',
-    },
-    {
-      label: "Học tập & công việc",
-      value: "Tốt nghiệp Đại học Y Dược Hải Phòng, cô bác sĩ trẻ hay trực quên ăn",
-    },
-    {
-      label: "Món quà đầu tiên",
-      value: "Chiếc vòng đôi nhận được sau buổi xem phim ở AEON Lê Chân",
-    },
-    {
-      label: "Từ 17/01/2027",
-      value: "Chính thức hết cảnh cuối tuần mới được gặp nhau",
-    },
-  ],
-};
 
 function CoupleFlipCard({
   family,
@@ -62,7 +23,6 @@ function CoupleFlipCard({
   delay?: number;
 }) {
   const [flipped, setFlipped] = useState(false);
-  const facts = FUN_FACTS[family.side];
 
   return (
     <motion.div
@@ -86,13 +46,16 @@ function CoupleFlipCard({
             setFlipped((prev) => !prev);
           }
         }}
-        aria-label={`Lật thẻ 3D xem thêm về ${family.roleLabel} ${family.personName}`}
-        className="relative min-h-[470px] w-full cursor-pointer sm:min-h-[500px]"
+        aria-label={`Lật thẻ 3D xem ảnh ${family.roleLabel} ${family.fullName}`}
+        className="relative grid w-full cursor-pointer"
       >
-        {/* Front Face */}
+        {/* Front Face (Grid-stacked so card auto-sizes & never overlaps on mobile) */}
         <article
-          style={{ backfaceVisibility: "hidden" }}
-          className="glass-card group absolute inset-0 flex flex-col items-center justify-between rounded-3xl p-5 text-center sm:p-8"
+          style={{
+            backfaceVisibility: "hidden",
+            WebkitBackfaceVisibility: "hidden",
+          }}
+          className="glass-card group col-start-1 row-start-1 flex flex-col items-center justify-between rounded-3xl p-5 text-center sm:p-8"
         >
           <div className="flex w-full flex-col items-center">
             <span
@@ -106,7 +69,7 @@ function CoupleFlipCard({
                 {photo ? (
                   <img
                     src={photo}
-                    alt={`${family.roleLabel} ${family.personName}`}
+                    alt={`${family.roleLabel} ${family.fullName}`}
                     loading="lazy"
                     decoding="async"
                     className="h-full w-full object-cover object-top"
@@ -128,66 +91,77 @@ function CoupleFlipCard({
               {family.fullName}
             </h3>
 
-            <div className="mt-3.5 w-full rounded-2xl bg-blush/65 px-4 py-2.5 text-sm">
+            <div className="mt-4 w-full rounded-2xl bg-blush/65 px-4 py-3 text-sm">
               <p className="text-[11px] tracking-[0.18em] text-ink-muted uppercase">
                 Con Ông &amp; Bà
               </p>
               <p className="mt-1 font-medium text-ink">{family.fatherName}</p>
               <p className="font-medium text-ink">{family.motherName}</p>
             </div>
-
-            <p className="mt-3 text-xs leading-relaxed text-ink-soft sm:text-sm">
-              {family.shortBio}
-            </p>
           </div>
 
-          <span className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-rose-main/30 bg-cream/90 px-3.5 py-1.5 text-[11px] font-medium text-rose-deep shadow-2xs transition group-hover:bg-blush">
+          <span className="mt-5 inline-flex items-center gap-1.5 rounded-full border border-rose-main/30 bg-cream/90 px-3.5 py-1.5 text-[11px] font-medium text-rose-deep shadow-2xs transition group-hover:bg-blush">
             <RotateCw className="h-3 w-3" />
-            <span>Chạm để xem thêm vài điều vui</span>
+            <span>Chạm để lật thẻ</span>
           </span>
         </article>
 
-        {/* Back Face (180° 3D Flipped) */}
+        {/* Back Face (180° 3D Flipped — Full Mirrored Reflection Portrait + Minimal Thank You) */}
         <article
           style={{
             backfaceVisibility: "hidden",
+            WebkitBackfaceVisibility: "hidden",
             transform: "rotateY(180deg)",
           }}
-          className="absolute inset-0 flex flex-col justify-between rounded-3xl border border-rose-deep/35 bg-gradient-to-br from-[#121A3D] via-[#1B224C] to-[#13293D] p-6 text-left shadow-[0_24px_55px_-20px_rgba(2,5,20,0.92)] sm:p-8"
+          className="relative col-start-1 row-start-1 flex min-h-[420px] flex-col justify-between overflow-hidden rounded-3xl border border-rose-deep/45 bg-[#0D1433] p-5 text-center shadow-[0_24px_55px_-20px_rgba(2,5,20,0.92)] sm:p-7"
         >
-          <div>
-            <div className="flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-rose-deep px-3 py-1 text-[11px] font-medium text-cream">
-                <Sparkles className="h-3 w-3" />
-                <span>Vài nét về {family.personName}</span>
-              </span>
-              <span className="font-script text-xl text-rose-deep">
-                {family.roleLabel}
-              </span>
+          {/* Full-Bleed Mirrored Portrait Reflection */}
+          {photo && (
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 overflow-hidden"
+            >
+              <img
+                src={photo}
+                alt=""
+                loading="lazy"
+                decoding="async"
+                className="h-full w-full -scale-x-100 object-cover object-top"
+              />
+              {/* Subtle top vignette + rich bottom scrim for crisp typography */}
+              <div className="absolute inset-0 bg-gradient-to-b from-[#090E23]/45 via-transparent via-40% to-[#090E23]/95" />
             </div>
+          )}
 
-            <div className="mt-5 space-y-3">
-              {facts.map((fact) => (
-                <div
-                  key={fact.label}
-                  className="rounded-2xl border border-rose-light/70 bg-cream/90 px-4 py-3"
-                >
-                  <p className="text-[11px] font-semibold tracking-wider text-rose-deep uppercase">
-                    {fact.label}
-                  </p>
-                  <p className="mt-1 text-xs leading-relaxed text-ink sm:text-sm">
-                    {fact.value}
-                  </p>
-                </div>
-              ))}
-            </div>
+          {/* Top Minimal Header */}
+          <div className="relative z-10 flex items-center justify-between gap-2">
+            <span className="rounded-full border border-[#F0C2A8]/40 bg-[#090E23]/65 px-3 py-1 text-[10px] font-semibold tracking-[0.2em] text-rose-deep uppercase backdrop-blur-xs">
+              {family.label}
+            </span>
+            <span className="rounded-full border border-[#F0C2A8]/30 bg-[#090E23]/65 px-3 py-1 font-serif text-[11px] tracking-[0.16em] text-ink/90 backdrop-blur-xs">
+              17 . 01 . 2027
+            </span>
           </div>
 
-          <div className="mt-4 text-center">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-rose-main/35 bg-cream px-4 py-1.5 text-[11px] font-medium text-rose-deep">
-              <RotateCw className="h-3 w-3" />
-              <span>Chạm để lật lại mặt trước</span>
-            </span>
+          {/* Bottom Minimal Dignified Thank You */}
+          <div className="relative z-10 mt-auto pt-32">
+            <p className="font-script text-2xl text-rose-deep drop-shadow-xs">
+              {family.roleLabel}
+            </p>
+            <h4 className="font-serif text-2xl font-semibold text-ink drop-shadow-xs">
+              {family.fullName}
+            </h4>
+            <p className="mx-auto mt-2 max-w-[260px] text-xs leading-relaxed text-ink/90">
+              Cảm ơn sự hiện diện và lời chúc của quý khách trong ngày vui của
+              gia đình {family.label}.
+            </p>
+
+            <div className="mt-4">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-rose-main/45 bg-[#090E23]/75 px-3.5 py-1.5 text-[11px] font-medium text-rose-deep backdrop-blur-xs">
+                <RotateCw className="h-3 w-3" />
+                <span>Chạm để lật lại</span>
+              </span>
+            </div>
           </div>
         </article>
       </motion.div>

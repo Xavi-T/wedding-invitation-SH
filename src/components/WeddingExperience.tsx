@@ -76,10 +76,6 @@ export function WeddingExperience({
           </ScrollDepth3D>
 
           <ScrollDepth3D>
-            <PhotoGallery photos={media.gallery} />
-          </ScrollDepth3D>
-
-          <ScrollDepth3D>
             <RsvpSection invitation={invitation} />
           </ScrollDepth3D>
 
@@ -88,6 +84,10 @@ export function WeddingExperience({
               invitation={invitation}
               initialWishes={initialWishes}
             />
+          </ScrollDepth3D>
+
+          <ScrollDepth3D>
+            <PhotoGallery photos={media.gallery} />
           </ScrollDepth3D>
 
           <ScrollDepth3D>

@@ -134,16 +134,19 @@ export function HeroSection({
             <span>{weddingConfig.couple.brideName}</span>
           </motion.h1>
 
-          {/* Clean Wedding Dates */}
+          {/* Clear Two-Day Wedding Dates */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.28 }}
-            className="mt-4 flex flex-wrap items-center justify-center gap-2 text-sm text-ink-soft"
+            className="mt-4 text-center text-sm text-ink-soft"
           >
-            <span className="font-serif text-lg tracking-[0.22em] text-ink">
-              16 – 17 . 01 . 2027
-            </span>
+            <p className="font-serif text-base leading-relaxed tracking-[0.14em] text-ink sm:text-lg">
+              <span>Thứ Bảy, 16.01.2027</span>
+              <span className="mx-2.5 hidden text-rose-main/75 sm:inline">•</span>
+              <br className="sm:hidden" />
+              <span>Chủ Nhật, 17.01.2027</span>
+            </p>
           </motion.div>
         </motion.div>
 
@@ -183,8 +186,9 @@ export function HeroSection({
                 <p className="font-script text-xl text-rose-deep">
                   We&apos;re getting married
                 </p>
-                <p className="text-[11px] tracking-[0.18em] text-ink-soft uppercase">
-                  {weddingConfig.couple.officialDateFull}
+                <p className="mt-0.5 text-[11px] leading-relaxed tracking-[0.16em] text-ink-soft uppercase">
+                  Chủ Nhật,
+                  <br className="sm:hidden" /> ngày 17 tháng 01 năm 2027
                 </p>
               </div>
             </div>
