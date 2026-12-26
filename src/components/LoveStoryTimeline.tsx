@@ -109,11 +109,10 @@ function StoryPhotoSlot({
           height={item.height}
           loading="lazy"
           decoding="async"
-          className={`h-full w-full transition-transform duration-500 group-hover:scale-105 ${
-            fit === "contain"
+          className={`h-full w-full transition-transform duration-500 group-hover:scale-105 ${fit === "contain"
               ? "object-contain p-1"
               : "object-cover object-center"
-          }`}
+            }`}
         />
 
         {extraCount > 0 ? (
@@ -139,16 +138,14 @@ function StoryPhotoSlot({
       className={`relative flex w-full flex-col items-center justify-center overflow-hidden rounded-xl border border-dashed border-rose-main/35 bg-gradient-to-br from-[#131B3B] via-[#182047] to-[#13293A] p-3 text-center ${aspectClass}`}
     >
       <span
-        className={`relative flex items-center justify-center rounded-full bg-cream/85 text-rose-main shadow-xs ${
-          compact ? "h-8 w-8" : "h-10 w-10"
-        }`}
+        className={`relative flex items-center justify-center rounded-full bg-cream/85 text-rose-main shadow-xs ${compact ? "h-8 w-8" : "h-10 w-10"
+          }`}
       >
         <Camera className={compact ? "h-3.5 w-3.5" : "h-4 w-4"} />
       </span>
       <p
-        className={`relative mt-2 font-serif font-medium text-ink/80 ${
-          compact ? "text-xs" : "text-sm"
-        }`}
+        className={`relative mt-2 font-serif font-medium text-ink/80 ${compact ? "text-xs" : "text-sm"
+          }`}
       >
         Đang chờ ảnh kỷ niệm
       </p>
@@ -367,9 +364,9 @@ export function LoveStoryTimeline({ storyImageMap }: LoveStoryTimelineProps) {
     setLightbox((prev) =>
       prev
         ? {
-            ...prev,
-            index: (prev.index - 1 + prev.images.length) % prev.images.length,
-          }
+          ...prev,
+          index: (prev.index - 1 + prev.images.length) % prev.images.length,
+        }
         : null
     );
   };
@@ -409,6 +406,12 @@ export function LoveStoryTimeline({ storyImageMap }: LoveStoryTimelineProps) {
           title="Câu Chuyện Tình Yêu"
           subtitle="Vài dòng kể thật về chặng đường từ tiệm bánh mì chiều 29 Tết đến ngày hai đứa chính thức về chung một nhà."
         />
+
+        <div className="-mt-4 mb-8 flex justify-center sm:-mt-5 sm:mb-10">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-rose-main/30 bg-blush/70 px-4 py-1.5 text-xs italic text-ink-soft">
+            <span>— Kể dưới góc nhìn của chú rể —</span>
+          </span>
+        </div>
 
         <div ref={containerRef} className="relative mt-10">
           {/* Background Static Stem */}
@@ -480,9 +483,8 @@ export function LoveStoryTimeline({ storyImageMap }: LoveStoryTimelineProps) {
 
                   {/* Multi-Photo Scrapbook Collage */}
                   <div
-                    className={`${
-                      isEven ? "md:order-1 md:pr-5" : "md:order-2 md:pl-5"
-                    } ${resolvedImages.length === 2 ? "pb-3" : ""}`}
+                    className={`${isEven ? "md:order-1 md:pr-5" : "md:order-2 md:pl-5"
+                      } ${resolvedImages.length === 2 ? "pb-3" : ""}`}
                   >
                     <MilestonePhotoCollage
                       milestone={milestone}
@@ -498,17 +500,15 @@ export function LoveStoryTimeline({ storyImageMap }: LoveStoryTimelineProps) {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, amount: 0.25 }}
                     transition={{ duration: 0.65, delay: 0.06 }}
-                    className={`${
-                      isEven
+                    className={`${isEven
                         ? "md:order-2 md:pl-5 md:text-left"
                         : "md:order-1 md:pr-5 md:text-right"
-                    }`}
+                      }`}
                   >
                     <div className="glass-card rounded-3xl p-5 sm:p-7">
                       <div
-                        className={`flex flex-wrap items-center gap-2 ${
-                          isEven ? "md:justify-start" : "md:justify-end"
-                        }`}
+                        className={`flex flex-wrap items-center gap-2 ${isEven ? "md:justify-start" : "md:justify-end"
+                          }`}
                       >
                         <span className="inline-flex items-center gap-1 rounded-full bg-blush-deep/85 px-3 py-1 text-[11px] font-semibold tracking-[0.16em] text-rose-deep uppercase">
                           <Sparkles className="h-3 w-3" />
