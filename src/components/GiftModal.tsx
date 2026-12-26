@@ -6,6 +6,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { Check, Copy, Download, Gift, QrCode, X } from "lucide-react";
 import { weddingConfig, type FamilySide } from "@/config/wedding";
 import { copyToClipboard } from "@/lib/clipboard";
+import { getLocalizedFamily, UI_TEXT, useLocale } from "@/lib/i18n";
 
 interface GiftModalProps {
   isOpen: boolean;
@@ -24,6 +25,9 @@ export function GiftModal({
 }: GiftModalProps) {
   const [activeSide, setActiveSide] = useState<FamilySide>(initialSide);
   const [copied, setCopied] = useState(false);
+  const { locale } = useLocale();
+  const t = UI_TEXT[locale].gift;
+  const locFamily = getLocalizedFamily(activeSide, locale);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -83,10 +87,10 @@ export function GiftModal({
                 Wedding Gift Box
               </p>
               <h3 className="font-serif text-2xl font-semibold text-ink">
-                Hộp Mừng Cưới
+                {t.modalTitle}
               </h3>
               <p className="mt-1 text-xs leading-relaxed text-ink-soft">
-                Cảm ơn tình cảm và lời chúc của bạn dành cho Sơn &amp; Hương nhé.
+                {t.modalDesc}
               </p>
             </div>
 
@@ -114,9 +118,7 @@ export function GiftModal({
                       />
                     )}
                     <span className="relative z-10">
-                      {side === "groom"
-                        ? "Nhà Trai (Văn Sơn)"
-                        : "Nhà Gái (Lan Hương)"}
+                      {side === "groom" ? t.tabGroom : t.tabBride}
                     </span>
                   </button>
                 );
@@ -134,9 +136,9 @@ export function GiftModal({
                 className="mt-5 rounded-2xl border border-rose-light/80 bg-blush/45 p-5 text-center"
               >
                 <p className="font-serif text-lg font-semibold text-ink">
-                  {gift.title}
+                  {locFamily.giftTitle}
                 </p>
-                <p className="text-xs text-ink-soft">{gift.subtitle}</p>
+                <p className="text-xs text-ink-soft">{locFamily.giftSubtitle}</p>
 
                 <div className="mx-auto mt-4 flex h-64 w-52 items-center justify-center overflow-hidden rounded-2xl border border-rose-light bg-white p-1.5 shadow-xs">
                   {qrSrc ? (
@@ -166,16 +168,16 @@ export function GiftModal({
 
                 <div className="mt-4 space-y-1 text-xs text-ink-soft">
                   <p>
-                    Ngân hàng:{" "}
-                    <strong className="text-ink">{gift.bankName}</strong>
+                    {t.bankLabel}{" "}
+                    <strong className="text-ink">{locFamily.bankName}</strong>
                   </p>
                   <p>
-                    Chủ tài khoản:{" "}
+                    {t.holderLabel}{" "}
                     <strong className="text-ink">{gift.accountName}</strong>
                   </p>
                   {gift.accountNumber && (
                     <p>
-                      Số tài khoản:{" "}
+                      {t.accountLabel}{" "}
                       <strong className="tracking-wider text-rose-deep">
                         {gift.accountNumber}
                       </strong>
@@ -193,12 +195,12 @@ export function GiftModal({
                       {copied ? (
                         <>
                           <Check className="h-3.5 w-3.5" />
-                          <span>Đã sao chép STK</span>
+                          <span>{t.copiedAcc}</span>
                         </>
                       ) : (
                         <>
                           <Copy className="h-3.5 w-3.5" />
-                          <span>Sao chép STK</span>
+                          <span>{t.copyAcc}</span>
                         </>
                       )}
                     </button>
@@ -211,7 +213,7 @@ export function GiftModal({
                       className="inline-flex items-center gap-1.5 rounded-full border border-rose-main/40 bg-cream px-4 py-2 text-xs font-medium text-rose-deep transition hover:bg-blush"
                     >
                       <Download className="h-3.5 w-3.5" />
-                      <span>Tải mã QR</span>
+                      <span>{t.downloadQr}</span>
                     </a>
                   )}
                 </div>

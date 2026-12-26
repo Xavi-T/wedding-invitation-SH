@@ -13,6 +13,7 @@ import {
   X,
 } from "lucide-react";
 import type { GalleryPhoto } from "@/lib/media";
+import { UI_TEXT, useLocale } from "@/lib/i18n";
 import { PastelPhotoPlaceholder, SectionHeading } from "./BotanicalDecor";
 
 interface PhotoGalleryProps {
@@ -30,6 +31,8 @@ function getCircularOffset(index: number, active: number, total: number): number
 }
 
 export function PhotoGallery({ photos }: PhotoGalleryProps) {
+  const { locale } = useLocale();
+  const t = UI_TEXT[locale].gallery;
   const [viewMode, setViewMode] = useState<"coverflow" | "grid">("coverflow");
   const [activeIndex, setActiveIndex] = useState(0);
   const [showAll, setShowAll] = useState(false);
@@ -85,12 +88,8 @@ export function PhotoGallery({ photos }: PhotoGalleryProps) {
       <div className="mx-auto max-w-5xl">
         <SectionHeading
           script="Wedding Album"
-          title="Album Ảnh Cưới"
-          subtitle={
-            hasPhotos
-              ? `Một vài tấm ảnh cưới tụi mình chụp kỷ niệm (${photos.length} ảnh) — vuốt ngang hoặc chạm vào từng ảnh để xem rõ hơn.`
-              : "Ảnh cưới của Văn Sơn & Lan Hương sẽ sớm được cập nhật tại đây."
-          }
+          title={t.title}
+          subtitle={hasPhotos ? t.subtitle(photos.length) : t.emptySubtitle}
         />
 
         {hasPhotos ? (
@@ -134,7 +133,11 @@ export function PhotoGallery({ photos }: PhotoGalleryProps) {
                   />
                 )}
                 <LayoutGrid className="relative z-10 h-3.5 w-3.5" />
-                <span className="relative z-10">Lưới {photos.length} ảnh</span>
+                <span className="relative z-10">
+                  {locale === "en"
+                    ? `${t.modeGrid} (${photos.length})`
+                    : `Lưới ${photos.length} ảnh`}
+                </span>
               </button>
             </div>
 
@@ -251,7 +254,9 @@ export function PhotoGallery({ photos }: PhotoGalleryProps) {
                       {String(photos.length).padStart(2, "0")}
                     </p>
                     <p className="text-[11px] text-ink-muted">
-                      Vuốt ngang để xoay 3D · Chạm ảnh giữa để phóng to
+                      {locale === "en"
+                        ? "Swipe to browse · Tap center photo to zoom"
+                        : "Vuốt ngang để xoay 3D · Chạm ảnh giữa để phóng to"}
                     </p>
                   </div>
 
@@ -313,9 +318,7 @@ export function PhotoGallery({ photos }: PhotoGalleryProps) {
                     >
                       <Images className="h-4 w-4" />
                       <span>
-                        {showAll
-                          ? "Thu gọn bớt ảnh"
-                          : `Xem tất cả ${photos.length} ảnh cưới`}
+                        {showAll ? t.collapse : t.showAll(photos.length)}
                       </span>
                     </button>
                   </div>
@@ -381,7 +384,7 @@ export function PhotoGallery({ photos }: PhotoGalleryProps) {
                     className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-rose-deep/40 bg-blush-deep/90 px-4 py-2 text-xs font-semibold text-ink shadow-md transition hover:bg-rose-deep hover:text-cream active:scale-95"
                   >
                     <X className="h-4 w-4" />
-                    <span>Đóng</span>
+                    <span>{t.close}</span>
                   </button>
                 </div>
 
@@ -448,7 +451,9 @@ export function PhotoGallery({ photos }: PhotoGalleryProps) {
                   className="relative z-30 flex w-full shrink-0 flex-col items-center gap-1 px-4 pt-2 text-center"
                 >
                   <p className="text-[11px] text-white/65">
-                    Vuốt trái / phải để chuyển ảnh · Chạm vùng tối để đóng
+                    {locale === "en"
+                      ? "Swipe left / right to browse · Tap outside to close"
+                      : "Vuốt trái / phải để chuyển ảnh · Chạm vùng tối để đóng"}
                   </p>
                 </div>
               </motion.div>

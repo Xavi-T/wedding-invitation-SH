@@ -14,6 +14,7 @@ import {
   X,
 } from "lucide-react";
 import { weddingConfig, type StoryMilestone } from "@/config/wedding";
+import { EN_LOVE_STORY, UI_TEXT, useLocale, type Locale } from "@/lib/i18n";
 import type { StoryMediaAsset } from "@/lib/media";
 import { SectionHeading } from "./BotanicalDecor";
 
@@ -55,8 +56,10 @@ function defaultCaptionFromFilename(filename: string): string {
 
 function resolveMilestoneImages(
   milestone: StoryMilestone,
+  locale: Locale,
   storyImageMap?: Record<string, StoryMediaAsset>
 ): ResolvedStoryImage[] {
+  const enStory = locale === "en" ? EN_LOVE_STORY[milestone.id] : undefined;
   return milestone.images.map((configuredPath, idx) => {
     const filename = getFilenameFromPath(configuredPath);
     const baseKey = normalizeKey(filename.replace(/\.[^.]+$/, ""));
@@ -64,7 +67,9 @@ function resolveMilestoneImages(
     const asset = storyImageMap?.[fullKey] ?? storyImageMap?.[baseKey] ?? null;
 
     const caption =
-      milestone.imageCaptions?.[idx] || defaultCaptionFromFilename(filename);
+      enStory?.imageCaptions?.[idx] ||
+      milestone.imageCaptions?.[idx] ||
+      defaultCaptionFromFilename(filename);
 
     return {
       configuredPath,
@@ -167,6 +172,8 @@ function MilestonePhotoCollage({
   isEven: boolean;
   onOpenLightbox: (clickedIndex: number) => void;
 }) {
+  const { locale } = useLocale();
+  const t = UI_TEXT[locale].story;
   const count = resolvedImages.length;
 
   // Layout 1: 1 ảnh đơn
@@ -333,8 +340,10 @@ function MilestonePhotoCollage({
             <Images className="h-3 w-3" />
             <span>
               {extraCount > 0
-                ? `Xem đủ ${count} ảnh kỷ niệm`
-                : `${count} khoảnh khắc`}
+                ? t.viewAllPhotos(count)
+                : locale === "en"
+                  ? `${count} photos`
+                  : `${count} khoảnh khắc`}
             </span>
           </button>
         </div>
@@ -344,6 +353,8 @@ function MilestonePhotoCollage({
 }
 
 export function LoveStoryTimeline({ storyImageMap }: LoveStoryTimelineProps) {
+  const { locale } = useLocale();
+  const t = UI_TEXT[locale].story;
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [lightbox, setLightbox] = useState<StoryLightboxState | null>(null);
 
@@ -403,13 +414,13 @@ export function LoveStoryTimeline({ storyImageMap }: LoveStoryTimelineProps) {
       <div className="mx-auto max-w-5xl">
         <SectionHeading
           script="Our Love Story"
-          title="Câu Chuyện Tình Yêu"
-          subtitle="Vài dòng kể thật về chặng đường từ tiệm bánh mì chiều 29 Tết đến ngày hai đứa chính thức về chung một nhà."
+          title={t.title}
+          subtitle={t.subtitle}
         />
 
         <div className="-mt-4 mb-8 flex justify-center sm:-mt-5 sm:mb-10">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-rose-main/30 bg-blush/70 px-4 py-1.5 text-xs italic text-ink-soft">
-            <span>— Kể dưới góc nhìn của chú rể —</span>
+            <span>{t.groomNote}</span>
           </span>
         </div>
 
@@ -424,10 +435,22 @@ export function LoveStoryTimeline({ storyImageMap }: LoveStoryTimelineProps) {
           />
 
           <div className="space-y-14 md:space-y-20">
-            {weddingConfig.loveStory.map((milestone, index) => {
+            {weddingConfig.loveStory.map((rawMilestone, index) => {
+              const enStory =
+                locale === "en" ? EN_LOVE_STORY[rawMilestone.id] : undefined;
+              const milestone: StoryMilestone = enStory
+                ? {
+                    ...rawMilestone,
+                    date: enStory.date,
+                    tag: enStory.tag,
+                    title: enStory.title,
+                    description: enStory.description,
+                  }
+                : rawMilestone;
               const isEven = index % 2 === 0;
               const resolvedImages = resolveMilestoneImages(
-                milestone,
+                rawMilestone,
+                locale,
                 storyImageMap
               );
 
@@ -574,7 +597,7 @@ export function LoveStoryTimeline({ storyImageMap }: LoveStoryTimelineProps) {
                     className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-full border border-rose-deep/40 bg-blush-deep/90 px-4 py-2 text-xs font-semibold text-ink shadow-md transition hover:bg-rose-deep hover:text-cream active:scale-95"
                   >
                     <X className="h-4 w-4" />
-                    <span>Đóng</span>
+                    <span>{t.close}</span>
                   </button>
                 </div>
 
@@ -648,8 +671,12 @@ export function LoveStoryTimeline({ storyImageMap }: LoveStoryTimelineProps) {
                   )}
                   <p className="text-[11px] text-white/60">
                     {lightbox.images.length > 1
-                      ? "Vuốt trái / phải để xem tiếp · Chạm nền tối để đóng"
-                      : "Chạm nút Đóng hoặc vùng tối để quay lại"}
+                      ? locale === "en"
+                        ? "Swipe left / right for more · Tap outside to close"
+                        : "Vuốt trái / phải để xem tiếp · Chạm nền tối để đóng"
+                      : locale === "en"
+                        ? "Tap Close or outside to return"
+                        : "Chạm nút Đóng hoặc vùng tối để quay lại"}
                   </p>
                 </div>
               </motion.div>

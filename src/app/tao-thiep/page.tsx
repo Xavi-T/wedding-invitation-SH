@@ -54,6 +54,7 @@ export default function InviteGeneratorPage() {
   const [singleName, setSingleName] = useState("");
   const [batchNames, setBatchNames] = useState("");
   const [side, setSide] = useState<FamilySide>("groom");
+  const [inviteLang, setInviteLang] = useState<"vi" | "en">("vi");
   const [slotId, setSlotId] = useState(
     weddingConfig.families.groom.slots[0]?.id ?? ""
   );
@@ -147,23 +148,46 @@ export default function InviteGeneratorPage() {
           params.set("date", customDate.trim());
         }
       }
+      if (inviteLang === "en") {
+        params.set("lang", "en");
+      }
 
       const url = `${origin}/?${params.toString()}`;
-      const greetingName =
-        guestName === "Quý Khách" ? "bạn cùng gia đình" : guestName;
+      const isDefaultGuest = guestName === "Quý Khách";
 
-      const timeLine = isBothDays
-        ? `Thời gian: Cả 2 ngày — ${getBothDaysSummary(side)}`
-        : `Thời gian: ${effectiveTime} — ${weekday ? `${weekday}, ` : ""}${effectiveDate}`;
+      let message: string;
+      if (inviteLang === "en") {
+        const enGreeting = isDefaultGuest ? "dear friend" : guestName;
+        const enFamily = side === "groom" ? "Groom's family" : "Bride's family";
+        const enTimeLine = isBothDays
+          ? `Dates: ${
+              side === "groom"
+                ? "Sat Jan 16 (16:30) & Sun Jan 17, 2027 (11:00)"
+                : "Sat Jan 16 (17:00) & Sun Jan 17, 2027 (09:00)"
+            }`
+          : `Time: ${effectiveTime} — ${effectiveDate}`;
 
-      const message = [
-        isBothDays
-          ? `Trân trọng mời riêng ${greetingName} đến chung vui trọn vẹn cả 2 ngày cùng gia đình ${familyLabel} trong lễ cưới của Văn Sơn & Lan Hương nhé!`
-          : `Trân trọng kính mời ${greetingName} đến dự bữa tiệc chung vui cùng gia đình ${familyLabel} trong ngày cưới của Văn Sơn & Lan Hương!`,
-        timeLine,
-        `Xem chi tiết thiệp mời, bản đồ & xác nhận tham dự tại đây nhé:`,
-        url,
-      ].join("\n");
+        message = [
+          `Hi ${enGreeting}, we'd love to warmly invite you to celebrate Van Son & Lan Huong's wedding with the ${enFamily}!`,
+          enTimeLine,
+          `View the full invitation, directions & confirm your attendance here:`,
+          url,
+        ].join("\n");
+      } else {
+        const greetingName = isDefaultGuest ? "bạn cùng gia đình" : guestName;
+        const timeLine = isBothDays
+          ? `Thời gian: Cả 2 ngày — ${getBothDaysSummary(side)}`
+          : `Thời gian: ${effectiveTime} — ${weekday ? `${weekday}, ` : ""}${effectiveDate}`;
+
+        message = [
+          isBothDays
+            ? `Trân trọng mời riêng ${greetingName} đến chung vui trọn vẹn cả 2 ngày cùng gia đình ${familyLabel} trong lễ cưới của Văn Sơn & Lan Hương nhé!`
+            : `Trân trọng kính mời ${greetingName} đến dự bữa tiệc chung vui cùng gia đình ${familyLabel} trong ngày cưới của Văn Sơn & Lan Hương!`,
+          timeLine,
+          `Xem chi tiết thiệp mời, bản đồ & xác nhận tham dự tại đây nhé:`,
+          url,
+        ].join("\n");
+      }
 
       return { guestName, url, message };
     });
@@ -172,6 +196,7 @@ export default function InviteGeneratorPage() {
     singleName,
     batchNames,
     side,
+    inviteLang,
     isBothDays,
     selectedSlot,
     customTime,
@@ -462,6 +487,34 @@ export default function InviteGeneratorPage() {
                         {item === "groom"
                           ? "Nhà Trai (Văn Sơn)"
                           : "Nhà Gái (Lan Hương)"}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Invite Language */}
+                <div>
+                  <span className="mb-1.5 block text-xs font-semibold tracking-wider text-ink-soft uppercase">
+                    Ngôn ngữ thiệp mở mặc định
+                  </span>
+                  <div className="grid grid-cols-2 gap-2">
+                    {(
+                      [
+                        { id: "vi", label: "Tiếng Việt (VI)" },
+                        { id: "en", label: "English (EN · Bạn quốc tế)" },
+                      ] as const
+                    ).map((opt) => (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        onClick={() => setInviteLang(opt.id)}
+                        className={`min-h-[42px] rounded-2xl border px-3 py-2 text-xs font-semibold transition ${
+                          inviteLang === opt.id
+                            ? "border-rose-deep bg-rose-deep text-cream"
+                            : "border-rose-light bg-cream text-ink-soft hover:bg-blush"
+                        }`}
+                      >
+                        {opt.label}
                       </button>
                     ))}
                   </div>

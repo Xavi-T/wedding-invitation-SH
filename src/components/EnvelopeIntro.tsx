@@ -4,10 +4,15 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Heart, Sparkles } from "lucide-react";
 import {
-  getBothDaysSummary,
   weddingConfig,
   type ResolvedInvitation,
 } from "@/config/wedding";
+import {
+  getLocalizedBothDaysSummary,
+  getLocalizedSlot,
+  UI_TEXT,
+  useLocale,
+} from "@/lib/i18n";
 
 interface EnvelopeIntroProps {
   invitation: ResolvedInvitation;
@@ -128,7 +133,10 @@ export function EnvelopeIntro({
     }, 1020);
   };
 
-  const slot = invitation.spotlightSlot;
+  const { locale } = useLocale();
+  const t = UI_TEXT[locale].envelope;
+  const rawSlot = invitation.spotlightSlot;
+  const slot = rawSlot ? getLocalizedSlot(rawSlot, locale) : null;
 
   return (
     <AnimatePresence>
@@ -187,7 +195,7 @@ export function EnvelopeIntro({
             onClick={onOpen}
             className="safe-top-control absolute right-4 z-20 rounded-full px-3 py-1.5 text-xs font-medium text-ink-muted transition hover:bg-blush hover:text-rose-deep"
           >
-            Vào thẳng thiệp →
+            {t.skip}
           </button>
 
           {/* Top Script Caption */}
@@ -234,20 +242,26 @@ export function EnvelopeIntro({
               className="mx-3 rounded-t-2xl border border-[#F0C2A8]/45 bg-gradient-to-b from-[#172047] to-[#111837] px-5 pt-5 pb-7 text-center shadow-2xl sm:mx-4 sm:px-6 sm:pt-6 sm:pb-8"
             >
               <p className="text-[11px] tracking-[0.25em] text-ink-muted uppercase">
-                Trân Trọng Kính Mời
+                {t.invitedBy}
               </p>
               <h2 className="mt-2 font-serif text-2xl font-semibold text-ink sm:text-[26px]">
-                {invitation.guestName || "Quý Khách & Gia Đình"}
+                {invitation.guestName || t.defaultGuest}
               </h2>
               <div className="mx-auto my-3 h-px w-16 bg-gradient-to-r from-transparent via-[#F0C2A8]/70 to-transparent" />
               <p className="font-serif text-lg italic text-rose-deep">
-                {weddingConfig.couple.displayTitle}
+                {locale === "en"
+                  ? "Van Son & Lan Huong"
+                  : weddingConfig.couple.displayTitle}
               </p>
               {invitation.invitedAllDays ? (
                 <div className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-rose-deep/30 bg-blush-deep/80 px-3.5 py-1 text-xs font-medium text-rose-deep">
                   <Sparkles className="h-3.5 w-3.5 shrink-0" />
                   <span>
-                    Cả 2 ngày • {getBothDaysSummary(invitation.preferredSide)}
+                    {t.bothDaysPrefix} •{" "}
+                    {getLocalizedBothDaysSummary(
+                      invitation.preferredSide,
+                      locale
+                    )}
                   </span>
                 </div>
               ) : slot ? (
@@ -259,7 +273,7 @@ export function EnvelopeIntro({
                 </div>
               ) : (
                 <p className="mt-2 text-xs text-ink-soft">
-                  {weddingConfig.couple.officialDateFull}
+                  {t.officialDateFull}
                 </p>
               )}
             </motion.div>
@@ -339,7 +353,7 @@ export function EnvelopeIntro({
 
               <div className="absolute inset-x-0 bottom-3.5 text-center">
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-[#F0C2A8]/30 bg-[#0B1026]/80 px-4 py-1 text-xs font-medium text-rose-deep">
-                  Chạm dấu sáp để mở bầu trời sao
+                  {t.tapSeal}
                 </span>
               </div>
             </div>
@@ -355,7 +369,7 @@ export function EnvelopeIntro({
             className="btn-shimmer relative z-20 mt-5 inline-flex min-h-[46px] items-center gap-2 rounded-full bg-rose-deep px-7 py-3 text-sm font-semibold text-cream shadow-[0_0_28px_-4px_rgba(240,194,168,0.65)] transition hover:bg-[#f7d0ba] active:scale-[0.98] sm:mt-7"
           >
             <Heart className="h-4 w-4 fill-cream/85" />
-            <span>Mở Thiệp Cưới</span>
+            <span>{t.openBtn}</span>
           </motion.button>
         </motion.div>
       )}

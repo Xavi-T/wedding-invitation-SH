@@ -4,6 +4,7 @@ import { useState } from "react";
 import { motion } from "motion/react";
 import { Heart, RotateCw } from "lucide-react";
 import { weddingConfig, type FamilyInfo } from "@/config/wedding";
+import { getLocalizedFamily, UI_TEXT, useLocale } from "@/lib/i18n";
 import { PastelPhotoPlaceholder, SectionHeading } from "./BotanicalDecor";
 
 interface CoupleSectionProps {
@@ -23,6 +24,9 @@ function CoupleFlipCard({
   delay?: number;
 }) {
   const [flipped, setFlipped] = useState(false);
+  const { locale } = useLocale();
+  const t = UI_TEXT[locale].couple;
+  const loc = getLocalizedFamily(family.side, locale);
 
   return (
     <motion.div
@@ -61,7 +65,7 @@ function CoupleFlipCard({
             <span
               className={`rounded-full px-3.5 py-1 text-[11px] font-semibold tracking-[0.2em] uppercase ${badgeClass}`}
             >
-              {family.label}
+              {loc.label}
             </span>
 
             <div className="mt-4 w-40 overflow-hidden rounded-full border-2 border-rose-light/80 p-1.5 shadow-sm transition-transform duration-500 group-hover:scale-[1.03] sm:w-44">
@@ -69,7 +73,7 @@ function CoupleFlipCard({
                 {photo ? (
                   <img
                     src={photo}
-                    alt={`${family.roleLabel} ${family.fullName}`}
+                    alt={`${loc.roleLabel} ${loc.fullName}`}
                     loading="lazy"
                     decoding="async"
                     className="h-full w-full object-cover object-top"
@@ -77,7 +81,7 @@ function CoupleFlipCard({
                 ) : (
                   <PastelPhotoPlaceholder
                     aspectClass="aspect-square"
-                    label={family.personName}
+                    label={loc.personName}
                     sublabel={`${family.side}.jpg`}
                   />
                 )}
@@ -85,24 +89,24 @@ function CoupleFlipCard({
             </div>
 
             <p className="mt-4 font-script text-2xl text-rose-deep">
-              {family.roleLabel}
+              {loc.roleLabel}
             </p>
             <h3 className="font-serif text-2xl font-semibold text-ink sm:text-[26px]">
-              {family.fullName}
+              {loc.fullName}
             </h3>
 
             <div className="mt-4 w-full rounded-2xl bg-blush/65 px-4 py-3 text-sm">
               <p className="text-[11px] tracking-[0.18em] text-ink-muted uppercase">
-                Con Ông &amp; Bà
+                {t.parentsLabel}
               </p>
-              <p className="mt-1 font-medium text-ink">{family.fatherName}</p>
-              <p className="font-medium text-ink">{family.motherName}</p>
+              <p className="mt-1 font-medium text-ink">{loc.fatherName}</p>
+              <p className="font-medium text-ink">{loc.motherName}</p>
             </div>
           </div>
 
           <span className="mt-5 inline-flex items-center gap-1.5 rounded-full border border-rose-main/30 bg-cream/90 px-3.5 py-1.5 text-[11px] font-medium text-rose-deep shadow-2xs transition group-hover:bg-blush">
             <RotateCw className="h-3 w-3" />
-            <span>Chạm để lật thẻ</span>
+            <span>{t.tapToFlip}</span>
           </span>
         </article>
 
@@ -136,7 +140,7 @@ function CoupleFlipCard({
           {/* Top Minimal Header */}
           <div className="relative z-10 flex items-center justify-between gap-2">
             <span className="rounded-full border border-[#F0C2A8]/40 bg-[#090E23]/65 px-3 py-1 text-[10px] font-semibold tracking-[0.2em] text-rose-deep uppercase backdrop-blur-xs">
-              {family.label}
+              {loc.label}
             </span>
             <span className="rounded-full border border-[#F0C2A8]/30 bg-[#090E23]/65 px-3 py-1 font-serif text-[11px] tracking-[0.16em] text-ink/90 backdrop-blur-xs">
               17 . 01 . 2027
@@ -146,20 +150,19 @@ function CoupleFlipCard({
           {/* Bottom Minimal Dignified Thank You */}
           <div className="relative z-10 mt-auto pt-32">
             <p className="font-script text-2xl text-rose-deep drop-shadow-xs">
-              {family.roleLabel}
+              {loc.roleLabel}
             </p>
             <h4 className="font-serif text-2xl font-semibold text-ink drop-shadow-xs">
-              {family.fullName}
+              {loc.fullName}
             </h4>
             <p className="mx-auto mt-2 max-w-[260px] text-xs leading-relaxed text-ink/90">
-              Cảm ơn sự hiện diện và lời chúc của quý khách trong ngày vui của
-              gia đình {family.label}.
+              {t.backThankYou(loc.label)}
             </p>
 
             <div className="mt-4">
               <span className="inline-flex items-center gap-1.5 rounded-full border border-rose-main/45 bg-[#090E23]/75 px-3.5 py-1.5 text-[11px] font-medium text-rose-deep backdrop-blur-xs">
                 <RotateCw className="h-3 w-3" />
-                <span>Chạm để lật lại</span>
+                <span>{t.tapToFlipBack}</span>
               </span>
             </div>
           </div>
@@ -171,14 +174,16 @@ function CoupleFlipCard({
 
 export function CoupleSection({ groomPhoto, bridePhoto }: CoupleSectionProps) {
   const { groom, bride } = weddingConfig.families;
+  const { locale } = useLocale();
+  const t = UI_TEXT[locale].couple;
 
   return (
     <section id="couple" className="relative px-4 py-14 sm:py-20">
       <div className="mx-auto max-w-4xl">
         <SectionHeading
           script="Our Families"
-          title="Cô Dâu & Chú Rể"
-          subtitle={weddingConfig.couple.invitationOpening}
+          title={t.title}
+          subtitle={t.opening}
         />
 
         <div className="relative grid gap-6 md:grid-cols-2 md:gap-10">

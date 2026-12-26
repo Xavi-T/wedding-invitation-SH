@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Disc3, Music2, VolumeX } from "lucide-react";
+import { UI_TEXT, useLocale } from "@/lib/i18n";
 
 interface MusicPlayerProps {
   audioTrack: string | null;
@@ -11,6 +12,8 @@ interface MusicPlayerProps {
 export function MusicPlayer({ audioTrack, shouldAutoPlay }: MusicPlayerProps) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
+  const { locale } = useLocale();
+  const t = UI_TEXT[locale].music;
 
   useEffect(() => {
     if (!audioTrack || !shouldAutoPlay) return;
@@ -51,14 +54,8 @@ export function MusicPlayer({ audioTrack, shouldAutoPlay }: MusicPlayerProps) {
         type="button"
         onClick={toggleMusic}
         disabled={!audioTrack}
-        title={
-          audioTrack
-            ? isPlaying
-              ? "Tạm dừng nhạc nền"
-              : "Phát nhạc nền"
-            : "Thêm file .mp3 vào public/audio/ để bật nhạc nền"
-        }
-        aria-label={isPlaying ? "Tạm dừng nhạc nền" : "Phát nhạc nền"}
+        title={audioTrack ? (isPlaying ? t.pause : t.play) : t.noTrack}
+        aria-label={isPlaying ? t.pause : t.play}
         className={`glass-card flex items-center gap-2 rounded-full px-3 py-2.5 text-xs font-medium shadow-lg transition ${
           audioTrack
             ? "cursor-pointer text-rose-deep hover:scale-105"
@@ -89,7 +86,7 @@ export function MusicPlayer({ audioTrack, shouldAutoPlay }: MusicPlayerProps) {
           </span>
         ) : (
           <span className="hidden pr-1 sm:inline">
-            {audioTrack ? "Nhạc nền" : "Chưa có nhạc"}
+            {audioTrack ? t.label : t.noTrack}
           </span>
         )}
       </button>

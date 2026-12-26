@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useSpring, useTransform } from "motion/react";
 import { ChevronDown, Heart, Sparkles } from "lucide-react";
 import { weddingConfig, type ResolvedInvitation } from "@/config/wedding";
+import { getLocalizedSlot, UI_TEXT, useLocale } from "@/lib/i18n";
 import { PastelPhotoPlaceholder } from "./BotanicalDecor";
 import { TiltFoilCard } from "./TiltFoilCard";
 
@@ -59,23 +60,49 @@ export function HeroSection({
     return () => clearInterval(timer);
   }, [invitation.countdownIso]);
 
+  const { locale } = useLocale();
+  const t = UI_TEXT[locale].hero;
   const coverSrc = heroCover || fallbackPhoto;
+
+  const localizedCountdownLabel = (() => {
+    if (locale === "vi") return invitation.countdownLabel;
+    if (invitation.spotlightSlot) {
+      const s = getLocalizedSlot(invitation.spotlightSlot, "en");
+      return `${t.countdownPrefix} ${s.title} • ${s.timeText} (${s.dateText})`;
+    }
+    if (invitation.invitedAllDays) {
+      const firstSlot = weddingConfig.families[invitation.preferredSide].slots[0];
+      return firstSlot
+        ? `${t.countdownPrefix} our first celebration • ${firstSlot.timeText} (${firstSlot.dateText})`
+        : t.countdownDefault;
+    }
+    if (invitation.hasExplicitSide) {
+      const mainSlot =
+        weddingConfig.families[invitation.preferredSide].slots[1] ??
+        weddingConfig.families[invitation.preferredSide].slots[0];
+      if (mainSlot) {
+        const s = getLocalizedSlot(mainSlot, "en");
+        return `${t.countdownPrefix} ${s.title} • ${s.timeText} (17/01/2027)`;
+      }
+    }
+    return t.countdownDefault;
+  })();
 
   const countdownUnits = [
     {
-      label: "Ngày",
+      label: t.days,
       value: timeLeft ? String(timeLeft.days).padStart(2, "0") : "--",
     },
     {
-      label: "Giờ",
+      label: t.hours,
       value: timeLeft ? String(timeLeft.hours).padStart(2, "0") : "--",
     },
     {
-      label: "Phút",
+      label: t.minutes,
       value: timeLeft ? String(timeLeft.minutes).padStart(2, "0") : "--",
     },
     {
-      label: "Giây",
+      label: t.seconds,
       value: timeLeft ? String(timeLeft.seconds).padStart(2, "0") : "--",
     },
   ];
@@ -113,7 +140,7 @@ export function HeroSection({
               transition={{ duration: 0.65, delay: 0.08 }}
               className="mt-4 rounded-2xl border border-rose-light/80 bg-blush/85 px-4 py-2 text-sm text-ink shadow-xs sm:mt-5 sm:px-5 sm:py-2.5"
             >
-              Trân trọng kính mời{" "}
+              {t.invitedPrefix}{" "}
               <span className="font-semibold text-rose-deep">
                 {invitation.guestName}
               </span>
@@ -127,11 +154,15 @@ export function HeroSection({
             transition={{ duration: 0.8, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
             className="mt-4 font-serif text-[42px] leading-[1.12] font-semibold tracking-tight text-ink sm:mt-5 sm:text-6xl md:text-7xl"
           >
-            <span>{weddingConfig.couple.groomName}</span>
+            <span>
+              {locale === "en" ? "Van Son" : weddingConfig.couple.groomName}
+            </span>
             <span className="mx-2 inline-block font-script text-4xl font-normal text-rose-main sm:mx-4 sm:text-6xl">
               &amp;
             </span>
-            <span>{weddingConfig.couple.brideName}</span>
+            <span>
+              {locale === "en" ? "Lan Huong" : weddingConfig.couple.brideName}
+            </span>
           </motion.h1>
 
           {/* Clear Two-Day Wedding Dates */}
@@ -142,10 +173,10 @@ export function HeroSection({
             className="mt-4 text-center text-sm text-ink-soft"
           >
             <p className="font-serif text-base leading-relaxed tracking-[0.14em] text-ink sm:text-lg">
-              <span>Thứ Bảy, 16.01.2027</span>
+              <span>{t.satDate}</span>
               <span className="mx-2.5 hidden text-rose-main/75 sm:inline">•</span>
               <br className="sm:hidden" />
-              <span>Chủ Nhật, 17.01.2027</span>
+              <span>{t.sunDate}</span>
             </p>
           </motion.div>
         </motion.div>
@@ -187,8 +218,8 @@ export function HeroSection({
                   We&apos;re getting married
                 </p>
                 <p className="mt-0.5 text-[11px] leading-relaxed tracking-[0.16em] text-ink-soft uppercase">
-                  Chủ Nhật,
-                  <br className="sm:hidden" /> ngày 17 tháng 01 năm 2027
+                  {t.ribbonLine1}
+                  <br className="sm:hidden" /> {t.ribbonLine2}
                 </p>
               </div>
             </div>
@@ -203,7 +234,7 @@ export function HeroSection({
           className="mt-10 w-full max-w-md"
         >
           <p className="mb-3 text-xs font-medium tracking-[0.2em] text-ink-soft uppercase">
-            {invitation.countdownLabel}
+            {localizedCountdownLabel}
           </p>
           <div className="grid grid-cols-4 gap-2.5 sm:gap-3.5">
             {countdownUnits.map((unit) => (
@@ -240,25 +271,25 @@ export function HeroSection({
             className="btn-shimmer inline-flex items-center gap-2 rounded-full bg-rose-deep px-6 py-3 text-sm font-semibold text-cream shadow-[0_0_26px_-6px_rgba(240,194,168,0.65)] transition hover:bg-[#f7d0ba]"
           >
             <Heart className="h-4 w-4 fill-cream/80" />
-            <span>Xác Nhận Tham Dự</span>
+            <span>{t.ctaRsvp}</span>
           </a>
           <a
             href="#guestbook"
             className="inline-flex items-center gap-2 rounded-full border border-rose-main/40 bg-cream/90 px-6 py-3 text-sm font-medium text-rose-deep transition hover:bg-blush"
           >
-            <span>Gửi Lời Chúc</span>
+            <span>{t.ctaWish}</span>
           </a>
         </motion.div>
 
         {/* Animated Scroll Hint */}
         <motion.a
           href="#events"
-          aria-label="Cuộn xuống xem thêm"
+          aria-label={t.scrollDown}
           animate={{ y: [0, 7, 0] }}
           transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
           className="mt-10 inline-flex flex-col items-center gap-1 text-xs text-ink-muted transition hover:text-rose-deep"
         >
-          <span>Cuộn xuống</span>
+          <span>{t.scrollDown}</span>
           <ChevronDown className="h-4 w-4" />
         </motion.a>
       </div>

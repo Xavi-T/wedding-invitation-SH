@@ -9,6 +9,7 @@ import {
   type ResolvedInvitation,
 } from "@/config/wedding";
 import { getSupabaseBrowserClient, type WishRecord } from "@/lib/supabase";
+import { EN_WISH_PRESETS, UI_TEXT, useLocale } from "@/lib/i18n";
 import { SectionHeading } from "./BotanicalDecor";
 
 interface GuestbookSectionProps {
@@ -50,6 +51,10 @@ export function GuestbookSection({
   invitation,
   initialWishes,
 }: GuestbookSectionProps) {
+  const { locale } = useLocale();
+  const t = UI_TEXT[locale].guestbook;
+  const activePresets =
+    locale === "en" ? EN_WISH_PRESETS : weddingConfig.wishPresets;
   const [wishes, setWishes] = useState<WishRecord[]>(initialWishes);
   const [filterSide, setFilterSide] = useState<"all" | GuestSide>("all");
 
@@ -104,11 +109,11 @@ export function GuestbookSection({
     setErrorMsg(null);
 
     if (senderName.trim().length < 2) {
-      setErrorMsg("Vui lòng nhập tên của bạn nhé.");
+      setErrorMsg(t.errName);
       return;
     }
     if (message.trim().length < 4) {
-      setErrorMsg("Hãy viết đôi lời chúc gửi tới Văn Sơn & Lan Hương nhé.");
+      setErrorMsg(t.errMessage);
       return;
     }
 
@@ -151,7 +156,7 @@ export function GuestbookSection({
       });
       setTimeout(() => setJustSent(false), 3500);
     } catch {
-      setErrorMsg("Kết nối bị gián đoạn, bạn vui lòng thử lại nhé.");
+      setErrorMsg(t.errNetwork);
     } finally {
       setSubmitting(false);
     }
@@ -188,8 +193,8 @@ export function GuestbookSection({
       <div className="mx-auto max-w-5xl">
         <SectionHeading
           script="Guestbook & Wishes"
-          title="Sổ Lưu Bút Lời Chúc"
-          subtitle="Để lại vài dòng chúc mừng hoặc nhắn nhủ cho Sơn & Hương — tụi mình sẽ đọc hết từng lời chúc của mọi người."
+          title={t.title}
+          subtitle={t.subtitle}
         />
 
         <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
@@ -204,7 +209,7 @@ export function GuestbookSection({
             <div className="mb-4 flex items-center gap-2 text-rose-deep">
               <MessageCircleHeart className="h-5 w-5" />
               <h3 className="font-serif text-xl font-semibold text-ink">
-                Viết lời chúc của bạn
+                {t.composerTitle}
               </h3>
             </div>
 
@@ -225,7 +230,7 @@ export function GuestbookSection({
                   htmlFor="wish-name"
                   className="mb-1 block text-xs font-semibold tracking-wider text-ink-soft uppercase"
                 >
-                  Tên của bạn *
+                  {t.nameLabel}
                 </label>
                 <input
                   id="wish-name"
@@ -234,21 +239,21 @@ export function GuestbookSection({
                   maxLength={80}
                   value={senderName}
                   onChange={(e) => setSenderName(e.target.value)}
-                  placeholder="Nhập tên hiển thị..."
+                  placeholder={t.namePlaceholder}
                   className="w-full rounded-2xl border border-rose-light bg-cream px-4 py-2.5 text-base text-ink outline-none transition placeholder:text-ink-muted focus:border-rose-main focus:ring-2 focus:ring-rose-light/60 sm:text-sm"
                 />
               </div>
 
               <div>
                 <span className="mb-1.5 block text-xs font-semibold tracking-wider text-ink-soft uppercase">
-                  Bạn là khách phía
+                  {t.sideLabel}
                 </span>
                 <div className="grid grid-cols-3 gap-2">
                   {(
                     [
-                      { id: "groom", label: "Nhà Trai" },
-                      { id: "bride", label: "Nhà Gái" },
-                      { id: "both", label: "Bạn chung" },
+                      { id: "groom", label: t.sideOptions.groom },
+                      { id: "bride", label: t.sideOptions.bride },
+                      { id: "both", label: t.sideOptions.both },
                     ] as const
                   ).map((opt) => (
                     <button
@@ -272,7 +277,7 @@ export function GuestbookSection({
                   htmlFor="wish-message"
                   className="mb-1 block text-xs font-semibold tracking-wider text-ink-soft uppercase"
                 >
-                  Lời chúc mừng *
+                  {t.messageLabel}
                 </label>
                 <textarea
                   id="wish-message"
@@ -281,7 +286,7 @@ export function GuestbookSection({
                   maxLength={500}
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
-                  placeholder="Viết vài dòng chúc mừng Sơn & Hương..."
+                  placeholder={t.messagePlaceholder}
                   className="w-full resize-none rounded-2xl border border-rose-light bg-cream px-4 py-3 text-base text-ink outline-none transition placeholder:text-ink-muted focus:border-rose-main focus:ring-2 focus:ring-rose-light/60 sm:text-sm"
                 />
               </div>
@@ -290,17 +295,17 @@ export function GuestbookSection({
               <div>
                 <p className="mb-1.5 flex items-center gap-1 text-[11px] font-medium text-ink-muted">
                   <Sparkles className="h-3 w-3 text-rose-main" />
-                  <span>Gợi ý lời chúc nhanh (chạm để điền):</span>
+                  <span>{t.presetHint}</span>
                 </p>
                 <div className="flex flex-wrap gap-1.5">
-                  {weddingConfig.wishPresets.slice(0, 3).map((preset, idx) => (
+                  {activePresets.slice(0, 3).map((preset, idx) => (
                     <button
                       key={idx}
                       type="button"
                       onClick={() => setMessage(preset)}
                       className="rounded-full border border-rose-light/80 bg-blush/65 px-3 py-1 text-[11px] text-ink-soft transition hover:border-rose-main hover:bg-blush hover:text-rose-deep"
                     >
-                      Mẫu chúc #{idx + 1}
+                      {t.presetChip(idx + 1)}
                     </button>
                   ))}
                 </div>
@@ -314,7 +319,7 @@ export function GuestbookSection({
 
               {justSent && (
                 <p className="rounded-xl border border-sage-main/30 bg-sage-soft px-3.5 py-2 text-xs font-medium text-[#9CE0CD]">
-                  Đã đăng lời chúc của bạn lên tường lưu bút! Cảm ơn bạn thật nhiều.
+                  {t.sentSuccess}
                 </p>
               )}
 
@@ -326,12 +331,12 @@ export function GuestbookSection({
                 {submitting ? (
                   <>
                     <Loader2 className="h-4 w-4 animate-spin" />
-                    <span>Đang gửi...</span>
+                    <span>{t.submittingBtn}</span>
                   </>
                 ) : (
                   <>
                     <Send className="h-4 w-4" />
-                    <span>Gửi Lời Chúc Ngay</span>
+                    <span>{t.submitBtn}</span>
                   </>
                 )}
               </button>
@@ -345,15 +350,15 @@ export function GuestbookSection({
                 <span className="font-semibold text-rose-deep">
                   {filteredWishes.length}
                 </span>{" "}
-                lời chúc đã được gửi tới hai bạn
+                {t.wallCountSuffix}
               </p>
 
               <div className="flex gap-1.5 rounded-full border border-rose-light/70 bg-cream/90 p-1">
                 {(
                   [
-                    { id: "all", label: "Tất cả" },
-                    { id: "groom", label: "Nhà Trai" },
-                    { id: "bride", label: "Nhà Gái" },
+                    { id: "all", label: t.filterAll },
+                    { id: "groom", label: t.sideOptions.groom },
+                    { id: "bride", label: t.sideOptions.bride },
                   ] as const
                 ).map((tab) => (
                   <button
@@ -376,11 +381,13 @@ export function GuestbookSection({
               <AnimatePresence initial={false}>
                 {filteredWishes.length === 0 ? (
                   <div className="glass-card rounded-3xl p-8 text-center text-sm text-ink-soft">
-                    Hãy là người đầu tiên gửi lời chúc cho mục này nhé!
+                    {t.emptyWall}
                   </div>
                 ) : (
                   filteredWishes.map((wish) => {
                     const badge = SIDE_BADGE[wish.side] ?? SIDE_BADGE.both;
+                    const badgeText =
+                      t.sideOptions[wish.side] ?? t.sideOptions.both;
                     const isLiked = Boolean(likedIds[wish.id]);
                     return (
                       <motion.article
@@ -401,7 +408,7 @@ export function GuestbookSection({
                               <span
                                 className={`rounded-full px-2.5 py-0.5 text-[11px] font-medium ${badge.className}`}
                               >
-                                {badge.text}
+                                {badgeText}
                               </span>
                             </div>
                             <p className="mt-0.5 text-[11px] text-ink-muted">

@@ -13,7 +13,6 @@ import {
   Sparkles,
 } from "lucide-react";
 import {
-  getBothDaysSummary,
   weddingConfig,
   type EventSlot,
   type FamilySide,
@@ -21,6 +20,13 @@ import {
 } from "@/config/wedding";
 import { downloadEventIcs } from "@/lib/calendar";
 import { copyToClipboard } from "@/lib/clipboard";
+import {
+  getLocalizedBothDaysSummary,
+  getLocalizedFamily,
+  getLocalizedSlot,
+  UI_TEXT,
+  useLocale,
+} from "@/lib/i18n";
 import { SectionHeading } from "./BotanicalDecor";
 
 interface EventsSectionProps {
@@ -44,8 +50,12 @@ function EventSlotCard({
   showVenueActions?: boolean;
 }) {
   const [copiedAddr, setCopiedAddr] = useState(false);
+  const { locale } = useLocale();
+  const t = UI_TEXT[locale].events;
   const family = weddingConfig.families[slot.side];
-  const copyableAddress = slot.copyAddress || slot.address;
+  const locFamily = getLocalizedFamily(slot.side, locale);
+  const locSlot = getLocalizedSlot(slot, locale);
+  const copyableAddress = slot.copyAddress || locSlot.address;
 
   const handleCopyAddress = async () => {
     const ok = await copyToClipboard(copyableAddress);
@@ -71,45 +81,43 @@ function EventSlotCard({
         <div className="mb-3 inline-flex items-center gap-1.5 rounded-full bg-rose-deep px-3.5 py-1 text-[11px] font-medium text-cream">
           <Sparkles className="h-3.5 w-3.5" />
           <span>
-            {guestName
-              ? `Trân trọng đón tiếp ${guestName}`
-              : "Trân trọng kính mời"}
+            {guestName ? t.invitedNamedBadge(guestName) : t.invitedBadge}
           </span>
         </div>
       )}
 
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <span className="rounded-full border border-sage-main/30 bg-sage-soft px-3 py-1 text-xs font-semibold text-[#9CE0CD]">
-          {slot.shortLabel}
+          {locSlot.shortLabel}
         </span>
         <span className="font-serif text-lg font-semibold text-rose-deep">
-          {slot.timeText} • {slot.weekday}
+          {locSlot.timeText} • {locSlot.weekday}
         </span>
       </div>
 
       <h3 className="mt-3 font-serif text-2xl font-semibold text-ink">
-        {slot.title}
+        {locSlot.title}
       </h3>
-      <p className="mt-1 text-sm text-ink-soft">{slot.subtitle}</p>
+      <p className="mt-1 text-sm text-ink-soft">{locSlot.subtitle}</p>
 
       <div className="mt-4 space-y-2 rounded-2xl bg-cream/85 p-3.5 text-sm sm:p-4">
         <div className="flex flex-wrap items-center justify-between gap-2.5 text-ink">
           <div className="flex items-center gap-2.5">
             <Clock className="h-4 w-4 shrink-0 text-rose-deep" />
             <span>
-              <strong>{slot.timeText}</strong> — {slot.weekday},{" "}
-              <strong>{slot.dateText}</strong>
-              {slot.lunarDate ? ` (${slot.lunarDate})` : ""}
+              <strong>{locSlot.timeText}</strong> — {locSlot.weekday},{" "}
+              <strong>{locSlot.dateText}</strong>
+              {locSlot.lunarDate ? ` (${locSlot.lunarDate})` : ""}
             </span>
           </div>
           {!showVenueActions && (
             <button
               type="button"
-              onClick={() => downloadEventIcs(slot, guestName)}
+              onClick={() => downloadEventIcs(locSlot, guestName)}
               className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-rose-main/40 bg-blush/70 px-3 py-1.5 text-xs font-medium text-rose-deep transition hover:bg-blush"
             >
               <CalendarPlus className="h-3.5 w-3.5 shrink-0" />
-              <span>Lưu lịch</span>
+              <span>{t.saveCalendarShort}</span>
             </button>
           )}
         </div>
@@ -117,9 +125,9 @@ function EventSlotCard({
           <div className="flex items-start gap-2.5 text-ink-soft">
             <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-rose-deep" />
             <div>
-              <p className="font-medium text-ink">{slot.locationName}</p>
+              <p className="font-medium text-ink">{locSlot.locationName}</p>
               <p className="text-xs leading-relaxed text-ink-soft">
-                {slot.address}
+                {locSlot.address}
               </p>
             </div>
           </div>
@@ -135,7 +143,7 @@ function EventSlotCard({
             className="btn-shimmer inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-full bg-rose-deep px-4 py-2.5 text-xs font-semibold text-cream shadow-sm transition hover:bg-[#f7d0ba] sm:text-sm"
           >
             <MapPin className="h-4 w-4 shrink-0" />
-            <span>Chỉ đường Google Maps</span>
+            <span>{t.directionsBtn}</span>
             <ExternalLink className="h-3.5 w-3.5 shrink-0 opacity-80" />
           </a>
           <div className="grid grid-cols-2 gap-2 sm:flex sm:gap-2">
@@ -147,22 +155,22 @@ function EventSlotCard({
               {copiedAddr ? (
                 <>
                   <Check className="h-4 w-4 shrink-0 text-[#9CE0CD]" />
-                  <span className="text-[#9CE0CD]">Đã copy</span>
+                  <span className="text-[#9CE0CD]">{t.copiedShort}</span>
                 </>
               ) : (
                 <>
                   <Copy className="h-4 w-4 shrink-0" />
-                  <span>Copy địa chỉ</span>
+                  <span>{t.copyAddr}</span>
                 </>
               )}
             </button>
             <button
               type="button"
-              onClick={() => downloadEventIcs(slot, guestName)}
+              onClick={() => downloadEventIcs(locSlot, guestName)}
               className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full border border-rose-main/40 bg-cream px-3.5 py-2.5 text-xs font-medium text-rose-deep transition hover:bg-blush sm:px-4 sm:text-sm"
             >
               <CalendarPlus className="h-4 w-4 shrink-0" />
-              <span>Lưu vào Lịch</span>
+              <span>{t.saveCalendarFull}</span>
             </button>
           </div>
           {family.contactPhone && (
@@ -172,8 +180,7 @@ function EventSlotCard({
             >
               <PhoneCall className="h-3.5 w-3.5 shrink-0" />
               <span>
-                Hỗ trợ tìm đường ({family.contactName || family.label}):{" "}
-                {family.contactPhone}
+                {t.callSupport(locFamily.contactName, family.contactPhone)}
               </span>
             </a>
           )}
@@ -185,8 +192,12 @@ function EventSlotCard({
 
 function SharedVenueCard({ slot }: { slot: EventSlot }) {
   const [copiedAddr, setCopiedAddr] = useState(false);
+  const { locale } = useLocale();
+  const t = UI_TEXT[locale].events;
   const family = weddingConfig.families[slot.side];
-  const copyableAddress = slot.copyAddress || slot.address;
+  const locFamily = getLocalizedFamily(slot.side, locale);
+  const locSlot = getLocalizedSlot(slot, locale);
+  const copyableAddress = slot.copyAddress || locSlot.address;
 
   const handleCopyAddress = async () => {
     const ok = await copyToClipboard(copyableAddress);
@@ -209,13 +220,13 @@ function SharedVenueCard({ slot }: { slot: EventSlot }) {
         </div>
         <div className="min-w-0">
           <p className="text-[11px] font-semibold tracking-[0.18em] text-rose-deep uppercase">
-            Địa điểm tổ chức · {family.label} (chung cho cả 2 buổi)
+            {t.sharedVenueLabel(locFamily.label)}
           </p>
           <p className="mt-1 font-serif text-xl font-semibold text-ink">
-            {slot.locationName}
+            {locSlot.locationName}
           </p>
           <p className="mt-0.5 text-xs leading-relaxed text-ink-soft">
-            {slot.address}
+            {locSlot.address}
           </p>
         </div>
       </div>
@@ -228,7 +239,7 @@ function SharedVenueCard({ slot }: { slot: EventSlot }) {
           className="btn-shimmer inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-full bg-rose-deep px-4 py-2.5 text-xs font-semibold text-cream shadow-sm transition hover:bg-[#f7d0ba] sm:text-sm"
         >
           <MapPin className="h-4 w-4 shrink-0" />
-          <span>Chỉ đường Google Maps</span>
+          <span>{t.directionsBtn}</span>
           <ExternalLink className="h-3.5 w-3.5 shrink-0 opacity-80" />
         </a>
 
@@ -240,12 +251,12 @@ function SharedVenueCard({ slot }: { slot: EventSlot }) {
           {copiedAddr ? (
             <>
               <Check className="h-4 w-4 shrink-0 text-[#9CE0CD]" />
-              <span className="text-[#9CE0CD]">Đã copy địa chỉ</span>
+              <span className="text-[#9CE0CD]">{t.copiedAddr}</span>
             </>
           ) : (
             <>
               <Copy className="h-4 w-4 shrink-0" />
-              <span>Copy địa chỉ</span>
+              <span>{t.copyAddr}</span>
             </>
           )}
         </button>
@@ -257,8 +268,7 @@ function SharedVenueCard({ slot }: { slot: EventSlot }) {
           >
             <PhoneCall className="h-3.5 w-3.5 shrink-0" />
             <span>
-              Hỗ trợ tìm đường ({family.contactName || family.label}):{" "}
-              {family.contactPhone}
+              {t.callSupport(locFamily.contactName, family.contactPhone)}
             </span>
           </a>
         )}
@@ -271,8 +281,11 @@ export function EventsSection({ invitation }: EventsSectionProps) {
   const [activeSide, setActiveSide] = useState<FamilySide>(
     invitation.preferredSide
   );
+  const { locale } = useLocale();
+  const t = UI_TEXT[locale].events;
 
   const activeFamily = weddingConfig.families[activeSide];
+  const preferredLocFamily = getLocalizedFamily(invitation.preferredSide, locale);
   const spotlight = invitation.spotlightSlot;
 
   const displayedSlots = activeFamily.slots.map((slot) =>
@@ -292,8 +305,8 @@ export function EventsSection({ invitation }: EventsSectionProps) {
       <div className="mx-auto max-w-5xl">
         <SectionHeading
           script="Wedding Schedule"
-          title="Thời Gian & Địa Điểm"
-          subtitle="Lịch đón tiếp và địa điểm tổ chức tại hai gia đình — bấm vào chỉ đường để mở Google Maps nhanh."
+          title={t.title}
+          subtitle={t.subtitle}
         />
 
         {/* Warm Both-Days Banner (only when invited to both days) */}
@@ -307,19 +320,14 @@ export function EventsSection({ invitation }: EventsSectionProps) {
           >
             <div className="inline-flex items-center gap-1.5 rounded-full bg-rose-deep px-3.5 py-1 text-[11px] font-medium text-cream">
               <Sparkles className="h-3.5 w-3.5" />
-              <span>Hẹn Gặp Chung Vui Cả 2 Ngày</span>
+              <span>{t.bothDaysTitle}</span>
             </div>
             <p className="mt-2.5 text-sm leading-relaxed text-ink">
-              Hẹn gặp{" "}
-              <strong className="text-rose-deep">
-                {invitation.guestName || "bạn"}
-              </strong>{" "}
-              đến chung vui cả 2 buổi cùng gia đình{" "}
-              <strong>
-                {weddingConfig.families[invitation.preferredSide].label}
-              </strong>
-              :{" "}
-              <strong>{getBothDaysSummary(invitation.preferredSide)}</strong>!
+              {t.bothDaysLine(
+                invitation.guestName || t.defaultFriend,
+                preferredLocFamily.label,
+                getLocalizedBothDaysSummary(invitation.preferredSide, locale)
+              )}
             </p>
           </motion.div>
         ) : null}
@@ -330,7 +338,7 @@ export function EventsSection({ invitation }: EventsSectionProps) {
             {/* Spring Morphing Tabs */}
             <div className="mx-auto mb-6 flex max-w-md rounded-full border border-rose-light/80 bg-blush/75 p-1.5">
               {(["groom", "bride"] as FamilySide[]).map((side) => {
-                const family = weddingConfig.families[side];
+                const locFam = getLocalizedFamily(side, locale);
                 const selected = activeSide === side;
                 return (
                   <button
@@ -353,7 +361,7 @@ export function EventsSection({ invitation }: EventsSectionProps) {
                       />
                     )}
                     <span className="relative z-10">
-                      {family.label} ({family.personName})
+                      {locFam.label} ({locFam.personName})
                     </span>
                   </button>
                 );
@@ -402,12 +410,12 @@ export function EventsSection({ invitation }: EventsSectionProps) {
                 January 2027
               </p>
               <h3 className="font-serif text-xl font-semibold tracking-wider text-ink uppercase">
-                Tháng 01 · 2027
+                {t.monthTitle}
               </h3>
             </div>
 
             <div className="mt-5 grid grid-cols-7 gap-1 text-center text-xs font-semibold text-ink-muted">
-              {WEEKDAYS.map((wd) => (
+              {t.weekdays.map((wd) => (
                 <div key={wd} className="py-1.5">
                   {wd}
                 </div>
@@ -484,24 +492,27 @@ export function EventsSection({ invitation }: EventsSectionProps) {
             </div>
 
             <div className="mt-5 space-y-2 border-t border-rose-light/60 pt-4 text-xs text-ink-soft">
-              {displayedSlots.map((slot, index) => (
-                <div key={slot.id} className="flex items-center gap-2">
-                  <span
-                    className={`h-3 w-3 shrink-0 rounded-full border ${
-                      index === 0
-                        ? "border-sage-main bg-sage-soft"
-                        : "border-rose-deep bg-rose-light"
-                    }`}
-                  />
-                  <span>
-                    <strong>
-                      {slot.dateText.slice(0, 5)} ({slot.weekday}
-                      {slot.lunarDate ? ` · ${slot.lunarDate}` : ""})
-                    </strong>
-                    : {slot.title} · <strong>{slot.timeText}</strong>
-                  </span>
-                </div>
-              ))}
+              {displayedSlots.map((slot, index) => {
+                const locSlot = getLocalizedSlot(slot, locale);
+                return (
+                  <div key={slot.id} className="flex items-center gap-2">
+                    <span
+                      className={`h-3 w-3 shrink-0 rounded-full border ${
+                        index === 0
+                          ? "border-sage-main bg-sage-soft"
+                          : "border-rose-deep bg-rose-light"
+                      }`}
+                    />
+                    <span>
+                      <strong>
+                        {locSlot.dateText.slice(0, 5)} ({locSlot.weekday}
+                        {locSlot.lunarDate ? ` · ${locSlot.lunarDate}` : ""})
+                      </strong>
+                      : {locSlot.title} · <strong>{locSlot.timeText}</strong>
+                    </span>
+                  </div>
+                );
+              })}
             </div>
           </motion.div>
         </div>

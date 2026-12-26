@@ -6,12 +6,17 @@ import { CheckCircle2, Heart, Loader2, Send, Users } from "lucide-react";
 import {
   getAllSlots,
   getBothDaysSlotId,
-  getBothDaysSummary,
   getFamilySlots,
   isBothDaysSlotId,
   type GuestSide,
   type ResolvedInvitation,
 } from "@/config/wedding";
+import {
+  getLocalizedBothDaysSummary,
+  getLocalizedSlot,
+  UI_TEXT,
+  useLocale,
+} from "@/lib/i18n";
 import { SectionHeading } from "./BotanicalDecor";
 
 interface RsvpSectionProps {
@@ -19,6 +24,8 @@ interface RsvpSectionProps {
 }
 
 export function RsvpSection({ invitation }: RsvpSectionProps) {
+  const { locale } = useLocale();
+  const t = UI_TEXT[locale].rsvp;
   const initialFamilySide = invitation.hasExplicitSide
     ? invitation.preferredSide
     : "groom";
@@ -89,7 +96,7 @@ export function RsvpSection({ invitation }: RsvpSectionProps) {
     setErrorMsg(null);
 
     if (guestName.trim().length < 2) {
-      setErrorMsg("Vui lòng nhập họ tên của bạn nhé.");
+      setErrorMsg(t.errName);
       return;
     }
 
@@ -115,16 +122,14 @@ export function RsvpSection({ invitation }: RsvpSectionProps) {
       };
 
       if (!response.ok || !payload.ok) {
-        setErrorMsg(
-          payload.error || "Không thể gửi xác nhận lúc này. Vui lòng thử lại."
-        );
+        setErrorMsg(payload.error || t.errGeneric);
         return;
       }
 
       setSubmitted(true);
       void triggerPastelConfetti();
     } catch {
-      setErrorMsg("Kết nối bị gián đoạn. Vui lòng kiểm tra mạng và thử lại.");
+      setErrorMsg(t.errNetwork);
     } finally {
       setSubmitting(false);
     }
@@ -135,8 +140,8 @@ export function RsvpSection({ invitation }: RsvpSectionProps) {
       <div className="mx-auto max-w-2xl">
         <SectionHeading
           script="Join Us"
-          title="Xác Nhận Tham Dự"
-          subtitle="Cho tụi mình biết bạn có sắp xếp đến chung vui được không để hai gia đình chuẩn bị đón tiếp chu đáo nhé."
+          title={t.title}
+          subtitle={t.subtitle}
         />
 
         <motion.div
@@ -159,12 +164,10 @@ export function RsvpSection({ invitation }: RsvpSectionProps) {
                   <CheckCircle2 className="h-9 w-9" />
                 </div>
                 <h3 className="mt-4 font-serif text-3xl font-semibold text-ink">
-                  Cảm ơn {guestName}!
+                  {t.thankYou(guestName)}
                 </h3>
                 <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-ink-soft">
-                  {attendance === "declined"
-                    ? "Cảm ơn bạn đã báo trước cho Sơn & Hương nhé. Tiếc quá dịp này chưa gặp được, hẹn hôm khác tụi mình tụ tập sau nha!"
-                    : "Sơn & Hương đã nhận được phản hồi của bạn rồi. Hẹn gặp bạn trong ngày vui của hai đứa nhé!"}
+                  {attendance === "declined" ? t.declinedMsg : t.attendingMsg}
                 </p>
 
                 <div className="mt-6 flex flex-wrap justify-center gap-3">
@@ -173,14 +176,14 @@ export function RsvpSection({ invitation }: RsvpSectionProps) {
                     className="btn-shimmer inline-flex items-center gap-2 rounded-full bg-rose-deep px-6 py-2.5 text-sm font-medium text-cream"
                   >
                     <Heart className="h-4 w-4 fill-cream/80" />
-                    <span>Viết thêm lời chúc</span>
+                    <span>{t.writeMoreWishes}</span>
                   </a>
                   <button
                     type="button"
                     onClick={() => setSubmitted(false)}
                     className="rounded-full border border-rose-main/35 bg-cream px-5 py-2.5 text-sm font-medium text-ink-soft transition hover:bg-blush"
                   >
-                    Cập nhật lại thông tin
+                    {t.updateInfo}
                   </button>
                 </div>
               </motion.div>
@@ -211,7 +214,7 @@ export function RsvpSection({ invitation }: RsvpSectionProps) {
                     htmlFor="rsvp-name"
                     className="mb-1.5 block text-xs font-semibold tracking-wider text-ink-soft uppercase"
                   >
-                    Họ và tên của bạn *
+                    {t.nameLabel}
                   </label>
                   <input
                     id="rsvp-name"
@@ -220,7 +223,7 @@ export function RsvpSection({ invitation }: RsvpSectionProps) {
                     maxLength={100}
                     value={guestName}
                     onChange={(e) => setGuestName(e.target.value)}
-                    placeholder="VD: Nguyễn Minh Anh"
+                    placeholder={t.namePlaceholder}
                     className="w-full rounded-2xl border border-rose-light bg-cream/90 px-4 py-3 text-base text-ink outline-none transition placeholder:text-ink-muted focus:border-rose-main focus:ring-2 focus:ring-rose-light/60 sm:text-sm"
                   />
                 </div>
@@ -228,14 +231,14 @@ export function RsvpSection({ invitation }: RsvpSectionProps) {
                 {/* Family Side Selector */}
                 <div>
                   <span className="mb-2 block text-xs font-semibold tracking-wider text-ink-soft uppercase">
-                    Bạn là khách mời của
+                    {t.sideLabel}
                   </span>
                   <div className="grid grid-cols-3 gap-2">
                     {(
                       [
-                        { id: "groom", label: "Nhà Trai" },
-                        { id: "bride", label: "Nhà Gái" },
-                        { id: "both", label: "Cả hai bên" },
+                        { id: "groom", label: t.sideOptions.groom },
+                        { id: "bride", label: t.sideOptions.bride },
+                        { id: "both", label: t.sideOptions.both },
                       ] as const
                     ).map((option) => {
                       const active = side === option.id;
@@ -263,7 +266,7 @@ export function RsvpSection({ invitation }: RsvpSectionProps) {
                     htmlFor="rsvp-slot"
                     className="mb-1.5 block text-xs font-semibold tracking-wider text-ink-soft uppercase"
                   >
-                    Buổi tiệc bạn dự định tham dự
+                    {t.slotLabel}
                   </label>
                   <select
                     id="rsvp-slot"
@@ -272,28 +275,31 @@ export function RsvpSection({ invitation }: RsvpSectionProps) {
                     className="w-full rounded-2xl border border-rose-light bg-cream/90 px-4 py-3 text-base text-ink outline-none transition focus:border-rose-main focus:ring-2 focus:ring-rose-light/60 sm:text-sm"
                   >
                     <option value={bothDaysOptionId}>
-                      Tham dự cả 2 ngày — {getBothDaysSummary(side)}
+                      {t.bothDaysOption(getLocalizedBothDaysSummary(side, locale))}
                     </option>
-                    {availableSlots.map((slot) => (
-                      <option key={slot.id} value={slot.id}>
-                        {slot.title} — {slot.timeText} ({slot.weekday},{" "}
-                        {slot.dateText})
-                      </option>
-                    ))}
+                    {availableSlots.map((slot) => {
+                      const locSlot = getLocalizedSlot(slot, locale);
+                      return (
+                        <option key={slot.id} value={slot.id}>
+                          {locSlot.title} — {locSlot.timeText} ({locSlot.weekday},{" "}
+                          {locSlot.dateText})
+                        </option>
+                      );
+                    })}
                   </select>
                 </div>
 
                 {/* Attendance Status */}
                 <div>
                   <span className="mb-2 block text-xs font-semibold tracking-wider text-ink-soft uppercase">
-                    Xác nhận tham dự *
+                    {t.attendanceLabel}
                   </span>
                   <div className="grid gap-2 sm:grid-cols-3">
                     {(
                       [
-                        { id: "attending", label: "Chắc chắn đến" },
-                        { id: "maybe", label: "Chưa chắc chắn" },
-                        { id: "declined", label: "Rất tiếc bận mất" },
+                        { id: "attending", label: t.attendanceOptions.attending },
+                        { id: "maybe", label: t.attendanceOptions.maybe },
+                        { id: "declined", label: t.attendanceOptions.declined },
                       ] as const
                     ).map((item) => {
                       const active = attendance === item.id;
@@ -329,7 +335,7 @@ export function RsvpSection({ invitation }: RsvpSectionProps) {
                     >
                       <span className="mb-2 flex items-center gap-1.5 text-xs font-semibold tracking-wider text-ink-soft uppercase">
                         <Users className="h-3.5 w-3.5 text-rose-deep" />
-                        <span>Số lượng người tham dự</span>
+                        <span>{t.guestCountLabel}</span>
                       </span>
                       <div className="grid grid-cols-5 gap-2">
                         {[1, 2, 3, 4, 5].map((num) => (
@@ -357,7 +363,7 @@ export function RsvpSection({ invitation }: RsvpSectionProps) {
                     htmlFor="rsvp-note"
                     className="mb-1.5 block text-xs font-semibold tracking-wider text-ink-soft uppercase"
                   >
-                    Lời nhắn / Ghi chú thêm (không bắt buộc)
+                    {t.noteLabel}
                   </label>
                   <textarea
                     id="rsvp-note"
@@ -365,7 +371,7 @@ export function RsvpSection({ invitation }: RsvpSectionProps) {
                     maxLength={500}
                     value={note}
                     onChange={(e) => setNote(e.target.value)}
-                    placeholder="VD: Mình đi cùng gia đình, hoặc cần hỗ trợ sắp xếp bàn..."
+                    placeholder={t.notePlaceholder}
                     className="w-full resize-none rounded-2xl border border-rose-light bg-cream/90 px-4 py-3 text-base text-ink outline-none transition placeholder:text-ink-muted focus:border-rose-main focus:ring-2 focus:ring-rose-light/60 sm:text-sm"
                   />
                 </div>
@@ -384,12 +390,12 @@ export function RsvpSection({ invitation }: RsvpSectionProps) {
                   {submitting ? (
                     <>
                       <Loader2 className="h-4 w-4 animate-spin" />
-                      <span>Đang gửi xác nhận...</span>
+                      <span>{t.submittingBtn}</span>
                     </>
                   ) : (
                     <>
                       <Send className="h-4 w-4" />
-                      <span>Gửi Xác Nhận Tham Dự</span>
+                      <span>{t.submitBtn}</span>
                     </>
                   )}
                 </button>

@@ -18,6 +18,7 @@ interface HomePageProps {
     slot?: string | string[];
     time?: string | string[];
     date?: string | string[];
+    lang?: string | string[];
   }>;
 }
 
@@ -36,20 +37,41 @@ export async function generateMetadata({
     slot: firstParam(params.slot),
     time: firstParam(params.time),
     date: firstParam(params.date),
+    lang: firstParam(params.lang),
   });
 
   const media = getMediaManifest();
   const ogImage = media.ogCover || media.heroCover || media.gallery[0]?.src;
-  const familyLabel = weddingConfig.families[invitation.preferredSide].label;
+  const isEn = invitation.initialLocale === "en";
+  const familyLabel = isEn
+    ? invitation.preferredSide === "groom"
+      ? "Groom's family"
+      : "Bride's family"
+    : weddingConfig.families[invitation.preferredSide].label;
 
-  const title = invitation.guestName
-    ? `Thiệp Mời ${invitation.guestName} — Đám Cưới ${weddingConfig.couple.displayTitle}`
-    : `Thiệp Cưới Online | ${weddingConfig.couple.displayTitle} — 17.01.2027`;
+  const title = isEn
+    ? invitation.guestName
+      ? `Wedding Invitation for ${invitation.guestName} — Van Son & Lan Huong`
+      : `Wedding Invitation | Van Son & Lan Huong — Jan 16–17, 2027`
+    : invitation.guestName
+      ? `Thiệp Mời ${invitation.guestName} — Đám Cưới ${weddingConfig.couple.displayTitle}`
+      : `Thiệp Cưới Online | ${weddingConfig.couple.displayTitle} — 17.01.2027`;
 
-  const greetingTarget = invitation.guestName || "quý vị cùng gia đình";
+  const greetingTarget =
+    invitation.guestName ||
+    (isEn ? "you and your family" : "quý vị cùng gia đình");
   let description: string;
 
-  if (invitation.invitedAllDays) {
+  if (isEn) {
+    if (invitation.invitedAllDays) {
+      description = `Warmly inviting ${greetingTarget} to celebrate both days with the ${familyLabel} on Jan 16 & Jan 17, 2027.`;
+    } else if (invitation.spotlightSlot) {
+      const slot = invitation.spotlightSlot;
+      description = `Warmly inviting ${greetingTarget} to join Van Son & Lan Huong's celebration at ${slot.timeText} on ${slot.dateText}.`;
+    } else {
+      description = `Warmly inviting ${greetingTarget} to celebrate the wedding of Van Son & Lan Huong on January 16 – 17, 2027 in Hai Phong, Vietnam.`;
+    }
+  } else if (invitation.invitedAllDays) {
     description = `Trân trọng mời ${greetingTarget} đến chung vui cả 2 ngày cùng gia đình ${familyLabel}: ${getBothDaysSummary(invitation.preferredSide)}.`;
   } else if (invitation.spotlightSlot) {
     const slot = invitation.spotlightSlot;
@@ -67,7 +89,7 @@ export async function generateMetadata({
       title,
       description,
       type: "website",
-      locale: "vi_VN",
+      locale: isEn ? "en_US" : "vi_VN",
       ...(ogImage
         ? { images: [{ url: ogImage, width: 1200, height: 630, alt: title }] }
         : {}),
@@ -109,6 +131,7 @@ export default async function HomePage({ searchParams }: HomePageProps) {
     slot: firstParam(params.slot),
     time: firstParam(params.time),
     date: firstParam(params.date),
+    lang: firstParam(params.lang),
   });
 
   const media = getMediaManifest();

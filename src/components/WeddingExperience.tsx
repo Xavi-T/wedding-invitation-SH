@@ -4,6 +4,7 @@ import { useState } from "react";
 import { motion } from "motion/react";
 import { Gift, Heart } from "lucide-react";
 import { weddingConfig, type ResolvedInvitation } from "@/config/wedding";
+import { LocaleProvider, UI_TEXT, useLocale } from "@/lib/i18n";
 import type { MediaManifest } from "@/lib/media";
 import type { WishRecord } from "@/lib/supabase";
 import { CoupleSection } from "./CoupleSection";
@@ -15,6 +16,7 @@ import { GiftModal } from "./GiftModal";
 import { GlowingRibbonOverlay } from "./GlowingRibbonOverlay";
 import { GuestbookSection } from "./GuestbookSection";
 import { HeroSection } from "./HeroSection";
+import { LanguageToggle } from "./LanguageToggle";
 import { LoveStoryTimeline } from "./LoveStoryTimeline";
 import { MusicPlayer } from "./MusicPlayer";
 import { PhotoGallery } from "./PhotoGallery";
@@ -29,17 +31,22 @@ interface WeddingExperienceProps {
   initialWishes: WishRecord[];
 }
 
-export function WeddingExperience({
+function WeddingExperienceContent({
   invitation,
   media,
   initialWishes,
 }: WeddingExperienceProps) {
   const [envelopeOpen, setEnvelopeOpen] = useState(false);
   const [giftModalOpen, setGiftModalOpen] = useState(false);
+  const { locale } = useLocale();
+  const t = UI_TEXT[locale];
 
   return (
     <SmoothScrollProvider enabled={envelopeOpen}>
       <div className="pastel-paper relative min-h-screen">
+        {/* Always-accessible VI / EN Language Switcher (works on Envelope & Main Page) */}
+        <LanguageToggle />
+
         {/* Interactive 3D Wax-Seal Envelope Opening */}
         <EnvelopeIntro
           invitation={invitation}
@@ -110,11 +117,10 @@ export function WeddingExperience({
                 Wedding Gift
               </p>
               <h2 className="mt-1 font-serif text-3xl font-semibold text-ink">
-                Hộp Mừng Cưới
+                {t.gift.bannerTitle}
               </h2>
               <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-ink-soft">
-                Nếu bạn ở xa hoặc bận công việc chưa sắp xếp về chung vui được,
-                tụi mình để sẵn thông tin mừng cưới ở đây cho tiện nhé.
+                {t.gift.bannerDesc}
               </p>
               <button
                 type="button"
@@ -122,7 +128,7 @@ export function WeddingExperience({
                 className="btn-shimmer mt-6 inline-flex items-center gap-2 rounded-full bg-rose-deep px-7 py-3 text-sm font-semibold text-cream shadow-[0_0_28px_-6px_rgba(240,194,168,0.65)] transition hover:bg-[#f7d0ba]"
               >
                 <Gift className="h-4 w-4" />
-                <span>Mở Hộp Mừng Cưới (QR)</span>
+                <span>{t.gift.openBtn}</span>
               </button>
             </motion.div>
           </section>
@@ -132,13 +138,15 @@ export function WeddingExperience({
             <div className="mx-auto max-w-lg">
               <p className="font-script text-4xl text-rose-deep">Thank You</p>
               <p className="mt-2 font-serif text-2xl font-semibold text-ink">
-                {weddingConfig.couple.displayTitle}
+                {locale === "en"
+                  ? "Van Son & Lan Huong"
+                  : weddingConfig.couple.displayTitle}
               </p>
               <p className="mt-1 text-xs tracking-[0.25em] text-ink-muted uppercase">
                 {weddingConfig.couple.officialDateText}
               </p>
               <p className="mt-4 inline-flex items-center gap-1.5 text-xs text-ink-soft">
-                <span>Cảm ơn mọi người đã dành thời gian xem thiệp và chung vui cùng Sơn &amp; Hương</span>
+                <span>{t.footer.thanks}</span>
                 <Heart className="h-3.5 w-3.5 fill-rose-main text-rose-deep" />
               </p>
             </div>
@@ -164,5 +172,16 @@ export function WeddingExperience({
         />
       </div>
     </SmoothScrollProvider>
+  );
+}
+
+export function WeddingExperience(props: WeddingExperienceProps) {
+  return (
+    <LocaleProvider
+      initialLocale={props.invitation.initialLocale}
+      hasExplicitLang={props.invitation.hasExplicitLang}
+    >
+      <WeddingExperienceContent {...props} />
+    </LocaleProvider>
   );
 }

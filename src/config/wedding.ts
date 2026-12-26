@@ -418,6 +418,7 @@ export interface InvitationQueryInput {
   slot?: string;
   time?: string;
   date?: string;
+  lang?: string;
 }
 
 export interface ResolvedInvitation {
@@ -429,6 +430,8 @@ export interface ResolvedInvitation {
   spotlightSlot: EventSlot | null;
   countdownIso: string;
   countdownLabel: string;
+  initialLocale: "vi" | "en";
+  hasExplicitLang: boolean;
 }
 
 function buildCustomSlotIso(baseIso: string, dateText?: string, timeText?: string): string {
@@ -479,6 +482,9 @@ export function resolveInvitationContext(
   input: InvitationQueryInput
 ): ResolvedInvitation {
   const guestName = input.to?.trim() ? input.to.trim().slice(0, 80) : null;
+  const rawLang = input.lang?.trim().toLowerCase();
+  const hasExplicitLang = rawLang === "en" || rawLang === "vi";
+  const initialLocale: "vi" | "en" = rawLang === "en" ? "en" : "vi";
   const bothDaysRequested = isBothDaysSlotId(input.slot);
   const matchedSlot = bothDaysRequested ? null : findSlotById(input.slot);
 
@@ -513,6 +519,8 @@ export function resolveInvitationContext(
       countdownLabel: firstSlot
         ? `Đếm ngược tới tiệc đầu tiên • ${firstSlot.timeText} (${firstSlot.dateText})`
         : "Đếm ngược tới ngày chung đôi 17/01/2027",
+      initialLocale,
+      hasExplicitLang,
     };
   }
 
@@ -555,5 +563,7 @@ export function resolveInvitationContext(
       : hasExplicitSide && mainCeremonySlot
         ? `Đếm ngược tới ${mainCeremonySlot.title} • ${mainCeremonySlot.timeText} (17/01/2027)`
         : "Đếm ngược tới ngày chung đôi 17/01/2027",
+    initialLocale,
+    hasExplicitLang,
   };
 }
