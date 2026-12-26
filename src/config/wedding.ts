@@ -208,7 +208,7 @@ export const weddingConfig = {
       tag: "Chương 01",
       title: 'Khởi đầu từ tiệm bánh mì và pha "suýt tạch"',
       description:
-        'Mọi chuyện bắt đầu vào chiều 29 Tết tại tiệm bánh mì nhà một đứa bạn thân. Hôm đó tôi chỉ buột miệng nhờ bạn giới thiệu người yêu cho vui, tuy là chi tiết nhỏ nhưng lại là mảnh ghép quan trọng để gắn kết hai đứa. Mới nhắn được tin làm quen nhưng dính luôn câu phủ đầu khá thẳng từ Hương: "Nhưng t không sản xuất chương trình kết bạn bốn phương nhé". Nghĩ bụng chắc thôi, rút lui để giữ lại chút hình ảnh bản thân!. Nhưng may sao ngay sau đó Hương lại mở lời nhẹ, thế là lấn tới ngay, hẹ hẹ...',
+        'Mọi chuyện bắt đầu vào chiều 29 Tết tại tiệm bánh mì nhà một đứa bạn thân. Hôm đó tôi chỉ buột miệng nhờ bạn giới thiệu người yêu cho vui — một câu nói tưởng nhỏ nhưng lại thành mảnh ghép mở đầu cho hai đứa. Mới nhắn được tin làm quen đã dính ngay câu phủ đầu khá thẳng từ Hương: "Nhưng t không sản xuất chương trình kết bạn bốn phương nhé". Nghĩ bụng chắc thôi, rút lui cho kịp giữ lại chút hình ảnh bản thân. May sao ngay sau đó Hương lại mở lời nhẹ — thế là tôi lấn tới ngay, hẹ hẹ.',
       images: [
         "/images/story/tin nhắn đầu tiên.jpg",
         "/images/story/tin nhắn suýt thì bị từ chối lần đầu.jpg",
@@ -224,7 +224,7 @@ export const weddingConfig = {
       tag: "Chương 02",
       title: "Chuyến tàu về Hải Phòng",
       description:
-        "Tôi đã có lần hẹn gặp đầu tiên với Hương tại AEON Lê Chân - Hải Phòng, cùng nhau trò chuyện và ăn uống. Và có nhiều lần tiếp theo,... cả hai đã dần quen với việc được gặp và trò chuyện với nhau vào mối cuối tuần. Và việc bắt tàu cuối tuần dần trở thành một thói quen không thể thiếu, ngày nắng hay ngày mưa thì tôi vẫn đã có sắn trong tay vé tàu để về Hải Phòng với người thương,...",
+        "Tôi có buổi hẹn đầu tiên với Hương tại AEON Lê Chân – Hải Phòng, cùng nhau ăn uống, xem phim và trò chuyện. Từ lần đầu ấy kéo theo nhiều lần gặp tiếp theo, cả hai dần quen với việc chờ đến cuối tuần để được gặp nhau. Chuyện bắt tàu về Hải Phòng cũng thành thói quen lúc nào không hay — hễ đến cuối tuần là trong tay tôi đã sẵn vé để về gặp Hương.",
       images: [
         "/images/story/tặng vòng cho bạn gái.jpg",
         "/images/story/vé xem phim lần đầu với bạn gái.jpg",
@@ -250,7 +250,7 @@ export const weddingConfig = {
       tag: "Chương 03",
       title: "Những chuyến tàu xe suốt thời gian yêu xa",
       description:
-        "Hơn ba năm yêu xa của hai đứa gắn liền với những xấp vé tàu, vé xe. Từ những chuyến tàu Hà Nội – Hải Phòng, xe khách sang Quảng Ninh đợt Hương đi thực tập, rồi ròng rã từ cuối năm 2023 đến tận giữa năm 2026 — gần như tuần nào tôi cũng lên chuyến tàu hoặc tuyến xe buýt 202 để về với Hương. Nắng hay mưa, bận hay mệt, lịch trình cuối tuần về bên nhau của tôi chưa từng gián đoạn.",
+        "Hơn ba năm yêu xa của hai đứa gắn liền với những xấp vé tàu, vé xe. Hết những chuyến tàu Hà Nội – Hải Phòng, lại đến xe khách sang Quảng Ninh đợt Hương đi thực tập, rồi ròng rã từ cuối năm 2023 đến tận giữa năm 2026 — gần như tuần nào tôi cũng lên tàu hoặc bắt tuyến xe buýt 202 về với Hương. Dù nắng hay mưa, bận hay mệt, lịch trình cuối tuần về bên nhau của hai đứa chưa từng gián đoạn.",
       images: [
         "/images/story/đi tàu cùng bạn gái.jpg",
         "/images/story/lần gặp tiếp theo.jpg",
@@ -274,7 +274,7 @@ export const weddingConfig = {
       tag: "Chương 04",
       title: "Lời cầu hôn dưới đáy biển",
       description:
-        "Cùng nhau đi qua nhiều chuyến du lịch từ Hạ Long, Đà Nẵng đến Hội An — và quan trọng hơn là sau một chặng đường đủ dài để hai đứa thực sự hiểu rõ về nhau, tôi quyết định cầu hôn Hương trong chuyến đi Nha Trang. Nhân lúc đi lặn biển, tôi chuẩn bị một màn cầu hôn bất ngờ ngay dưới nước, và tất nhiên là Hương không thể từ chối được rồi, hẹ hẹ.",
+        "Cùng nhau đi qua nhiều chuyến du lịch từ Hạ Long, Đà Nẵng đến Hội An — và quan trọng hơn là sau một chặng đường đủ dài để hai đứa thực sự hiểu nhau, tôi quyết định cầu hôn Hương trong chuyến đi Nha Trang. Nhân lúc đi lặn biển, tôi chuẩn bị màn cầu hôn bất ngờ ngay dưới nước — ở độ sâu đó thì tất nhiên là Hương không thể từ chối được rồi, hẹ hẹ.",
       images: [
         "/images/story/cầu hôn dưới biển.jpg",
         "/images/story/đi chơi nha trang.jpg",
@@ -310,7 +310,7 @@ export const weddingConfig = {
       tag: "Chương 05",
       title: "Về chung một nhà",
       description:
-        "Khép lại quãng thời gian yêu xa với đủ những chuyến tàu, chuyến xe ngược xuôi cuối tuần, hai đứa chính thức đi đến ngày cưới.",
+        "Khép lại hơn ba năm yêu xa với đủ những chuyến tàu, chuyến xe ngược xuôi cuối tuần, hai đứa chính thức đi đến ngày cưới. Cảm ơn gia đình hai bên và bạn bè đã luôn ở bên chứng kiến chặng đường này — hẹn gặp mọi người trong ngày vui của Sơn & Hương nhé!",
       images: [
         "/images/gallery/Bản sao của ANH06294.JPG",
         "/images/story/hai gia đình gặp nhau lần đầu.jpg",
